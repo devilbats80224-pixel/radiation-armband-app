@@ -1,11 +1,5 @@
 name: Synthetic SOP capture
 on:
-  push:
-    branches: [migration/standalone-app]
-    paths:
-      - .github/workflows/sop-capture.yml
-      - checks/browser.mjs
-      - site/index.html
   workflow_dispatch:
 permissions:
   contents: read
