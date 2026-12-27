@@ -31,7 +31,7 @@ async function image(page,name,loc,target=loc){
  const el=typeof loc==='string'?page.locator(loc).first():loc;
  const mark=typeof target==='string'?page.locator(target).first():target;
  await el.scrollIntoViewIfNeeded({timeout:2000});
- await mark.evaluate(e=>{e.style.outline='4px solid rgb(225,0,0)';e.style.outlineOffset='-4px'});
+ await mark.evaluate((e,inside)=>{e.style.outline='3px solid rgb(225,0,0)';e.style.outlineOffset=inside?'-3px':'2px'},loc===target);
  const rect=await el.boundingBox();assert(rect&&rect.width>15&&rect.height>10&&rect.width<4000&&rect.height<2400);
  const b=await el.screenshot({animations:'disabled',timeout:3000});
  await mark.evaluate(e=>{e.style.outline='';e.style.outlineOffset=''});
@@ -103,7 +103,7 @@ try{
  await scan(page,'TEACH-S-C','已作廢/停用');assert.equal(await page.locator('#sumIssue').innerText(),'1');
  await scan(page,'TEACH-S-D','已作廢/停用');assert.equal(await page.locator('#sumIssue').innerText(),'1');
  await scan(page,'TEACH-S-B','名單中找不到');assert.equal(await page.locator('#sumIssue').innerText(),'1');
- await image(page,'08-unknown.png','#lastMessage');
+ await image(page,'08-unknown.png','.scan-section','#lastMessage');
  const rowB=page.locator('#rosterPreview tbody tr').filter({hasText:'教學人員乙'});assert.equal(await rowB.count(),1);
  promptQueue.push('TEACH-S-B');
  await rowB.locator('td').nth(7).click();
@@ -113,7 +113,7 @@ try{
  await page.waitForFunction(()=>[...document.querySelectorAll('#rosterPreview tbody tr')].some(r=>r.innerText.includes('教學人員乙')&&r.innerText.includes('本月新增')&&r.innerText.includes('TEACH-S-B')));
  await image(page,'09-edit.png','#rosterPreview');
  await scan(page,'TEACH-S-B','已記錄為發放');assert.equal(await page.locator('#sumIssue').innerText(),'2');
- await image(page,'10-rescan.png','#lastMessage');
+ await image(page,'10-rescan.png','.scan-section','#lastMessage');
  const ret=page.locator('input[name="scanMode"][value="return"]');await ret.check();
  await image(page,'12-return-mode.png',ret.locator('../..'),ret.locator('..'));
  await scan(page,'TEACH-D-A','已記錄為繳回');assert.equal(await page.locator('#sumReturn').innerText(),'1');
