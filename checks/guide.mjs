@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {chromium,webkit,devices} from 'playwright';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
-const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png)$/;
+const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png|original\/(07_department_bag_sorting|11_cabinet_exchange_flow)\.png)$/;
 const server=createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');let path=u.pathname;
  if(path==='/sop/')path='/sop/index.html';
@@ -44,7 +44,9 @@ try{
       for(const i of p.querySelectorAll('img'))if(!i.complete||!i.naturalWidth||!visible(i)||!inside(i)||i.getBoundingClientRect().width<Math.min(200,i.naturalWidth))bad.push('paired-image');
      }
      const flow=[...document.querySelectorAll('.original-flow-cards')];if(flow.map(x=>x.children.length).join(',')!=='4,5')bad.push('original-flow');
-     for(const x of flow.flatMap(l=>[...l.children]))if(!visible(x)||!inside(x)||getComputedStyle(x,'::after').content==='none')bad.push('flow-card');
+     const mobileFlow=width<=760;const originals=[...document.querySelectorAll('.original-flow-image')];
+     if(originals.length!==2||originals.some(i=>!i.naturalWidth||(mobileFlow?visible(i):!visible(i)||!inside(i))))bad.push('original-safe-diagram');
+     for(const x of flow.flatMap(l=>[...l.children]))if(mobileFlow?(!visible(x)||!inside(x)||getComputedStyle(x,'::after').content==='none'):visible(x))bad.push('flow-card');
      const copy=document.querySelector('.original-copy');
      if(!copy||!inside(copy)||copy.querySelectorAll('.copy-stage').length!==2)bad.push('copy-two-stages');
      const mobile=width<=760;
@@ -53,13 +55,13 @@ try{
       if(mobile){if(visible(grid)||!visible(m)||!inside(m))bad.push('mobile-copy');for(const r of m.querySelectorAll('.copy-range'))if(!visible(r)||!inside(r)||parseFloat(getComputedStyle(r).borderTopWidth)!==4)bad.push('mobile-range');}
       else{if(visible(m)||!visible(grid)||!inside(grid))bad.push('desktop-copy');const head=grid.querySelector('th:nth-child(2)');if(parseFloat(getComputedStyle(head).borderLeftWidth)!==4||parseFloat(getComputedStyle(head).borderTopWidth)!==4)bad.push('desktop-range');}
      }
-     return {bad,pairs:pairCount,figures:document.images.length,flows:flow.map(x=>x.children.length)};
+     return {bad,pairs:pairCount,figures:document.querySelectorAll('.device-screens img').length,flows:flow.map(x=>x.children.length)};
     },{width});
     assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[15,30,[4,5]]);
     console.log('Original workflow actual guide',v.name,width,height,'12 steps, 30 real screenshots, historical flow cards 4+5 and exact copy region');
     if(capture&&(v.name==='desktop'||(v.name==='ios'&&width===390))){
      mkdirSync(capture,{recursive:true});
-     for(const [label,selector] of [['step-1','#step-1'],['figure-7','[data-original-figure="7"]'],['figure-11','[data-original-figure="11"]'],['figure-16','[data-original-figure="16"]']]){
+     for(const [label,selector] of [['step-1','#step-1'],['figure-7',v.name==='desktop'?'#step-7 .original-flow-image':'[data-original-figure="7"]'],['figure-11',v.name==='desktop'?'#step-9 .original-flow-image':'[data-original-figure="11"]'],['figure-16','[data-original-figure="16"]']]){
       await page.locator(selector).screenshot({path:resolve(capture,v.name+'-'+label+'.png'),animations:'disabled',scale:'css'});
      }
     }
