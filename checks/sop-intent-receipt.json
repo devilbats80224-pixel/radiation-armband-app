@@ -1,0 +1,185 @@
+{
+  "sourceCommit": "b4304fbf72227881e126cca8c955a571ffaf1872",
+  "devices": {
+    "desktop": {
+      "schema": "radiation-public-schema-capture-v1",
+      "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
+      "headers": [
+        "單位",
+        "課別",
+        "工號",
+        "姓名",
+        "備註",
+        "本期領取",
+        "上期繳回",
+        "單月份條碼",
+        "雙月份條碼"
+      ],
+      "recordCount": 0,
+      "scanCount": 0,
+      "publicHeaderOnly": true,
+      "device": "desktop Chromium",
+      "externalRequestsAllowed": false,
+      "images": [
+        {
+          "name": "17-handoff-import.png",
+          "sha256": "3fd3b5ae70d394d145331a22e197f34dfd8c311179f09a8b13e97ee0a35358a0",
+          "width": 1280,
+          "height": 1000,
+          "label": "匯入既有 JSON 交接檔入口，未選檔",
+          "rect": {
+            "x": 637,
+            "y": 136,
+            "width": 601,
+            "height": 72
+          }
+        },
+        {
+          "name": "18-handoff-export.png",
+          "sha256": "2d32aefc74c2e926c3214f1dd48551ade8e2d8298e58ced0d41e5c54e625a2ff",
+          "width": 1280,
+          "height": 1000,
+          "label": "匯出 JSON 交接檔入口，零人員",
+          "rect": {
+            "x": 208.171875,
+            "y": 223,
+            "width": 158.734375,
+            "height": 31.5
+          }
+        },
+        {
+          "name": "19-quick-note.png",
+          "sha256": "390075ee12ef2aabe90286bb7785fa79c82ba643cf2f470624630828c3ab0e36",
+          "width": 1280,
+          "height": 1000,
+          "label": "快速備註組，只有已成功掃描的人員才能使用",
+          "rect": {
+            "x": 42,
+            "y": 702.5,
+            "width": 740,
+            "height": 29.5
+          }
+        },
+        {
+          "name": "20-reset.png",
+          "sha256": "4f5096f332a2804d4384e211a5811d2a62b5eac993d60c8d8fd4e1ae003a2b1c",
+          "width": 1280,
+          "height": 1000,
+          "label": "清除所有掃描紀錄與狀態入口，未按下",
+          "rect": {
+            "x": 395.78125,
+            "y": 663,
+            "width": 80,
+            "height": 31.5
+          }
+        },
+        {
+          "name": "21-status-filter.png",
+          "sha256": "3293faf672dd3ce000c1f3ff4d60b853c40bc260ba5b1b14a9986dd03a7806b5",
+          "width": 1280,
+          "height": 1000,
+          "label": "名單篩選及搜尋組，零人員",
+          "rect": {
+            "x": 735.328125,
+            "y": 959.5,
+            "width": 502.671875,
+            "height": 33.5
+          }
+        }
+      ],
+      "captureRun": 52143399364,
+      "artifactId": 17990070026,
+      "artifactDigest": "sha256:a02efe8df84fb00e17873fba210d47e2e75002e0fdd630bd3074f3454c766c15"
+    },
+    "mobile": {
+      "schema": "radiation-public-schema-capture-v1",
+      "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
+      "headers": [
+        "單位",
+        "課別",
+        "工號",
+        "姓名",
+        "備註",
+        "本期領取",
+        "上期繳回",
+        "單月份條碼",
+        "雙月份條碼"
+      ],
+      "recordCount": 0,
+      "scanCount": 0,
+      "publicHeaderOnly": true,
+      "device": "iPhone 13 WebKit",
+      "externalRequestsAllowed": false,
+      "images": [
+        {
+          "name": "mobile-17-handoff-import.png",
+          "sha256": "b1eb5d18d265364773ab88b824e3e4a5f306efe25445fde83add7d595223632b",
+          "width": 390,
+          "height": 664,
+          "label": "匯入既有 JSON 交接檔入口，未選檔",
+          "rect": {
+            "x": 22,
+            "y": 216,
+            "width": 346,
+            "height": 84
+          }
+        },
+        {
+          "name": "mobile-18-handoff-export.png",
+          "sha256": "49b5f2e88df9ea1d7d4989ddcf13194b92cc832fb6420f395a32510eb915100c",
+          "width": 390,
+          "height": 664,
+          "label": "匯出 JSON 交接檔入口，零人員",
+          "rect": {
+            "x": 194.625,
+            "y": 314,
+            "width": 164,
+            "height": 36
+          }
+        },
+        {
+          "name": "mobile-19-quick-note.png",
+          "sha256": "0d1ae23a41d08bffe04e9be82a801e47971d3e587e42b7e9d03c56bdac7e46c7",
+          "width": 390,
+          "height": 664,
+          "label": "快速備註組，只有已成功掃描的人員才能使用",
+          "rect": {
+            "x": 22,
+            "y": 285.328125,
+            "width": 346,
+            "height": 92
+          }
+        },
+        {
+          "name": "mobile-20-reset.png",
+          "sha256": "005e58c1462170ae09a1854d171a80518b96ba59745660a3936736b472a97ed5",
+          "width": 390,
+          "height": 664,
+          "label": "清除所有掃描紀錄與狀態入口，未按下",
+          "rect": {
+            "x": 112.4375,
+            "y": 241.328125,
+            "width": 80,
+            "height": 36
+          }
+        },
+        {
+          "name": "mobile-21-status-filter.png",
+          "sha256": "5745526d52175786619067cace21249efb770790d2c3286b11eccb6170ea4aee",
+          "width": 390,
+          "height": 664,
+          "label": "名單篩選及搜尋組，零人員",
+          "rect": {
+            "x": 22,
+            "y": 291.65625,
+            "width": 346,
+            "height": 79.5
+          }
+        }
+      ],
+      "captureRun": 52143402462,
+      "artifactId": 17989339251,
+      "artifactDigest": "sha256:301a1678d58dc5a9c30e190156a4aa64e6dbc28a8f5e5be34ee5ba329441dc4c"
+    }
+  }
+}

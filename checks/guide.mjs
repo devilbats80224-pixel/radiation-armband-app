@@ -59,8 +59,8 @@ try{
      }
      return {bad,pairs:pairCount,figures:document.querySelectorAll('.device-screens img').length,flows:flow.map(x=>x.children.length)};
     },{width});
-    assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[13,26,[4,5]]);
-    console.log('Original workflow actual guide',v.name,width,height,'12 steps, 26 real screenshots, historical flow cards 4+5 and exact copy region');
+    assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[18,36,[4,5]]);
+    console.log('Original workflow actual guide',v.name,width,height,'12 steps, 36 real screenshots plus original appendix, historical flow cards 4+5 and exact copy region');
     if(capture&&(v.name==='desktop'||(v.name==='ios'&&width===390))){
      mkdirSync(capture,{recursive:true});
      for(const [label,selector] of [['step-1','#step-1'],['figure-7',v.name==='desktop'?'#step-7 .original-flow-image':'[data-original-figure="7"]'],['figure-11',v.name==='desktop'?'#step-9 .original-flow-image':'[data-original-figure="11"]'],['figure-16','[data-original-figure="16"]']]){
