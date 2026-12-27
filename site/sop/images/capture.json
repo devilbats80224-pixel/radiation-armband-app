@@ -1,7 +1,21 @@
 {
-  "schema": "radiation-armband-synthetic-capture-v1",
+  "schema": "radiation-public-schema-capture-v1",
   "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
-  "syntheticOnly": true,
+  "headers": [
+    "單位",
+    "課別",
+    "工號",
+    "姓名",
+    "備註",
+    "本期領取",
+    "上期繳回",
+    "單月份條碼",
+    "雙月份條碼"
+  ],
+  "recordCount": 0,
+  "scanCount": 0,
+  "publicHeaderOnly": true,
+  "device": "desktop Chromium",
   "externalRequestsAllowed": false,
   "images": [
     {
@@ -9,129 +23,170 @@
       "sha256": "6f8ac45006ead5fa2c1508c92ec42f17a7ca43e40a3b331ada7ddf8e91ebc1e3",
       "width": 1280,
       "height": 1000,
-      "selector": "#fileInput"
+      "selector": "#fileInput",
+      "sourceCaptureRun": 52122137463,
+      "sourceCommit": "d761c85484ece80b996986709c1ebe6e09c16407",
+      "blankStartupRetained": true
     },
     {
       "name": "02-mapping.png",
-      "sha256": "d6b2b7ebb0222ff994ba18afe8bf25d9e44bce91bc4a6d777a9ea7a9d96e45be",
+      "sha256": "861c49b542fc1698acbd645ff09f46a3eaac22424dd627440c8d55a6345d6b57",
       "width": 1280,
       "height": 1000,
-      "selector": "#mappingSelectors"
+      "label": "公開欄位表頭、零人員",
+      "rect": {
+        "x": 42,
+        "y": 313.5,
+        "width": 1196,
+        "height": 65
+      }
     },
     {
       "name": "03-month.png",
-      "sha256": "b5fbe74eed58ed1be6e5c85d2253faa05cca7407729a721488ede6e74604b47b",
+      "sha256": "8a4e6fe45d7cc7b0d1cff872333b11e9e1c6957220fcbda37c99470fda4ed204",
       "width": 1280,
       "height": 1000,
-      "selector": "exact actual control parent"
+      "label": "本期發放臂章種類",
+      "rect": {
+        "x": 162.890625,
+        "y": 596,
+        "width": 55.625,
+        "height": 15
+      }
     },
     {
       "name": "04-issue.png",
-      "sha256": "d0e3952ba4d57fc14284d89a0a0e37e9c7bc8db2fd4ad2c81a96b438c0828c18",
+      "sha256": "8d94422ac0e20ca27719ee9fe478e98377edbb2c4b6f457db09fbc0b0b98e1e9",
       "width": 1280,
       "height": 1000,
-      "selector": "exact actual control parent"
+      "label": "發放模式",
+      "rect": {
+        "x": 118.890625,
+        "y": 628,
+        "width": 120.625,
+        "height": 15
+      }
     },
     {
       "name": "05-process.png",
-      "sha256": "d7088d50a9213458b68e234f6b3c8557a334266de84cdc61456c34b8786b4903",
+      "sha256": "74da5b0c045783b024a898e2ef4b2a547c8b217eea2de0822bbc08eab87fdca7",
       "width": 1280,
       "height": 1000,
-      "selector": "#processScanBtn"
+      "label": "處理掃描；尚未輸入條碼",
+      "rect": {
+        "x": 305.890625,
+        "y": 663,
+        "width": 80,
+        "height": 31.5
+      }
     },
     {
-      "name": "06-issue-message.png",
-      "sha256": "eb40fad85e020b1607ca79d1be9d418a726c23325ab151edf58608b6b8a4dee9",
+      "name": "06-result-location.png",
+      "sha256": "97037edd7a7f015c3630b025ae6dfa9f56a5e189e29133cdf925fd93fe88b538",
       "width": 1280,
       "height": 1000,
-      "selector": "#lastMessage"
+      "label": "載入名單欄位後的結果提示位置",
+      "rect": {
+        "x": 42,
+        "y": 740,
+        "width": 72,
+        "height": 14
+      }
     },
     {
-      "name": "06-issue-log.png",
-      "sha256": "16b22c78534e54842f6c4a5910451b0ffa577f725bd794e6fa4b3edb18cd98c6",
+      "name": "06-log-location.png",
+      "sha256": "39ff2d759f5260a1829474ecb2f80c3fa3ea581663fe265219f44c09bc58f925",
       "width": 1280,
       "height": 1000,
-      "selector": "#logTable tbody tr:first-child td:nth-child(11)"
-    },
-    {
-      "name": "08-unknown.png",
-      "sha256": "60a23bcc179fd3f539d76b75858394d663f13b4489872ace3cd5fb30311c04ad",
-      "width": 1280,
-      "height": 1000,
-      "selector": "#lastMessage"
+      "label": "掃描紀錄位置（零筆）",
+      "rect": {
+        "x": 42,
+        "y": 821,
+        "width": 92.015625,
+        "height": 20
+      }
     },
     {
       "name": "09-edit.png",
-      "sha256": "59815e26f85df9a465f1dd64705291209760f4c75a4043df37e1a567f9bb41ea",
+      "sha256": "c522a850f387d76db1ccaea7864a3904600bc9d9eda138c78f491f78b63bc74b",
       "width": 1280,
       "height": 1000,
-      "selector": "exact actual control parent"
+      "label": "條碼欄位；載入實際名單後才能編輯",
+      "rect": {
+        "x": 925.640625,
+        "y": 426.5,
+        "width": 79.46875,
+        "height": 15
+      }
     },
     {
       "name": "09-edit-note.png",
-      "sha256": "f3fc172ac292ed6f9b5ee7cfdc80e69d569988ccdb4874cf68ec7d941804d2de",
+      "sha256": "47f720e558593365389d2a7bf9ea1659f5c00bbae6ea867f4faa7b2c78718f58",
       "width": 1280,
       "height": 1000,
-      "selector": "exact actual control parent"
-    },
-    {
-      "name": "10-rescan.png",
-      "sha256": "91c351af7d09742c62bcbc6b5f4d4256efdea9877a2aa9c2f074d2c033591d31",
-      "width": 1280,
-      "height": 1000,
-      "selector": "#lastMessage"
+      "label": "備註欄位；載入實際名單後才能編輯",
+      "rect": {
+        "x": 491.953125,
+        "y": 426.5,
+        "width": 40.46875,
+        "height": 15
+      }
     },
     {
       "name": "12-return-mode.png",
-      "sha256": "13cafc4ec32d26ddb4b2b5b53074e739b6159872d7213a228442731729f27d0d",
+      "sha256": "8d64def87a13550c1ca9fe3da751c86d2e3652e2415ac7446bf3a745b3680859",
       "width": 1280,
       "height": 1000,
-      "selector": "exact actual control parent"
-    },
-    {
-      "name": "13-return-log.png",
-      "sha256": "c5b74444e90f36cf50f5ae07301a1f441e554f8f6bacd5056e6904e5e363356b",
-      "width": 1280,
-      "height": 1000,
-      "selector": "#logTable tbody tr:first-child td:nth-child(11)"
+      "label": "繳回模式",
+      "rect": {
+        "x": 253.40625,
+        "y": 628,
+        "width": 120.625,
+        "height": 15
+      }
     },
     {
       "name": "14-summary.png",
-      "sha256": "06385dbfd89e565b9e341652b0473dd314e29a70fe3b3646f63cf1965d1f7883",
+      "sha256": "dbaa14845fafcde90d39536b4a7f419f4bb357693bdf870383fe746cdf186341",
       "width": 1280,
       "height": 1000,
-      "selector": "#summaryPills"
+      "label": "名單狀態總覽（零人員、無掃描）",
+      "rect": {
+        "x": 794,
+        "y": 533,
+        "width": 444,
+        "height": 63
+      }
     },
     {
       "name": "14-dashboard.png",
-      "sha256": "455802b6cf0bd11c9471a72ebd98dec29d7ca54b9dcd7be43123c0a897e4f63d",
+      "sha256": "d23cedb8ca17aa05e954409ccb44035403d5855b13a25cbf968861c794c799bc",
       "width": 1280,
       "height": 1000,
-      "selector": "#dashboardTable tbody tr:first-child td:nth-child(3)"
+      "label": "單位進度看板；尚無資料",
+      "rect": {
+        "x": 60,
+        "y": 782.5,
+        "width": 239.03125,
+        "height": 20
+      }
     },
     {
       "name": "15-export.png",
-      "sha256": "6c5aeb175317a4785501db64a99870c2286cecf3ae374715e4294bbd6c95c7cd",
+      "sha256": "08b70672febcbf806f883fd3bc32cef131ac1d83125b3984915ae4c87a7b3b8d",
       "width": 1280,
       "height": 1000,
-      "selector": "#exportAllBtn"
+      "label": "匯出完整結果入口，尚無可匯出人員",
+      "rect": {
+        "x": 42,
+        "y": 222,
+        "width": 146.28125,
+        "height": 33.5
+      }
     }
   ],
-  "enabled": 2,
-  "issued": 2,
-  "returned": 2,
-  "completed": 2,
-  "excluded": 2,
-  "downloadSheets": [
-    "更新後名單",
-    "單位統計看板",
-    "掃描紀錄"
-  ],
-  "logRows": 9,
-  "handoffRestored": true,
-  "offlineImportAndScan": true,
-  "pageErrors": 0,
-  "sourceCommit": "d761c85484ece80b996986709c1ebe6e09c16407",
-  "captureRun": 52122137463,
-  "artifactDigest": "sha256:35e755172af72d52606a9ff6dd65393639ea0ff9746581d17105fd21a92a6045"
+  "sourceCommit": "26651880b37f9310c013851c7a2a75ef2abcaafc",
+  "captureRun": 52132557771,
+  "artifactId": 17985346056,
+  "artifactDigest": "sha256:4a99e9a3de7183d9d9c9f24893e83d124d94f4a7907e74662e2554ce367cc575"
 }

@@ -49,6 +49,8 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual public roster schema with no person or scan records
+        run: node checks/public-template-capture.mjs && SOP_DEVICE=mobile node checks/public-template-capture.mjs
       - name: Original 12-step guide desktop and mobile preservation
         id: original-guide
         env:

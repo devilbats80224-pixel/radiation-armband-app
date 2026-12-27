@@ -35,34 +35,30 @@ test('actual shared disabled-row classifier uses index and exact row identity, a
  const preview=app.match(/function renderHeaderAndPreview\(\)[\s\S]*?function buildColumnSelectors/)[0];
  assert.match(preview,/else if \(idx === colIdx.note\)[\s\S]*?handleEditRosterNote\(i, td\)/,'upper preview must allow the SOP note edit');
 });
-test('all twelve SOP steps retained; actual screenshot evidence from synthetic roster only',()=>{
- const r=JSON.parse(read('sop/images/capture.json'));
- assert.equal(r.appSha256,sha(read('index.html')),'desktop recapture exact current app');
- assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);
- const mobile=JSON.parse(read('sop/images/mobile-capture.json'));
- assert.equal(mobile.appSha256,sha(read('index.html')));assert.equal(mobile.syntheticOnly,true);assert.equal(mobile.externalRequestsAllowed,false);
- assert.match(mobile.device,/iPhone 13 WebKit/);assert.equal(mobile.viewport.width,390);assert.equal(mobile.pageErrors,0);assert.equal(mobile.offlineScanAfterImport,true);assert.equal(mobile.offlineFileOpenProof,false);
- assert.deepEqual([mobile.enabled,mobile.issued,mobile.returned,mobile.completed,mobile.excluded],[2,2,2,2,2]);
- assert.deepEqual([r.enabled,r.issued,r.returned,r.completed,r.excluded],[2,2,2,2,2]);
- assert.deepEqual(r.downloadSheets,['更新後名單','單位統計看板','掃描紀錄']);
- assert.equal(r.handoffRestored,true);assert.equal(r.offlineImportAndScan,true);assert.equal(r.pageErrors,0);
+test('all twelve original steps retain current genuine public schema screenshots and safe historical aggregate only',()=>{
+ const desktop=JSON.parse(read('sop/images/capture.json')),mobile=JSON.parse(read('sop/images/mobile-capture.json'));
+ const headers=['單位','課別','工號','姓名','備註','本期領取','上期繳回','單月份條碼','雙月份條碼'];
+ for(const [r,run] of [[desktop,52132557771],[mobile,52132561015]]){
+  assert.equal(r.schema,'radiation-public-schema-capture-v1');assert.equal(r.appSha256,sha(read('index.html')));assert.equal(r.publicHeaderOnly,true);
+  assert.deepEqual(r.headers,headers);assert.equal(r.recordCount,0);assert.equal(r.scanCount,0);assert.equal(r.externalRequestsAllowed,false);
+  assert.equal(r.sourceCommit,'26651880b37f9310c013851c7a2a75ef2abcaafc');assert.equal(r.captureRun,run);assert.match(r.artifactDigest,/^sha256:[a-f0-9]{64}$/);
+  assert.equal(r.images.length,13);assert.equal(r.images.filter(i=>i.blankStartupRetained===true).length,1);
+ }
+ assert.match(mobile.device,/iPhone 13 WebKit/);
  for(let i=1;i<=12;i++)assert.match(sop,new RegExp('id="step-'+i+'"'));
  assert.equal(sha(read('sop/original/07_department_bag_sorting.png')),'2ad82f1f5c169b4eb2f1cc643a2174e0e64579a7283a3eedc062732ef1c15f4e');
  assert.equal(sha(read('sop/original/11_cabinet_exchange_flow.png')),'00dc07f1294eab7b988cec762e221ae964cfd4ca81695fbe1936d95af2503f61');
- assert.equal((sop.match(/<figure\b/g)||[]).length,16);
- assert.match(sop,/合成教學示意（非 Excel 實拍）/);
- const refs=[...sop.matchAll(/<img[^>]+src="images\/([^"]+)"/g)].map(m=>m[1]);
- const all=[...r.images,...mobile.images];
+ assert.equal(sha(read('sop/original/14_status_summary.png')),'c71329805cf282ebe7e76cab5fe4d2e822f647ada6d559652b3a5f816452e79c');
+ assert.match(sop,/原版公開實例：啟用、發放、繳回及完成更換皆為 12/);
+ assert.match(sop,/原版公開欄位示意（非 Excel 實拍，無人員資料）/);assert.doesNotMatch(sop,/DEMO-\d|TEACH-[SD]-|教學人員/);
+ const refs=[...sop.matchAll(/<img[^>]+src="images\/([^"]+)"/g)].map(m=>m[1]);const all=[...desktop.images,...mobile.images];
  assert.deepEqual([...refs].sort(),all.map(x=>x.name).sort());
- assert.match(sop,/非實體 iPhone 截圖/);
- assert.doesNotMatch(sop,/iPhone 操作/);
- assert.equal((sop.match(/電腦操作/g)||[]).length,16);assert.equal((sop.match(/手機操作/g)||[]).length,16);
- for(const e of r.images){assert.deepEqual([e.width,e.height],[1280,1000],'full desktop context');}
- for(const [receipt,run] of [[r,52122137463],[mobile,52122140773]]){assert.equal(receipt.sourceCommit,"d761c85484ece80b996986709c1ebe6e09c16407");assert.equal(receipt.captureRun,run);assert.match(receipt.artifactDigest,/^sha256:[a-f0-9]{64}$/);assert.equal(receipt.images.length,16);}
- for(const im of all){
-  const b=read('sop/images/'+im.name);assert.equal(sha(b),im.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[im.width,im.height]);
- }
- assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,all.length);
+ assert.match(sop,/非實體 iPhone 截圖/);assert.doesNotMatch(sop,/iPhone 操作/);
+ assert.equal((sop.match(/<figure\b/g)||[]).length,16);assert.equal((sop.match(/電腦操作/g)||[]).length,13);assert.equal((sop.match(/手機操作/g)||[]).length,13);
+ for(const i of all){const b=read('sop/images/'+i.name);assert.equal(sha(b),i.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[i.width,i.height]);}
+ for(const i of desktop.images)assert.deepEqual([i.width,i.height],[1280,1000]);
+ for(const i of mobile.images)assert.deepEqual([i.width,i.height],[390,664]);
+ assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,26);
 });
 
 test('exact historical 12-step baseline pins preserve operation cards, quick-flow, TOC, captions and appendices in order',()=>{
@@ -91,7 +87,7 @@ test('exact historical 12-step baseline pins preserve operation cards, quick-flo
 test('original HTML body remains exact outside allowed figure visual replacement and safe action links',()=>{
  const pins=JSON.parse(fs.readFileSync(new URL('./original-sop-pins.json',import.meta.url),'utf8'));
  const originalBody=sop.slice(sop.indexOf('<body>'),sop.indexOf('</body>')+7)
-  .replace(/\n        <div>操作畫面使用合成教學名單[^<]+<\/div>/,'')
+  .replace(/\n        <div>操作畫面使用原版公開欄位範本[^<]+<\/div>/,'')
   .replace(/<div class="hero-actions">[\s\S]*?<\/div>/,'<div class="hero-actions"></div>')
   .replace(/(<figure\b[^>]*>)[\s\S]*?(<figcaption>[\s\S]*?<\/figcaption>)[\s\S]*?<\/figure>/g,'$1$2</figure>');
  assert.equal(sha(Buffer.from(originalBody)),pins.originalBodyOutsideApprovedVisualAndLinkSubstitutionSHA256);
