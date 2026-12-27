@@ -1,6 +1,11 @@
 name: Synthetic SOP capture
 on:
   workflow_dispatch:
+    inputs:
+      public_template:
+        description: Capture only the existing public roster column structure, no records
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -21,6 +26,10 @@ jobs:
           SOP_CAPTURE_DIR: ${{ runner.temp }}/radiation-sop-capture
         run: |
           set -o pipefail
+          if [ "${{ inputs.public_template }}" = true ]; then
+            node checks/public-template-capture.mjs
+            exit $?
+          fi
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/capture.log" || {
             printf '### Synthetic SOP capture failed\nExpected: actual isolated synthetic import, disabled-row rejection, edit/rescan, return, export and handoff.\nActual / first failing assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/capture.log" >> "$GITHUB_STEP_SUMMARY"
