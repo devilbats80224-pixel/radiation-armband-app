@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifyExtraControls} from './extra-controls.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -182,6 +183,7 @@ try{
  await handoff.locator('#importStateInput').setInputFiles({name:'合成教學交接.json',mimeType:'application/json',buffer:state.bytes});
  await handoff.waitForFunction(()=>document.querySelectorAll('#rosterPreview tbody tr').length===4&&document.querySelector('#sumCompleted').textContent==='2');
  assert.equal(await handoff.locator('#sumEnabled').innerText(),'2');
+ await verifyExtraControls(page,handoff,{device:'mobile',promptQueue,appSha256:hash(app)});
  assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);assert.deepEqual(promptQueue,[]);
  await context.close();
  const offline=await browser.newContext({...iphone,serviceWorkers:'block'});
