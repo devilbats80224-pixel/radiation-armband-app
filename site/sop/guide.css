@@ -403,3 +403,6 @@
 
 /* Full-context actual screenshot area, preserving original operation cards and figure order. */
 @media screen{.step-grid:has(.device-screens){grid-template-columns:minmax(0,1fr)}.device-screens{grid-template-columns:minmax(0,1fr)}.device-screen .view-label{max-width:100%}.device-screen.desktop img{max-width:1280px}}
+
+.historical-result{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+.historical-result img{width:100%;max-width:1448px;height:auto;max-height:none;display:block}

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {chromium,webkit,devices} from 'playwright';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
-const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png|original\/(07_department_bag_sorting|11_cabinet_exchange_flow)\.png)$/;
+const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png|original\/(07_department_bag_sorting|11_cabinet_exchange_flow|14_status_summary)\.png)$/;
 const server=createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');let path=u.pathname;
  if(path==='/sop/')path='/sop/index.html';
@@ -48,6 +48,7 @@ try{
      const mobileFlow=width<=760;const originals=[...document.querySelectorAll('.original-flow-image')];
      if(originals.length!==2||originals.some(i=>!i.naturalWidth||(mobileFlow?visible(i):!visible(i)||!inside(i))))bad.push('original-safe-diagram');
      for(const x of flow.flatMap(l=>[...l.children]))if(mobileFlow?(!visible(x)||!inside(x)||getComputedStyle(x,'::after').content==='none'):visible(x))bad.push('flow-card');
+     const historical=document.querySelector('.historical-result img');if(!historical||historical.naturalWidth!==1448||!visible(historical)||!inside(historical)||!historical.parentElement.textContent.includes('皆為 12'))bad.push('original-safe-completed-result');
      const copy=document.querySelector('.original-copy');
      if(!copy||!inside(copy)||copy.querySelectorAll('.copy-stage').length!==2)bad.push('copy-two-stages');
      const mobile=width<=760;
@@ -58,8 +59,8 @@ try{
      }
      return {bad,pairs:pairCount,figures:document.querySelectorAll('.device-screens img').length,flows:flow.map(x=>x.children.length)};
     },{width});
-    assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[16,32,[4,5]]);
-    console.log('Original workflow actual guide',v.name,width,height,'12 steps, 32 real screenshots, historical flow cards 4+5 and exact copy region');
+    assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[13,26,[4,5]]);
+    console.log('Original workflow actual guide',v.name,width,height,'12 steps, 26 real screenshots, historical flow cards 4+5 and exact copy region');
     if(capture&&(v.name==='desktop'||(v.name==='ios'&&width===390))){
      mkdirSync(capture,{recursive:true});
      for(const [label,selector] of [['step-1','#step-1'],['figure-7',v.name==='desktop'?'#step-7 .original-flow-image':'[data-original-figure="7"]'],['figure-11',v.name==='desktop'?'#step-9 .original-flow-image':'[data-original-figure="11"]'],['figure-16','[data-original-figure="16"]']]){

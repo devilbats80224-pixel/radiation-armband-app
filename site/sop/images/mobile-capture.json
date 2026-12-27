@@ -1,12 +1,21 @@
 {
-  "schema": "radiation-armband-iphone-webkit-capture-v1",
-  "device": "iPhone 13 WebKit device emulation (not physical iPhone screenshot)",
-  "viewport": {
-    "width": 390,
-    "height": 664
-  },
+  "schema": "radiation-public-schema-capture-v1",
   "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
-  "syntheticOnly": true,
+  "headers": [
+    "單位",
+    "課別",
+    "工號",
+    "姓名",
+    "備註",
+    "本期領取",
+    "上期繳回",
+    "單月份條碼",
+    "雙月份條碼"
+  ],
+  "recordCount": 0,
+  "scanCount": 0,
+  "publicHeaderOnly": true,
+  "device": "iPhone 13 WebKit",
   "externalRequestsAllowed": false,
   "images": [
     {
@@ -23,267 +32,170 @@
         "height": 30,
         "viewportWidth": 390,
         "viewportHeight": 664
-      }
+      },
+      "sourceCaptureRun": 52122140773,
+      "sourceCommit": "d761c85484ece80b996986709c1ebe6e09c16407",
+      "blankStartupRetained": true
     },
     {
       "name": "mobile-02-mapping.png",
-      "step": "02",
       "sha256": "1369224aa61667ed3a964209bb73a89545b7b6a469a38abfddf551690850c3b1",
       "width": 390,
       "height": 664,
-      "selector": "#mappingSelectors",
+      "label": "公開欄位表頭、零人員",
       "rect": {
         "x": 22,
         "y": 441,
         "width": 346,
-        "height": 198,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 198
       }
     },
     {
       "name": "mobile-03-month.png",
-      "step": "03",
-      "sha256": "7152404d407d2889491e12b79f60fc1361ca6161de7dab0863027f3b3af2d83b",
+      "sha256": "d7480bf04e0c60462622004acf8d9747faf57c3a44cff09fc6763e7aebe54ba7",
       "width": 390,
       "height": 664,
-      "selector": "exact mobile control",
+      "label": "本期發放臂章種類",
       "rect": {
         "x": 143.4501953125,
-        "y": 324.953125,
+        "y": 324.328125,
         "width": 55.13232421875,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 15
       }
     },
     {
       "name": "mobile-04-issue.png",
-      "step": "04",
-      "sha256": "d3f8a09e6b94ff9b55261bc92092384d263c58381656e9f7a15c422194856056",
+      "sha256": "df298fb6d1ed01c5aec3b45e5b92f78174bfef462cbff541e5f0d0ef65051b95",
       "width": 390,
       "height": 664,
-      "selector": "exact mobile control",
+      "label": "發放模式",
       "rect": {
         "x": 99.4501953125,
-        "y": 353.953125,
+        "y": 353.328125,
         "width": 120.13232421875,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 15
       }
     },
     {
       "name": "mobile-05-process.png",
-      "step": "05",
-      "sha256": "28134ee5c952b08aeabee382089d07224a5fba939107973aa77873c2e86c3d15",
+      "sha256": "3f2cc69bb83ef41813022c64c0f7336195eb64e8a3de68d202a34dd0ce50d366",
       "width": 390,
       "height": 664,
-      "selector": "#processScanBtn",
+      "label": "處理掃描；尚未輸入條碼",
       "rect": {
         "x": 22,
-        "y": 463.953125,
+        "y": 463.328125,
         "width": 80,
-        "height": 36,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 36
       }
     },
     {
-      "name": "mobile-06-issue-message.png",
-      "step": "06",
-      "sha256": "f3c3b9141d18f7718cd218db01bdaec816dc86f0fb3b0a454e39dff130ea80ca",
+      "name": "mobile-06-result-location.png",
+      "sha256": "e91c2a36a21c4f05df8f678fb93dd3779cc8a6bf0da6727265b9465c895d4c67",
       "width": 390,
       "height": 664,
-      "selector": "#lastMessage",
+      "label": "載入名單欄位後的結果提示位置",
       "rect": {
         "x": 22,
-        "y": 605.953125,
-        "width": 346,
-        "height": 36,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "y": 607.328125,
+        "width": 72,
+        "height": 14
       }
     },
     {
-      "name": "mobile-06-issue-log.png",
-      "step": "06",
-      "sha256": "9980e504ac250678d4054fc6e5efc3f75cdcf106cc891afe661ba99fc4b7a17c",
+      "name": "mobile-06-log-location.png",
+      "sha256": "00592103b5130e574897cd5ae337f990f0a841747f000d86e05c194c2cdf8ad1",
       "width": 390,
       "height": 664,
-      "selector": "#logTable tbody tr:first-child td:nth-child(11)",
-      "rect": {
-        "x": 231.328125,
-        "y": 325.109375,
-        "width": 78,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      }
-    },
-    {
-      "name": "mobile-08-unknown.png",
-      "step": "08",
-      "sha256": "4da36c2253520345aac5857005594f07370eb86570ac43c37bfcfa5804626d43",
-      "width": 390,
-      "height": 664,
-      "selector": "#lastMessage",
+      "label": "掃描紀錄位置（零筆）",
       "rect": {
         "x": 22,
-        "y": 455.953125,
-        "width": 346,
-        "height": 36,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "y": 321.328125,
+        "width": 97.62890625,
+        "height": 21
       }
     },
     {
       "name": "mobile-09-edit.png",
-      "step": "09",
-      "sha256": "8bf7568898e61b07ddeedd0802508d1b34d68f120072d5be0ce8ebd424d16b62",
+      "sha256": "784959acad866b0e4400c94cb4326f58edaf29d63dbba8a214e345ce9d7905ed",
       "width": 390,
       "height": 664,
-      "selector": "exact mobile control",
+      "label": "條碼欄位；載入實際名單後才能編輯",
       "rect": {
-        "x": 180.234375,
-        "y": 325.3125,
-        "width": 70.22412109375,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "x": 180.2060546875,
+        "y": 325,
+        "width": 83.509765625,
+        "height": 15
       }
     },
     {
       "name": "mobile-09-edit-note.png",
-      "step": "09",
-      "sha256": "016e8d0213b13e8635e3bee8fc6f57310b5e27d7cb3fc26d6f9d4b5643caa43a",
+      "sha256": "0621e19751e6b2ddba6c77c299f51a97216ada508a788dbef978d1cca36a497d",
       "width": 390,
       "height": 664,
-      "selector": "exact mobile control",
+      "label": "備註欄位；載入實際名單後才能編輯",
       "rect": {
-        "x": 169.234375,
-        "y": 325.3125,
-        "width": 52,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      }
-    },
-    {
-      "name": "mobile-10-rescan.png",
-      "step": "10",
-      "sha256": "1ba7ffe061940be02016e7745dc9b64c71b6aab090c62fb36fd97cd16a08c638",
-      "width": 390,
-      "height": 664,
-      "selector": "#lastMessage",
-      "rect": {
-        "x": 22,
-        "y": 455.953125,
-        "width": 346,
-        "height": 36,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "x": 172.6904296875,
+        "y": 325,
+        "width": 44.509765625,
+        "height": 15
       }
     },
     {
       "name": "mobile-12-return-mode.png",
-      "step": "12",
-      "sha256": "fd7b9075a5133c3dee3d9c7dfea17856c3c0dcd5c6e7a7ece363bd92b26104ba",
+      "sha256": "1b124fa1891d20337a7b6f5846d6c36aeee27f9e0341dc33d06e9ccafce2f806",
       "width": 390,
       "height": 664,
-      "selector": "exact mobile control",
+      "label": "繳回模式",
       "rect": {
         "x": 234.03271484375,
-        "y": 203.953125,
+        "y": 548.328125,
         "width": 120.13232421875,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
-      }
-    },
-    {
-      "name": "mobile-13-return-log.png",
-      "step": "13",
-      "sha256": "179672be6cb44cbafe7e818b6718ce57018546ceae467c2c881f554ed3c677f2",
-      "width": 390,
-      "height": 664,
-      "selector": "#logTable tbody tr:first-child td:nth-child(11)",
-      "rect": {
-        "x": 204.09375,
-        "y": 325.109375,
-        "width": 78,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 15
       }
     },
     {
       "name": "mobile-14-summary.png",
-      "step": "14",
-      "sha256": "de8cbe3c62cd20ab40e4f709e701d18bc33c48d1f424445555de8629febcb188",
+      "sha256": "8939586f786bf1e7c69771f8824b6f2e8db1697a5ac8c02a984febea0e0e6ea7",
       "width": 390,
       "height": 664,
-      "selector": "#summaryPills",
+      "label": "名單狀態總覽（零人員、無掃描）",
       "rect": {
         "x": 22,
-        "y": 538.953125,
+        "y": 285.328125,
         "width": 346,
-        "height": 93,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 93
       }
     },
     {
       "name": "mobile-14-dashboard.png",
-      "step": "14",
-      "sha256": "05c328ce1f3941b7b0b24c667a257f84f3dd9edf6c1ed9d93d667e2536be2664",
+      "sha256": "9125974b28e96aaab2b98c94d1ca2252236cb6e9570fe259eb8b184627c62c3b",
       "width": 390,
       "height": 664,
-      "selector": "#dashboardTable tbody tr:first-child td:nth-child(3)",
+      "label": "單位進度看板；尚無資料",
       "rect": {
-        "x": 224.921875,
-        "y": 566.0625,
-        "width": 9.04541015625,
-        "height": 15,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "x": 34,
+        "y": 459.484375,
+        "width": 266.1240234375,
+        "height": 21
       }
     },
     {
       "name": "mobile-15-export.png",
-      "step": "15",
       "sha256": "a6b272be29412e2b831dc5012a98d4324c9a8816e40ff5770860eb5c84c94ee5",
       "width": 390,
       "height": 664,
-      "selector": "#exportAllBtn",
+      "label": "匯出完整結果入口，尚無可匯出人員",
       "rect": {
         "x": 22,
         "y": 314,
         "width": 152.1875,
-        "height": 36,
-        "viewportWidth": 390,
-        "viewportHeight": 664
+        "height": 36
       }
     }
   ],
-  "enabled": 2,
-  "issued": 2,
-  "returned": 2,
-  "completed": 2,
-  "excluded": 2,
-  "downloadSheets": [
-    "更新後名單",
-    "單位統計看板",
-    "掃描紀錄"
-  ],
-  "logRows": 9,
-  "handoffRestored": true,
-  "offlineScanAfterImport": true,
-  "offlineImportAndScan": false,
-  "offlineMode": "loaded exact single HTML and imported synthetic roster, then WebKit context offline for scan",
-  "offlineFileOpenProof": false,
-  "pageErrors": 0,
-  "sourceCommit": "d761c85484ece80b996986709c1ebe6e09c16407",
-  "captureRun": 52122140773,
-  "artifactDigest": "sha256:78c0ea3dd9b1c6df403c185cc0b08a869e480c736d5045b82e698946a12b0f02"
+  "sourceCommit": "26651880b37f9310c013851c7a2a75ef2abcaafc",
+  "captureRun": 52132561015,
+  "artifactId": 17984748211,
+  "artifactDigest": "sha256:bed6f563e18e99d2d994e38c34f7d8af8ccc35b356d1f1a324e7683e503846a9"
 }
