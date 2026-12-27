@@ -30,17 +30,22 @@ async function image(page,name,loc,target=loc){
  if(!captureDir)return;
  const mark=typeof target==='string'?page.locator(target).first():target;
  await mark.scrollIntoViewIfNeeded({timeout:2500});
- const clip=await mark.evaluate(e=>{
+ const clip=await mark.evaluate((e,name)=>{
   let r=e.getBoundingClientRect();const vw=innerWidth,vh=innerHeight;
-  if(r.width>460){const range=document.createRange();range.selectNodeContents(e);const label=range.getBoundingClientRect();if(label.width>0&&label.width<=460&&label.height>0)r=label;}
+  if(e.id==='lastMessage'){
+   const exact=name==='08-unknown.png'?'名單中找不到':'已記錄為發放',walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+   const matches=[];while(walker.nextNode()){const n=walker.currentNode,i=n.data.indexOf(exact);if(i>=0)matches.push([n,i]);}
+   if(matches.length!==1)throw Error('exact result text not found');
+   const range=document.createRange();range.setStart(matches[0][0],matches[0][1]);range.setEnd(matches[0][0],matches[0][1]+exact.length);r=range.getBoundingClientRect();
+  }else if(r.width>454){const range=document.createRange();range.selectNodeContents(e);const label=range.getBoundingClientRect();if(label.width>0&&label.width<=454&&label.height>0)r=label;}
   const left=Math.max(3,r.left-3),top=Math.max(3,r.top-3),right=Math.min(vw-3,r.right+3),bottom=Math.min(vh-3,r.bottom+3);
   if(right-left<8||bottom-top<8||right-left>460)throw Error('exact desktop control viewport bounds');
   const marker=document.createElement('div');marker.id='sop-desktop-marker';marker.setAttribute('aria-hidden','true');
   Object.assign(marker.style,{position:'fixed',left:left+'px',top:top+'px',width:(right-left)+'px',height:(bottom-top)+'px',boxSizing:'border-box',border:'3px solid rgb(225,0,0)',borderRadius:'4px',pointerEvents:'none',zIndex:2147483647});document.body.append(marker);
   const width=Math.min(vw,Math.max(360,Math.ceil(right-left+42))),height=Math.min(vh,Math.max(210,Math.ceil(bottom-top+150)));
   const x=Math.max(0,Math.min(vw-width,Math.floor((left+right-width)/2))),y=Math.max(0,Math.min(vh-height,Math.floor((top+bottom-height)/2)));
-  return {x:x+scrollX,y:y+scrollY,width,height};
- });
+  return {x,y,width,height};
+ },name);
  let b;try{b=await page.screenshot({clip,animations:'disabled',timeout:3000,scale:'css'});}finally{await page.locator('#sop-desktop-marker').evaluate(e=>e.remove());}
  mkdirSync(captureDir,{recursive:true});writeFileSync(resolve(captureDir,name),b);
  captures.push({name,sha256:hash(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),selector:typeof target==='string'?target:'exact actual control parent'});
