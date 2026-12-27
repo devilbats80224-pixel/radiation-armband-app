@@ -71,11 +71,16 @@ jobs:
         id: original-guide
         env:
           CAPTURE_RESTORE: ${{ github.event_name == 'pull_request' && github.head_ref == 'docs/restore-original-workflow' }}
+          DETAIL_REVIEW: ${{ github.event_name == 'pull_request' && github.head_ref == 'docs/button-purpose-details' }}
         run: |
           set -o pipefail
           if [ "$CAPTURE_RESTORE" = true ]; then
             export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/original-guide"
             echo "capture=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$DETAIL_REVIEW" = true ] && [ -f site/sop/details/desktop-capture.json ]; then
+            export SOP_DETAIL_REVIEW_DIR="$RUNNER_TEMP/detail-review"
+            echo "details=true" >> "$GITHUB_OUTPUT"
           fi
           node checks/guide.mjs 2>&1 | tee "$RUNNER_TEMP/guide.log" || {
             printf '### Original SOP visual regression failed\nExpected: exact original workflow, current paired screenshot evidence, restored four/five cards and source/destination copy region in desktop and mobile WebKit/Chromium.\nActual / first failing assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
@@ -89,6 +94,14 @@ jobs:
         with:
           name: radiation-restored-workflow-review
           path: ${{ runner.temp }}/original-guide/*.png
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload final grouped detail guide visual review
+        if: steps.original-guide.outputs.details == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: radiation-final-details-review
+          path: ${{ runner.temp }}/detail-review/*.png
           if-no-files-found: error
           retention-days: 1
   deploy:

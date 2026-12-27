@@ -397,3 +397,26 @@
 .copy-range dd{margin:2px 0 0;font-size:.9rem;color:var(--text)}
 @media screen and (max-width:760px){.copy-grid{display:none}.copy-mobile{display:block}}
 @media print{.copy-mobile{display:none}.copy-grid{display:block}}
+
+/* Related actual controls grouped in context; no isolated individual button crops. */
+.detail-jump{color:#fff;text-decoration:underline;font-weight:700}
+.button-details{min-width:0}
+.button-details h2{margin:0 0 10px;font-size:25px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.detail-intro{color:var(--muted)}
+.detail-group{border-top:2px solid var(--line);margin:20px 0 0;padding:16px 0 0;min-width:0}
+.detail-group h3{font-size:1.25rem;margin:0 0 6px}
+.detail-screens{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0;align-items:start}
+.detail-screen{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#f8fafc}
+.detail-view-label{font-size:1rem;font-weight:700;color:var(--brand);padding:3px 0 8px}
+.detail-screen a{display:block;max-width:100%;cursor:zoom-in}
+.detail-screen img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.detail-screen.mobile{max-width:430px}
+.detail-explanations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
+.detail-control{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.detail-control h4{margin:0 0 10px;font-size:1.12rem;line-height:1.45}
+.control-number{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 4px;margin-right:7px;background:#d40000;border-radius:5px;color:#fff;font-weight:700;vertical-align:middle}
+.detail-facts{margin:0;display:grid;gap:8px}
+.detail-facts div{background:#f5f7fb;border-radius:6px;padding:7px 10px}
+.detail-facts dt{font-weight:700;color:var(--brand);font-size:.93rem}
+.detail-facts dd{margin:3px 0 0;overflow-wrap:anywhere}
+@media(max-width:760px){.detail-explanations{grid-template-columns:minmax(0,1fr)}.detail-screens{gap:10px}.detail-screen{padding:6px}}

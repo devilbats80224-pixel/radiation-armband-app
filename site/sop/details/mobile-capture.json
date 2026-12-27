@@ -1,0 +1,233 @@
+{
+  "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
+  "device": "mobile",
+  "syntheticOnly": true,
+  "images": [
+    {
+      "key": "handoff",
+      "name": "mobile-handoff.png",
+      "sha256": "7bd81b3ffa9a5cb2a2ed7dd16683f01de5e340498135d155c91cfa5b2b37dd45",
+      "width": 390,
+      "height": 260,
+      "controls": [
+        "json-export",
+        "json-import"
+      ],
+      "rects": [
+        {
+          "number": 1,
+          "x": 194.625,
+          "y": 144,
+          "width": 164,
+          "height": 36
+        },
+        {
+          "number": 2,
+          "x": 22,
+          "y": 80,
+          "width": 303,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "key": "mapping",
+      "name": "mobile-mapping.png",
+      "sha256": "9476ba77b3ddea589bdef9928ebc1f16110ea83bc60fe9f707bceb760583358b",
+      "width": 390,
+      "height": 298,
+      "controls": [
+        "map-current",
+        "map-previous",
+        "map-single",
+        "map-double"
+      ],
+      "rects": [
+        {
+          "number": 3,
+          "x": 130.125,
+          "y": 80,
+          "width": 110,
+          "height": 30
+        },
+        {
+          "number": 4,
+          "x": 130.125,
+          "y": 116,
+          "width": 110,
+          "height": 30
+        },
+        {
+          "number": 5,
+          "x": 117.125,
+          "y": 152,
+          "width": 110,
+          "height": 30
+        },
+        {
+          "number": 6,
+          "x": 117.125,
+          "y": 188,
+          "width": 110,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "key": "scanner",
+      "name": "mobile-scanner.png",
+      "sha256": "5b1c92d6a26734940cf18316ba3e7ed8eb52990f3159f0df3ef72c4d3c4b0db8",
+      "width": 390,
+      "height": 335,
+      "controls": [
+        "month-double",
+        "operator",
+        "barcode-enter",
+        "reset"
+      ],
+      "rects": [
+        {
+          "number": 7,
+          "x": 213.03271484375,
+          "y": 80.953125,
+          "width": 55.13232421875,
+          "height": 15
+        },
+        {
+          "number": 8,
+          "x": 22,
+          "y": 139.953125,
+          "width": 346,
+          "height": 34
+        },
+        {
+          "number": 9,
+          "x": 22,
+          "y": 181.953125,
+          "width": 346,
+          "height": 34
+        },
+        {
+          "number": 20,
+          "x": 112.4375,
+          "y": 219.953125,
+          "width": 80,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "key": "undo",
+      "name": "mobile-undo.png",
+      "sha256": "9af03aa0d0179f6c56e41fd81e8d1f0784c89f48a01b16ca4572b5f72cac7ad1",
+      "width": 390,
+      "height": 300,
+      "controls": [
+        "undo"
+      ],
+      "rects": [
+        {
+          "number": 19,
+          "x": 322.765625,
+          "y": 139.609375,
+          "width": 38,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "key": "filters",
+      "name": "mobile-filters.png",
+      "sha256": "7b65adcd86355b091d3197909e69a52aa5a49412f65eb3d76b15ab77f2ad842e",
+      "width": 390,
+      "height": 260,
+      "controls": [
+        "search",
+        "filter-all",
+        "filter-issue",
+        "filter-return",
+        "filter-incomplete"
+      ],
+      "rects": [
+        {
+          "number": 14,
+          "x": 22,
+          "y": 90.953125,
+          "width": 150,
+          "height": 29.5
+        },
+        {
+          "number": 15,
+          "x": 22,
+          "y": 134.453125,
+          "width": 46,
+          "height": 36
+        },
+        {
+          "number": 16,
+          "x": 74,
+          "y": 134.453125,
+          "width": 87,
+          "height": 36
+        },
+        {
+          "number": 17,
+          "x": 167,
+          "y": 134.453125,
+          "width": 87,
+          "height": 36
+        },
+        {
+          "number": 18,
+          "x": 260,
+          "y": 134.453125,
+          "width": 87,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "key": "notes",
+      "name": "mobile-notes.png",
+      "sha256": "cb09c3cc18eff15f31be865e072305e876f72c2a653a1dc687a2bcd436177f47",
+      "width": 390,
+      "height": 260,
+      "controls": [
+        "quick-lost",
+        "quick-transfer",
+        "quick-disabled",
+        "quick-new"
+      ],
+      "rects": [
+        {
+          "number": 10,
+          "x": 22,
+          "y": 97.953125,
+          "width": 78,
+          "height": 29
+        },
+        {
+          "number": 11,
+          "x": 108,
+          "y": 97.953125,
+          "width": 82.390625,
+          "height": 29
+        },
+        {
+          "number": 12,
+          "x": 198.390625,
+          "y": 97.953125,
+          "width": 78,
+          "height": 29
+        },
+        {
+          "number": 13,
+          "x": 22,
+          "y": 134.953125,
+          "width": 104,
+          "height": 29
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
+  "device": "desktop",
+  "syntheticOnly": true,
+  "images": [
+    {
+      "key": "handoff",
+      "name": "desktop-handoff.png",
+      "sha256": "c3a6d10bd69bf67ae8df06f11cb489e296a66f45e9cb74ad631af0e098422a32",
+      "width": 1280,
+      "height": 260,
+      "controls": [
+        "json-export",
+        "json-import"
+      ],
+      "rects": [
+        {
+          "number": 1,
+          "x": 208.171875,
+          "y": 146,
+          "width": 158.734375,
+          "height": 31.5
+        },
+        {
+          "number": 2,
+          "x": 653,
+          "y": 84,
+          "width": 265,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "key": "mapping",
+      "name": "desktop-mapping.png",
+      "sha256": "d4af3fde7bd65f37970b2e2d91ec2617121e54c84000f9b92d3ea84cdf711693",
+      "width": 1280,
+      "height": 260,
+      "controls": [
+        "map-current",
+        "map-previous",
+        "map-single",
+        "map-double"
+      ],
+      "rects": [
+        {
+          "number": 3,
+          "x": 149.625,
+          "y": 109.5,
+          "width": 102,
+          "height": 19
+        },
+        {
+          "number": 4,
+          "x": 372.875,
+          "y": 109.5,
+          "width": 102,
+          "height": 19
+        },
+        {
+          "number": 5,
+          "x": 136.625,
+          "y": 133,
+          "width": 102,
+          "height": 19
+        },
+        {
+          "number": 6,
+          "x": 346.875,
+          "y": 133,
+          "width": 102,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "key": "scanner",
+      "name": "desktop-scanner.png",
+      "sha256": "67581f497f2e2190a2cbcb7a4d790c479fcf7775f982fb2892b36616bf9e03e1",
+      "width": 1280,
+      "height": 260,
+      "controls": [
+        "month-double",
+        "operator",
+        "barcode-enter",
+        "reset"
+      ],
+      "rects": [
+        {
+          "number": 7,
+          "x": 232.40625,
+          "y": 81,
+          "width": 55.625,
+          "height": 15
+        },
+        {
+          "number": 8,
+          "x": 394.03125,
+          "y": 106.5,
+          "width": 387.96875,
+          "height": 29.5
+        },
+        {
+          "number": 9,
+          "x": 42,
+          "y": 149,
+          "width": 260,
+          "height": 29.5
+        },
+        {
+          "number": 20,
+          "x": 395.78125,
+          "y": 148,
+          "width": 80,
+          "height": 31.5
+        }
+      ]
+    },
+    {
+      "key": "undo",
+      "name": "desktop-undo.png",
+      "sha256": "3f62a76399d7305bdc49a20b0bb3e0fe9a7246c139fcb2182a60c86b510e4dfd",
+      "width": 1280,
+      "height": 300,
+      "controls": [
+        "undo"
+      ],
+      "rects": [
+        {
+          "number": 19,
+          "x": 1179.875,
+          "y": 139.5,
+          "width": 38,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "key": "filters",
+      "name": "desktop-filters.png",
+      "sha256": "000e49b51eb72adec25277589a3fac79b458e7679b33438cf8702ae3c5ec8b00",
+      "width": 1280,
+      "height": 260,
+      "controls": [
+        "search",
+        "filter-all",
+        "filter-issue",
+        "filter-return",
+        "filter-incomplete"
+      ],
+      "rects": [
+        {
+          "number": 14,
+          "x": 735.328125,
+          "y": 115,
+          "width": 150,
+          "height": 29.5
+        },
+        {
+          "number": 15,
+          "x": 895.328125,
+          "y": 118,
+          "width": 46,
+          "height": 27.5
+        },
+        {
+          "number": 16,
+          "x": 951.21875,
+          "y": 117,
+          "width": 87,
+          "height": 29.5
+        },
+        {
+          "number": 17,
+          "x": 1048.109375,
+          "y": 117,
+          "width": 87,
+          "height": 29.5
+        },
+        {
+          "number": 18,
+          "x": 1145,
+          "y": 117,
+          "width": 87,
+          "height": 29.5
+        }
+      ]
+    },
+    {
+      "key": "notes",
+      "name": "desktop-notes.png",
+      "sha256": "2e5a501be0b106f6fe3183bc35904a0c7e6732a942209599deb93e523b63da8f",
+      "width": 1280,
+      "height": 260,
+      "controls": [
+        "quick-lost",
+        "quick-transfer",
+        "quick-disabled",
+        "quick-new"
+      ],
+      "rects": [
+        {
+          "number": 10,
+          "x": 334.890625,
+          "y": 115.5,
+          "width": 78,
+          "height": 29.5
+        },
+        {
+          "number": 11,
+          "x": 420.890625,
+          "y": 115.5,
+          "width": 81.625,
+          "height": 29.5
+        },
+        {
+          "number": 12,
+          "x": 510.515625,
+          "y": 115.5,
+          "width": 78,
+          "height": 29.5
+        },
+        {
+          "number": 13,
+          "x": 596.515625,
+          "y": 115.5,
+          "width": 104,
+          "height": 29.5
+        }
+      ]
+    }
+  ]
+}

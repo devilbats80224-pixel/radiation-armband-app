@@ -23,7 +23,7 @@
         <a class="hero-btn secondary" href="../index.html" download="輻射臂章檢點工具.html">下載單一 HTML（可離線使用）</a>
       </div>
 
-      <p class="original-guide-note">保留原版 12 步主流程、操作卡、圖示順序與三份附錄；圖 7、11、16 仍是流程／資料交接示意，不是現場實拍。使用上方「列印／另存 PDF」可取得本次更新版完整圖文。</p>
+      <p class="original-guide-note">保留原版 12 步主流程、操作卡、圖示順序與三份附錄；圖 7、11、16 仍是流程／資料交接示意，不是現場實拍。使用上方「列印／另存 PDF」可取得本次更新版完整圖文。 <a class="detail-jump" href="#function-details">主流程後：功能與按鈕詳解</a></p>
       <div class="quick-flow">
         <h2>快速流程總覽（先看這 12 步）</h2>
         <ol>
@@ -327,6 +327,187 @@
         </aside>
       </div>
     </section>
+
+<section class="panel button-details" id="function-details" aria-labelledby="function-details-title">
+<h2 id="function-details-title">功能與按鈕詳解</h2>
+<p class="detail-intro">完成上方 12 步主流程後，需要交接、查找、補充例外或修正紀錄時，可依下方畫面紅框號碼查找功能。每組保留實際相關介面與結果；電腦／手機畫面為合成教學名單實測，點圖片本身可另開原尺寸。</p>
+<article class="detail-group" data-detail-group="handoff"><h3>交接與作業狀態</h3><p>在同一名單匯入區可看到 JSON 匯入以及匯出作業狀態。</p>
+<div class="detail-screens">
+<figure class="detail-screen desktop"><figcaption class="detail-view-label">電腦操作</figcaption><a href="details/desktop-handoff.png" target="_blank" rel="noopener" aria-label="開啟電腦操作畫面"><img src="details/desktop-handoff.png" alt="電腦操作：交接與作業狀態實際相關介面，紅框標示控制號碼"></a></figure>
+<figure class="detail-screen mobile"><figcaption class="detail-view-label">手機操作</figcaption><a href="details/mobile-handoff.png" target="_blank" rel="noopener" aria-label="開啟手機操作畫面"><img src="details/mobile-handoff.png" alt="手機操作：交接與作業狀態實際相關介面，紅框標示控制號碼"></a></figure>
+</div><div class="detail-explanations">
+<article class="detail-control" data-control="json-export"><h4><span class="control-number">1</span>匯出作業狀態檔（JSON）</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>交接時保留尚未完成的掃描、名單、欄位對應與狀態，不必下一班重新開始。</dd></div>
+<div><dt>何時使用</dt><dd>還有作業需接續，或準備關閉網頁時。</dd></div>
+<div><dt>怎麼操作</dt><dd>確認目前名單及狀態，按「匯出作業狀態檔」，保管下載的 JSON。</dd></div>
+<div><dt>操作結果</dt><dd>下載目前作業狀態，並非最終 Excel 報表。</dd></div>
+<div><dt>下一步</dt><dd>將檔案依核准管道交接；下一位使用匯入作業狀態檔。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="json-import"><h4><span class="control-number">2</span>匯入作業狀態檔（JSON）</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>回復上一次人工交接的狀態，避免漏掉已做的記錄或重複刷。</dd></div>
+<div><dt>何時使用</dt><dd>接手之前未做完、已匯出的作業。</dd></div>
+<div><dt>怎麼操作</dt><dd>選取 JSON；若已載入名單，系統詢問保留目前名單並套用狀態（確定），或以狀態檔覆蓋（取消）。</dd></div>
+<div><dt>操作結果</dt><dd>回復或套用狀態及掃描紀錄；選項的影響不同。</dd></div>
+<div><dt>下一步</dt><dd>比對名單、人員、欄位與完成數量再繼續，勿誤選覆蓋。</dd></div>
+</dl></article>
+</div></article>
+<article class="detail-group" data-detail-group="mapping"><h3>欄位對應</h3><p>名單預覽與四個對應欄位一起核對，不能只看單一選項。</p>
+<div class="detail-screens">
+<figure class="detail-screen desktop"><figcaption class="detail-view-label">電腦操作</figcaption><a href="details/desktop-mapping.png" target="_blank" rel="noopener" aria-label="開啟電腦操作畫面"><img src="details/desktop-mapping.png" alt="電腦操作：欄位對應實際相關介面，紅框標示控制號碼"></a></figure>
+<figure class="detail-screen mobile"><figcaption class="detail-view-label">手機操作</figcaption><a href="details/mobile-mapping.png" target="_blank" rel="noopener" aria-label="開啟手機操作畫面"><img src="details/mobile-mapping.png" alt="手機操作：欄位對應實際相關介面，紅框標示控制號碼"></a></figure>
+</div><div class="detail-explanations">
+<article class="detail-control" data-control="map-current"><h4><span class="control-number">3</span>本期領取打勾欄</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>指定發放結果寫入名單的哪個欄位，避免在錯欄打勾。</dd></div>
+<div><dt>何時使用</dt><dd>匯入後欄位對應需核對或原檔標題不同。</dd></div>
+<div><dt>怎麼操作</dt><dd>下拉選擇本期領取欄；合成例選本期領取。</dd></div>
+<div><dt>操作結果</dt><dd>發放模式記錄的打勾欄指向所選欄位。</dd></div>
+<div><dt>下一步</dt><dd>與上期繳回欄分別核對，再選本期種類。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="map-previous"><h4><span class="control-number">4</span>上期繳回打勾欄</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>分開領取與繳回兩種狀態，避免互相覆蓋。</dd></div>
+<div><dt>何時使用</dt><dd>匯入後核對繳回欄位，或原檔標題不同。</dd></div>
+<div><dt>怎麼操作</dt><dd>下拉選擇上期繳回欄；合成例選上期繳回。</dd></div>
+<div><dt>操作結果</dt><dd>繳回成功寫到所選欄位。</dd></div>
+<div><dt>下一步</dt><dd>確認不是本期欄位，再核對兩個條碼欄。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="map-single"><h4><span class="control-number">5</span>單月份條碼欄</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>指定單月份臂章條碼比對來源，避免使用另一個月型條碼。</dd></div>
+<div><dt>何時使用</dt><dd>名單載入後核對欄位對應。</dd></div>
+<div><dt>怎麼操作</dt><dd>下拉選擇單月份條碼欄。</dd></div>
+<div><dt>操作結果</dt><dd>若本期單月份，發放依此欄；若本期雙月份，繳回依此欄。</dd></div>
+<div><dt>下一步</dt><dd>同時核對雙月份欄與本期種類。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="map-double"><h4><span class="control-number">6</span>雙月份條碼欄</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>指定雙月份臂章條碼比對來源，保留月型切換的正確對應。</dd></div>
+<div><dt>何時使用</dt><dd>名單載入後核對欄位對應。</dd></div>
+<div><dt>怎麼操作</dt><dd>下拉選擇雙月份條碼欄。</dd></div>
+<div><dt>操作結果</dt><dd>若本期雙月份，發放依此欄；若本期單月份，繳回依此欄。</dd></div>
+<div><dt>下一步</dt><dd>確認兩欄不混用後再開始掃描。</dd></div>
+</dl></article>
+</div></article>
+<article class="detail-group" data-detail-group="scanner"><h3>掃描前設定與掃描入口</h3><p>同一掃描區的月型、操作者／班別、條碼輸入與重置；重置不是單筆撤銷。</p>
+<div class="detail-screens">
+<figure class="detail-screen desktop"><figcaption class="detail-view-label">電腦操作</figcaption><a href="details/desktop-scanner.png" target="_blank" rel="noopener" aria-label="開啟電腦操作畫面"><img src="details/desktop-scanner.png" alt="電腦操作：掃描前設定與掃描入口實際相關介面，紅框標示控制號碼"></a></figure>
+<figure class="detail-screen mobile"><figcaption class="detail-view-label">手機操作</figcaption><a href="details/mobile-scanner.png" target="_blank" rel="noopener" aria-label="開啟手機操作畫面"><img src="details/mobile-scanner.png" alt="手機操作：掃描前設定與掃描入口實際相關介面，紅框標示控制號碼"></a></figure>
+</div><div class="detail-explanations">
+<article class="detail-control" data-control="month-double"><h4><span class="control-number">7</span>本期發放臂章種類：雙月份</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>本期與上期使用不同月型條碼，因此要先決定本期種類。</dd></div>
+<div><dt>何時使用</dt><dd>本期名單實際對應雙月份時。</dd></div>
+<div><dt>怎麼操作</dt><dd>在本期發放臂章種類選雙月份。</dd></div>
+<div><dt>操作結果</dt><dd>發放比對雙月份欄、繳回比對單月份欄。</dd></div>
+<div><dt>下一步</dt><dd>再選發放或繳回模式；核對結果，不要只看條碼相似。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="operator"><h4><span class="control-number">8</span>操作者／班別（選填）</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>讓交接紀錄能知道由誰或哪一班處理。</dd></div>
+<div><dt>何時使用</dt><dd>開始掃描前，需要保留班別或授權操作者資訊時。</dd></div>
+<div><dt>怎麼操作</dt><dd>輸入核准的名稱或班別；合成例使用教學交接班。</dd></div>
+<div><dt>操作結果</dt><dd>後續掃描紀錄會帶入此欄；不影響條碼查找。</dd></div>
+<div><dt>下一步</dt><dd>換班時更新並確認下一筆掃描紀錄。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="barcode-enter"><h4><span class="control-number">9</span>條碼輸入與 Enter</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>掃描器通常會送出 Enter，讓使用者無須逐筆再按處理掃描。</dd></div>
+<div><dt>何時使用</dt><dd>已完成名單和月型／模式核對後。</dd></div>
+<div><dt>怎麼操作</dt><dd>條碼輸入框輸入或掃描後按 Enter；也可使用處理掃描按鈕。</dd></div>
+<div><dt>操作結果</dt><dd>依現行模式處理該筆並顯示結果。</dd></div>
+<div><dt>下一步</dt><dd>先核對當筆訊息、姓名及模式，再刷下一筆。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="reset"><h4><span class="control-number">20</span>重置所有</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>在確定要從頭處理同一份名單時，清掉當前掃描歷史與全部打勾；不要用於單筆誤刷。</dd></div>
+<div><dt>何時使用</dt><dd>只有確認需要整批重新檢點，並備妥必要匯出或交接檔後。</dd></div>
+<div><dt>怎麼操作</dt><dd>按重置所有；閱讀確認訊息，確定才執行，取消則保留。</dd></div>
+<div><dt>操作結果</dt><dd>清除工作中兩個打勾欄、掃描紀錄及對應本機快取；原 Excel 檔不被清除。</dd></div>
+<div><dt>下一步</dt><dd>重新核對名單、應檢點目標、月型及模式再開始。</dd></div>
+</dl></article>
+</div></article>
+<article class="detail-group" data-detail-group="notes"><h3>快速備註及例外記錄</h3><p>在先前成功辨識的當筆資料上使用快捷備註；同一區也可看到最新掃描訊息。</p>
+<div class="detail-screens">
+<figure class="detail-screen desktop"><figcaption class="detail-view-label">電腦操作</figcaption><a href="details/desktop-notes.png" target="_blank" rel="noopener" aria-label="開啟電腦操作畫面"><img src="details/desktop-notes.png" alt="電腦操作：快速備註及例外記錄實際相關介面，紅框標示控制號碼"></a></figure>
+<figure class="detail-screen mobile"><figcaption class="detail-view-label">手機操作</figcaption><a href="details/mobile-notes.png" target="_blank" rel="noopener" aria-label="開啟手機操作畫面"><img src="details/mobile-notes.png" alt="手機操作：快速備註及例外記錄實際相關介面，紅框標示控制號碼"></a></figure>
+</div><div class="detail-explanations">
+<article class="detail-control" data-control="quick-lost"><h4><span class="control-number">10</span>快速備註：臂章遺失</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>把當筆最後成功辨識的人員異常原因保留在名單及紀錄，以便後續追蹤。</dd></div>
+<div><dt>何時使用</dt><dd>剛掃描完確定要補記此原因時。</dd></div>
+<div><dt>怎麼操作</dt><dd>按此快捷鍵；在跳出的備註編輯框確認或修改，取消則不寫入。</dd></div>
+<div><dt>操作結果</dt><dd>目前名單該列與最新掃描紀錄備註更新；此詞本身不自動停用。</dd></div>
+<div><dt>下一步</dt><dd>核對人員、備註與檢點結果，依既有作業規範處理。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="quick-transfer"><h4><span class="control-number">11</span>快速備註：離職／調職</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>標明人員狀態，避免將不應作業的名單列誤計入。</dd></div>
+<div><dt>何時使用</dt><dd>剛掃描後確認需註記離職或調職時。</dd></div>
+<div><dt>怎麼操作</dt><dd>按快捷鍵並核對編輯框；不要未確認就寫入。</dd></div>
+<div><dt>操作結果</dt><dd>預設詞含離職；現行程式把含離職的列排除於應檢點。若實際調職不應排除，需核對編輯內容。</dd></div>
+<div><dt>下一步</dt><dd>回看名單狀態與應發／應繳數量。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="quick-disabled"><h4><span class="control-number">12</span>快速備註：本月停用</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>清楚標記本月不應計入的列，避免檢點數量被不適用人員拉高。</dd></div>
+<div><dt>何時使用</dt><dd>剛掃描後已確認本月停用且應寫入備註時。</dd></div>
+<div><dt>怎麼操作</dt><dd>按快捷鍵，核對人員與備註編輯框再確定。</dd></div>
+<div><dt>操作結果</dt><dd>含停用的列被排除於應發／應繳計數。</dd></div>
+<div><dt>下一步</dt><dd>確認停用正確，核對更新後數量。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="quick-new"><h4><span class="control-number">13</span>快速備註：新進只領本期</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>新進人員可能只需本期發放，不應當成缺少上期繳回。</dd></div>
+<div><dt>何時使用</dt><dd>確定該人員屬新進只領本期時。</dd></div>
+<div><dt>怎麼操作</dt><dd>按快捷鍵，核對人員與內容再確定。</dd></div>
+<div><dt>操作結果</dt><dd>在現行程式中仍計入應發放，但不計入應繳回；不是把繳回打勾。</dd></div>
+<div><dt>下一步</dt><dd>核對檢點目標與名單備註，不把例外當成已繳回。</dd></div>
+</dl></article>
+</div></article>
+<article class="detail-group" data-detail-group="filters"><h3>名單狀態查找和未完成篩選</h3><p>狀態表與搜尋、四個篩選控制一起看。</p>
+<div class="detail-screens">
+<figure class="detail-screen desktop"><figcaption class="detail-view-label">電腦操作</figcaption><a href="details/desktop-filters.png" target="_blank" rel="noopener" aria-label="開啟電腦操作畫面"><img src="details/desktop-filters.png" alt="電腦操作：名單狀態查找和未完成篩選實際相關介面，紅框標示控制號碼"></a></figure>
+<figure class="detail-screen mobile"><figcaption class="detail-view-label">手機操作</figcaption><a href="details/mobile-filters.png" target="_blank" rel="noopener" aria-label="開啟手機操作畫面"><img src="details/mobile-filters.png" alt="手機操作：名單狀態查找和未完成篩選實際相關介面，紅框標示控制號碼"></a></figure>
+</div><div class="detail-explanations">
+<article class="detail-control" data-control="search"><h4><span class="control-number">14</span>狀態表搜尋</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>在長名單快速查找指定人員或單位，無須逐列滑動。</dd></div>
+<div><dt>何時使用</dt><dd>核對異常、追蹤未完成或交接查找人員時。</dd></div>
+<div><dt>怎麼操作</dt><dd>在搜尋框輸入姓名、工號或單位等字串。</dd></div>
+<div><dt>操作結果</dt><dd>狀態表按現有列內容即時篩選，不改原名單。</dd></div>
+<div><dt>下一步</dt><dd>確認所找人員；清空搜尋回到目前篩選範圍。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="filter-all"><h4><span class="control-number">15</span>篩選：全部</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>回到完整狀態表，避免只看未完成時錯把已完成的列當作消失。</dd></div>
+<div><dt>何時使用</dt><dd>想重新核對全名單或切換篩選範圍時。</dd></div>
+<div><dt>怎麼操作</dt><dd>按全部；必要時清空搜尋框。</dd></div>
+<div><dt>操作結果</dt><dd>顯示符合搜尋條件的完整狀態表列。</dd></div>
+<div><dt>下一步</dt><dd>再選特定未完成篩選，或回總覽核對。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="filter-issue"><h4><span class="control-number">16</span>篩選：本期未發放</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>集中查看現行未發放條件的列，方便追蹤本期發放。</dd></div>
+<div><dt>何時使用</dt><dd>發放中或結束前核對遺漏。</dd></div>
+<div><dt>怎麼操作</dt><dd>按本期未發放，必要時先清空搜尋。</dd></div>
+<div><dt>操作結果</dt><dd>顯示未停用、有條碼且本期發放未打勾的列。</dd></div>
+<div><dt>下一步</dt><dd>核對名單和例外備註，再處理真正尚未完成的對象。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="filter-return"><h4><span class="control-number">17</span>篩選：上期未繳回</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>集中查看現行未繳回條件的列，方便追蹤上期繳回。</dd></div>
+<div><dt>何時使用</dt><dd>繳回中或結束前核對。</dd></div>
+<div><dt>怎麼操作</dt><dd>按上期未繳回；必要時清空搜尋。</dd></div>
+<div><dt>操作結果</dt><dd>顯示未停用、有條碼且上期繳回未打勾的列。</dd></div>
+<div><dt>下一步</dt><dd>再核對新進等不需繳回備註與應繳計數，勿將例外當缺漏。</dd></div>
+</dl></article>
+<article class="detail-control" data-control="filter-incomplete"><h4><span class="control-number">18</span>篩選：全部未完成</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>同時查看本期或上期仍缺一個狀態的列，避免兩個階段分開看而漏掉整體進度。</dd></div>
+<div><dt>何時使用</dt><dd>交接或收尾時。</dd></div>
+<div><dt>怎麼操作</dt><dd>按全部未完成，確認搜尋是否已清空。</dd></div>
+<div><dt>操作結果</dt><dd>顯示未停用、有條碼且兩個打勾未全部完成的列。</dd></div>
+<div><dt>下一步</dt><dd>逐項核對例外備註及總覽，再匯出或交接。</dd></div>
+</dl></article>
+</div></article>
+<article class="detail-group" data-detail-group="undo"><h3>掃描紀錄：單筆撤銷</h3><p>在實際掃描紀錄對應列的最右操作欄。手機可在表格內左右滑動，保留當筆結果與撤銷按鈕。</p>
+<div class="detail-screens">
+<figure class="detail-screen desktop"><figcaption class="detail-view-label">電腦操作</figcaption><a href="details/desktop-undo.png" target="_blank" rel="noopener" aria-label="開啟電腦操作畫面"><img src="details/desktop-undo.png" alt="電腦操作：掃描紀錄：單筆撤銷實際相關介面，紅框標示控制號碼"></a></figure>
+<figure class="detail-screen mobile"><figcaption class="detail-view-label">手機操作</figcaption><a href="details/mobile-undo.png" target="_blank" rel="noopener" aria-label="開啟手機操作畫面"><img src="details/mobile-undo.png" alt="手機操作：掃描紀錄：單筆撤銷實際相關介面，紅框標示控制號碼"></a></figure>
+</div><div class="detail-explanations">
+<article class="detail-control" data-control="undo"><h4><span class="control-number">19</span>掃描紀錄：撤銷</h4><dl class="detail-facts">
+<div><dt>為什麼有這個功能</dt><dd>只取消誤刷的單筆紀錄，不必清空整批檢點。</dd></div>
+<div><dt>何時使用</dt><dd>確認某筆記錄錯誤時。</dd></div>
+<div><dt>怎麼操作</dt><dd>在該筆掃描紀錄按撤銷，核對人員、條碼和動作後確認。</dd></div>
+<div><dt>操作結果</dt><dd>現行程式將紀錄標示已撤銷；若仍能找到原對應列，回復該筆狀態。</dd></div>
+<div><dt>下一步</dt><dd>核對目前總覽，再以正確模式重刷；原對應列找不到時不要假定狀態已回復。</dd></div>
+</dl></article>
+</div></article>
+</section>
 
     <section class="panel appendix" id="appendix-a">
       <h2>附錄 A：常見異常快速處理</h2>

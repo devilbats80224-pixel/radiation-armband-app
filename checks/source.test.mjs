@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+import {extraControlIds,extraGroups} from './extra-controls.mjs';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const read=p=>fs.readFileSync(path.join(site,p));
 const app=read('index.html').toString(),sop=read('sop/index.html').toString();
@@ -54,7 +55,7 @@ test('all twelve SOP steps retained; actual screenshot evidence from synthetic r
  assert.deepEqual([...refs].sort(),all.map(x=>x.name).sort());
  assert.match(sop,/非實體 iPhone 截圖/);
  assert.doesNotMatch(sop,/iPhone 操作/);
- assert.equal((sop.match(/電腦操作/g)||[]).length,15);assert.equal((sop.match(/手機操作/g)||[]).length,15);
+ const originalCore=sop.split('<section class="panel button-details"')[0];assert.equal((originalCore.match(/電腦操作/g)||[]).length,15);assert.equal((originalCore.match(/手機操作/g)||[]).length,15);
  for(const e of r.images){assert(e.width>=320 && e.width<=500 && e.height>=200 && e.height<=320,'desktop exact control-context capture');}
  for(const im of all){
   const b=read('sop/images/'+im.name);assert.equal(sha(b),im.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[im.width,im.height]);
@@ -82,4 +83,34 @@ test('exact historical 12-step baseline pins preserve operation cards, quick-flo
  assert.match(sop,/<link rel="stylesheet" href="guide.css">/);
  assert.doesNotMatch(sop,/<style\b|\sstyle=|\sonclick=/i);
  assert.match(sop,/id="printGuide"/);
+});
+
+test('supplementary function explanations and grouped authentic evidence are complete and separate from original main workflow',()=>{
+ const rows=JSON.parse(fs.readFileSync(new URL('./button-details.json',import.meta.url),'utf8'));
+ assert.deepEqual(rows.map(x=>x.id),extraControlIds);
+ const section=sop.match(/<section class="panel button-details"[\s\S]*?<\/section>/)?.[0];assert.ok(section);
+ assert.ok(sop.indexOf('id="step-12"')<sop.indexOf('id="function-details"')&&sop.indexOf('id="function-details"')<sop.indexOf('id="appendix-a"'));
+ for(const x of rows){
+  const block=section.match(new RegExp(String.raw`data-control="${x.id}"[\s\S]*?<\/article>`))?.[0];assert.ok(block,x.id);
+  for(const field of ['title','why','when','how','result','next'])assert.ok(x[field]&&block.includes(x[field]),x.id+' '+field);
+  assert.equal((block.match(/<dt>/g)||[]).length,5,x.id);
+ }
+ const provenance=JSON.parse(read('sop/details/capture-provenance.json'));
+ assert.equal(provenance.appSha256,sha(read('index.html')));assert.equal(provenance.syntheticOnly,true);
+ const expectedFiles=new Set(['capture-provenance.json']);
+ for(const device of ['desktop','mobile']){
+  const name=device+'-capture.json',r=JSON.parse(read('sop/details/'+name));expectedFiles.add(name);
+  assert.equal(r.appSha256,provenance.appSha256);assert.equal(r.syntheticOnly,true);assert.equal(r.device,device);
+  assert.deepEqual(Object.fromEntries(r.images.map(x=>[x.key,x.controls])),extraGroups);
+  assert.equal(r.images.length,6);
+  for(const im of r.images){
+   expectedFiles.add(im.name);const b=read('sop/details/'+im.name);assert.equal(sha(b),im.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[im.width,im.height]);
+   assert.equal(im.rects.length,im.controls.length);
+   for(let i=0;i<im.rects.length;i++){const q=im.rects[i];assert.equal(q.number,extraControlIds.indexOf(im.controls[i])+1);assert(q.x>=0&&q.y>=0&&q.x+q.width<=im.width+1&&q.y+q.height<=im.height+1);}
+   assert.equal((section.match(new RegExp('src="details/'+im.name+'"','g'))||[]).length,1);
+  }
+ }
+ assert.deepEqual(fs.readdirSync(path.join(site,'sop/details')).sort(),[...expectedFiles].sort());
+ assert.equal((section.match(/<img /g)||[]).length,12);
+ assert.doesNotMatch(section,/查看完整原始截圖/);
 });

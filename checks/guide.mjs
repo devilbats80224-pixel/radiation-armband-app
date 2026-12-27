@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {chromium,webkit,devices} from 'playwright';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
-const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png)$/;
+const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png|details\/(desktop|mobile)-(handoff|mapping|scanner|notes|filters|undo)\.png)$/;
 const server=createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');let path=u.pathname;
  if(path==='/sop/')path='/sop/index.html';
@@ -14,7 +14,7 @@ const server=createServer((req,res)=>{
  catch{res.writeHead(404);res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
-const capture=process.env.SOP_GUIDE_CAPTURE_DIR;
+const capture=process.env.SOP_GUIDE_CAPTURE_DIR,detailCapture=process.env.SOP_DETAIL_REVIEW_DIR;
 const variants=[{name:'desktop',engine:chromium,opts:{viewport:{width:1280,height:900}},sizes:[[1280,900]]},{name:'android',engine:chromium,opts:devices['Pixel 7'],sizes:[[320,640],[375,667],[390,844],[430,932],[844,390]]},{name:'ios',engine:webkit,opts:devices['iPhone 13'],sizes:[[320,640],[375,667],[390,844],[430,932],[844,390]]}];
 try{
  for(const v of variants){
@@ -53,10 +53,22 @@ try{
       if(mobile){if(visible(grid)||!visible(m)||!inside(m))bad.push('mobile-copy');for(const r of m.querySelectorAll('.copy-range'))if(!visible(r)||!inside(r)||parseFloat(getComputedStyle(r).borderTopWidth)!==4)bad.push('mobile-range');}
       else{if(visible(m)||!visible(grid)||!inside(grid))bad.push('desktop-copy');const head=grid.querySelector('th:nth-child(2)');if(parseFloat(getComputedStyle(head).borderLeftWidth)!==4||parseFloat(getComputedStyle(head).borderTopWidth)!==4)bad.push('desktop-range');}
      }
-     return {bad,pairs:pairCount,figures:document.images.length,flows:flow.map(x=>x.children.length)};
+     const details=document.querySelector('#function-details');
+     if(details){
+      const groups=[...details.querySelectorAll('.detail-group')];if(groups.length!==6||details.querySelectorAll('.detail-control').length!==20)bad.push('detail-completeness');
+      for(const d of groups){if(!inside(d)||d.querySelectorAll('img').length!==2)bad.push('detail-group');for(const i of d.querySelectorAll('img'))if(!i.complete||!i.naturalWidth||!visible(i)||!inside(i))bad.push('detail-image');}
+      for(const c of details.querySelectorAll('.detail-control'))if(!inside(c)||c.querySelectorAll('dt').length!==5)bad.push('detail-facts');
+     }
+     return {bad,pairs:pairCount,figures:document.querySelectorAll('.device-screens img').length,flows:flow.map(x=>x.children.length),details:details?.querySelectorAll('img').length??0};
     },{width});
-    assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[15,30,[4,5]]);
+    assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[15,30,[4,5]]);assert.equal(r.details,12);
     console.log('Original workflow actual guide',v.name,width,height,'12 steps, 30 real screenshots, historical flow cards 4+5 and exact copy region');
+    if(detailCapture&&(v.name==='desktop'||(v.name==='ios'&&width===390))){
+     mkdirSync(detailCapture,{recursive:true});
+     for(const [label,selector] of [['handoff','[data-detail-group="handoff"] .detail-screens'],['filters','[data-detail-group="filters"] .detail-screens'],['purpose','[data-control="json-export"]']]){
+      await page.locator(selector).screenshot({path:resolve(detailCapture,v.name+'-'+label+'.png'),animations:'disabled',scale:'css'});
+     }
+    }
     if(capture&&(v.name==='desktop'||(v.name==='ios'&&width===390))){
      mkdirSync(capture,{recursive:true});
      for(const [label,selector] of [['step-1','#step-1'],['figure-7','[data-original-figure="7"]'],['figure-11','[data-original-figure="11"]'],['figure-16','[data-original-figure="16"]']]){
