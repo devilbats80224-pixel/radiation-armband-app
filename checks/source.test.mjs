@@ -47,7 +47,9 @@ test('all twelve SOP steps retained; actual screenshot evidence from synthetic r
  assert.deepEqual(r.downloadSheets,['更新後名單','單位統計看板','掃描紀錄']);
  assert.equal(r.handoffRestored,true);assert.equal(r.offlineImportAndScan,true);assert.equal(r.pageErrors,0);
  for(let i=1;i<=12;i++)assert.match(sop,new RegExp('id="step-'+i+'"'));
- assert.match(sop,/合成教學示意（非現場實拍）/);
+ assert.equal(sha(read('sop/original/07_department_bag_sorting.png')),'2ad82f1f5c169b4eb2f1cc643a2174e0e64579a7283a3eedc062732ef1c15f4e');
+ assert.equal(sha(read('sop/original/11_cabinet_exchange_flow.png')),'00dc07f1294eab7b988cec762e221ae964cfd4ca81695fbe1936d95af2503f61');
+ assert.equal((sop.match(/<figure\b/g)||[]).length,16);
  assert.match(sop,/合成教學示意（非 Excel 實拍）/);
  const refs=[...sop.matchAll(/<img[^>]+src="images\/([^"]+)"/g)].map(m=>m[1]);
  const all=[...r.images,...mobile.images];
@@ -69,7 +71,7 @@ test('exact historical 12-step baseline pins preserve operation cards, quick-flo
  for(const [name,pattern] of Object.entries(patterns)){
   const found=(sop.match(pattern)||[]).map(x=>sha(Buffer.from(x)));
   const pins=p.originalTextBlocks[name];let next=0;for(const h of found)if(h===pins[next])next++;
-  assert.equal(next,pins.length,'historical original ordered semantic blocks: '+name);
+  assert.deepEqual(found,pins,'historical original exact semantic blocks (no extra original captions/headings): '+name);
  }
  assert.deepEqual(p.originalTextBlocks.operationCards.length,12);
  for(const [id,key] of [[7,'originalFigure7'],[11,'originalFigure11']]){
@@ -82,4 +84,14 @@ test('exact historical 12-step baseline pins preserve operation cards, quick-flo
  assert.match(sop,/<link rel="stylesheet" href="guide.css">/);
  assert.doesNotMatch(sop,/<style\b|\sstyle=|\sonclick=/i);
  assert.match(sop,/id="printGuide"/);
+ assert.doesNotMatch(sop,/original-guide-note|flow-detail|圖 14b|功能與按鈕詳解/);
+});
+
+test('original HTML body remains exact outside allowed figure visual replacement and safe action links',()=>{
+ const pins=JSON.parse(fs.readFileSync(new URL('./original-sop-pins.json',import.meta.url),'utf8'));
+ const originalBody=sop.slice(sop.indexOf('<body>'),sop.indexOf('</body>')+7)
+  .replace(/\n        <div>操作畫面使用合成教學名單[^<]+<\/div>/,'')
+  .replace(/<div class="hero-actions">[\s\S]*?<\/div>/,'<div class="hero-actions"></div>')
+  .replace(/(<figure\b[^>]*>)[\s\S]*?(<figcaption>[\s\S]*?<\/figcaption>)[\s\S]*?<\/figure>/g,'$1$2</figure>');
+ assert.equal(sha(Buffer.from(originalBody)),pins.originalBodyOutsideApprovedVisualAndLinkSubstitutionSHA256);
 });

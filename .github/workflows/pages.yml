@@ -52,7 +52,7 @@ jobs:
       - name: Original 12-step guide desktop and mobile preservation
         id: original-guide
         env:
-          CAPTURE_RESTORE: ${{ github.event_name == 'pull_request' && github.head_ref == 'docs/restore-original-workflow' }}
+          CAPTURE_RESTORE: ${{ github.event_name == 'pull_request' && github.head_ref == 'docs/exact-original-phone-pairs' }}
         run: |
           set -o pipefail
           if [ "$CAPTURE_RESTORE" = true ]; then
