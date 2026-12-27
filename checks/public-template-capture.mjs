@@ -58,7 +58,7 @@ try{
  const ret=page.locator('input[name="scanMode"][value="return"]');await ret.check();
  await frame(page,'12-return-mode.png',ret.locator('..'),'繳回模式');
  await frame(page,'14-summary.png',page.locator('#summaryPills'),'名單狀態總覽（零人員、無掃描）');
- const dashHeading=page.locator('.card').filter({has:page.locator('#dashboardTable')}).locator('.section-title');
+ const dashHeading=page.locator('.section-title').filter({hasText:/^6\. 單位進度看板 \(Dashboard\)$/u});
  await frame(page,'14-dashboard.png',dashHeading,'單位進度看板；尚無資料',{textOnly:true});
  await frame(page,'15-export.png',page.locator('#exportAllBtn'),'匯出完整結果入口，尚無可匯出人員');
  assert.equal(await page.locator('#rosterPreview tbody tr').count(),0);assert.equal(await page.locator('#logTable tbody tr').count(),0);
