@@ -37,14 +37,12 @@ async function image(page,name,loc,target=loc){
    const matches=[];while(walker.nextNode()){const n=walker.currentNode,i=n.data.indexOf(exact);if(i>=0)matches.push([n,i]);}
    if(matches.length!==1)throw Error('exact result text not found');
    const range=document.createRange();range.setStart(matches[0][0],matches[0][1]);range.setEnd(matches[0][0],matches[0][1]+exact.length);r=range.getBoundingClientRect();
-  }else if(r.width>454){const range=document.createRange();range.selectNodeContents(e);const label=range.getBoundingClientRect();if(label.width>0&&label.width<=454&&label.height>0)r=label;}
+  }
   const left=Math.max(3,r.left-3),top=Math.max(3,r.top-3),right=Math.min(vw-3,r.right+3),bottom=Math.min(vh-3,r.bottom+3);
-  if(right-left<8||bottom-top<8||right-left>460)throw Error('exact desktop control viewport bounds');
+  if(r.left<0||r.right>vw+1||r.top<0||r.bottom>vh+1||right-left<8||bottom-top<8)throw Error('exact desktop control viewport bounds');
   const marker=document.createElement('div');marker.id='sop-desktop-marker';marker.setAttribute('aria-hidden','true');
   Object.assign(marker.style,{position:'fixed',left:left+'px',top:top+'px',width:(right-left)+'px',height:(bottom-top)+'px',boxSizing:'border-box',border:'3px solid rgb(225,0,0)',borderRadius:'4px',pointerEvents:'none',zIndex:2147483647});document.body.append(marker);
-  const width=Math.min(vw,Math.max(360,Math.ceil(right-left+42))),height=Math.min(vh,Math.max(210,Math.ceil(bottom-top+150)));
-  const x=Math.max(0,Math.min(vw-width,Math.floor((left+right-width)/2))),y=Math.max(0,Math.min(vh-height,Math.floor((top+bottom-height)/2)));
-  return {x,y,width,height};
+  return {x:0,y:0,width:vw,height:vh};
  },name);
  let b;try{b=await page.screenshot({clip,animations:'disabled',timeout:3000,scale:'css'});}finally{await page.locator('#sop-desktop-marker').evaluate(e=>e.remove());}
  mkdirSync(captureDir,{recursive:true});writeFileSync(resolve(captureDir,name),b);
@@ -100,7 +98,7 @@ try{
  await page.locator('#fileInput').waitFor({state:'visible'});
  await image(page,'01-import.png',page.locator('#fileInput').locator('..'),'#fileInput');
  await importRoster(page);
- await image(page,'02-mapping.png','#mappingSelectors','#colCurrentFlag');
+ await image(page,'02-mapping.png','#mappingSelectors');
  const current=page.locator('input[name="currentType"][value="single"]');
  await current.check();
  await image(page,'03-month.png',current.locator('../..'),current.locator('..'));
@@ -110,6 +108,7 @@ try{
  await page.locator('#barcodeInput').fill('TEACH-S-A');
  await image(page,'05-process.png',page.locator('#processScanBtn').locator('..'),'#processScanBtn');
  await scan(page,'TEACH-S-A','已記錄為發放');assert.equal(await page.locator('#sumIssue').innerText(),'1');
+ await image(page,'06-issue-message.png','.scan-section','#lastMessage');
  await image(page,'06-issue-log.png','#logTable','#logTable tbody tr:first-child td:nth-child(11)');
  await scan(page,'TEACH-S-A','重複掃描');assert.equal(await page.locator('#sumIssue').innerText(),'1');
  await scan(page,'TEACH-S-C','已作廢/停用');assert.equal(await page.locator('#sumIssue').innerText(),'1');
@@ -133,7 +132,7 @@ try{
  await image(page,'13-return-log.png','#logTable','#logTable tbody tr:first-child td:nth-child(11)');
  await scan(page,'TEACH-D-B','已記錄為繳回');assert.equal(await page.locator('#sumReturn').innerText(),'2');
  assert.equal(await page.locator('#sumCompleted').innerText(),'2');
- await image(page,'14-summary.png','#summaryPills','#sumCompleted');
+ await image(page,'14-summary.png','#summaryPills');
  await image(page,'14-dashboard.png','#dashboardTable','#dashboardTable tbody tr:first-child td:nth-child(3)');
  await image(page,'15-export.png',page.locator('#exportAllBtn').locator('..'),'#exportAllBtn');
  const workbook=await download(page,'#exportAllBtn');
