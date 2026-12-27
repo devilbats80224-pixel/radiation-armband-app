@@ -61,6 +61,11 @@ try{
  const dashHeading=page.locator('.section-title').filter({hasText:/^6\. 單位進度看板 \(Dashboard\)$/u});
  await frame(page,'14-dashboard.png',dashHeading,'單位進度看板；尚無資料',{textOnly:true});
  await frame(page,'15-export.png',page.locator('#exportAllBtn'),'匯出完整結果入口，尚無可匯出人員');
+ await frame(page,'17-handoff-import.png',page.locator('.roster-import-state'),'匯入既有 JSON 交接檔入口，未選檔');
+ await frame(page,'18-handoff-export.png',page.locator('#exportStateBtn'),'匯出 JSON 交接檔入口，零人員');
+ await frame(page,'19-quick-note.png',page.locator('.quick-note-btn').first().locator('..'),'快速備註組，只有已成功掃描的人員才能使用');
+ await frame(page,'20-reset.png',page.locator('#resetBtn'),'清除所有掃描紀錄與狀態入口，未按下');
+ await frame(page,'21-status-filter.png',page.locator('.status-filter-controls'),'名單篩選及搜尋組，零人員');
  assert.equal(await page.locator('#rosterPreview tbody tr').count(),0);assert.equal(await page.locator('#logTable tbody tr').count(),0);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  const receipt={schema:'radiation-public-schema-capture-v1',appSha256:hash(app),headers,recordCount:0,scanCount:0,publicHeaderOnly:true,device:mobile?'iPhone 13 WebKit':'desktop Chromium',externalRequestsAllowed:false,images};
