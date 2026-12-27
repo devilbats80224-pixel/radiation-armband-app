@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-const {webkit,devices}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+const {webkit,chromium,devices}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const iphone=devices['iPhone 13'];
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const app=readFileSync(resolve(site,'index.html'));
@@ -86,6 +86,34 @@ function attach(page){
  page.on('pageerror',()=>errors.push('pageerror'));
  page.on('dialog',async d=>{if(d.type()==='prompt'){assert.ok(promptQueue.length,'unexpected prompt');await d.accept(promptQueue.shift());}else await d.accept();});
 }
+async function responsiveMatrix(existing){
+ for(const [engine,launcher,device] of [['webkit',null,'iPhone 13'],['chromium',chromium,'Pixel 7']]){
+  const br=launcher?await launcher.launch({headless:true}):existing;
+  try{for(const width of [320,375,390,430]){
+   const c=await br.newContext({...devices[device],viewport:{width,height:720},serviceWorkers:'block'});
+   c.setDefaultTimeout(6000);await setup(c);
+   try{
+    const p=await c.newPage();attach(p);await p.goto(base+'/app/');await importRoster(p);
+    assert.equal(await p.evaluate(()=>innerWidth),width);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'actual app horizontal overflow at '+engine+' '+width);
+    await p.locator('input[name="currentType"][value="single"]').check();
+    await p.locator('input[name="scanMode"][value="issue"]').check();
+    await p.locator('#operatorInput').fill('教學班別');
+    await scan(p,'TEACH-S-A','已記錄為發放');assert.equal(await p.locator('#sumIssue').innerText(),'1');
+    await p.locator('input[name="scanMode"][value="return"]').check();
+    await scan(p,'TEACH-D-A','已記錄為繳回');assert.equal(await p.locator('#sumReturn').innerText(),'1');
+    assert.equal(await p.locator('#sumCompleted').innerText(),'1');
+    const host='https://guide.test/';
+    await p.route(host+'**',r=>{const name=r.request().url().slice(host.length);if(name==='')return r.fulfill({contentType:'text/html',body:readFileSync(resolve(site,'sop/index.html'))});if(/^images\/(mobile-)?[0-9][0-9]-[a-z-]+\.png$/.test(name))return r.fulfill({contentType:'image/png',body:readFileSync(resolve(site,'sop',name))});return r.abort();});
+    await p.goto(host);await p.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
+    assert.equal(await p.locator('.view-label').filter({hasText:'電腦操作'}).count(),15);assert.equal(await p.locator('.view-label').filter({hasText:'手機操作'}).count(),15);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2&&[...document.images].every(i=>i.getBoundingClientRect().width>0&&i.getBoundingClientRect().width<=innerWidth)),'guide horizontal overflow at '+engine+' '+width);
+    console.log('PASS actual '+engine+' '+width+' roster, issue/return, and guide');
+   }finally{await c.close();}
+  }}finally{if(launcher)await br.close();}
+ }
+ assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
+}
 try{
  browser=await webkit.launch({headless:true});
  const context=await browser.newContext({...iphone,acceptDownloads:true,locale:'zh-TW',serviceWorkers:'block'});
@@ -163,6 +191,7 @@ try{
  await scan(offlinePage,'TEACH-S-A','已記錄為發放');assert.equal(await offlinePage.locator('#sumIssue').innerText(),'1');
  await offline.close();
  assert.deepEqual(errors,[]);
+ if(!captureDir)await responsiveMatrix(browser);
  if(captureDir){
   writeFileSync(resolve(captureDir,'mobile-capture.json'),JSON.stringify({schema:'radiation-armband-iphone-webkit-capture-v1',device:'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:iphone.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,enabled:2,issued:2,returned:2,completed:2,excluded:2,downloadSheets:output.sheets,logRows:output.logRows,handoffRestored:true,offlineScanAfterImport:true,offlineImportAndScan:false,offlineMode:'loaded exact single HTML and imported synthetic roster, then WebKit context offline for scan',offlineFileOpenProof:false,pageErrors:0},null,2)+'\n');
  }

@@ -28,13 +28,25 @@ const syntheticRows=[
 ];
 async function image(page,name,loc,target=loc){
  if(!captureDir)return;
- const el=typeof loc==='string'?page.locator(loc).first():loc;
  const mark=typeof target==='string'?page.locator(target).first():target;
- await el.scrollIntoViewIfNeeded({timeout:2000});
- await mark.evaluate((e,inside)=>{e.style.outline='3px solid rgb(225,0,0)';e.style.outlineOffset=inside?'-3px':'2px'},loc===target);
- const rect=await el.boundingBox();assert(rect&&rect.width>15&&rect.height>10&&rect.width<4000&&rect.height<2400);
- const b=await el.screenshot({animations:'disabled',timeout:3000});
- await mark.evaluate(e=>{e.style.outline='';e.style.outlineOffset=''});
+ await mark.scrollIntoViewIfNeeded({timeout:2500});
+ const clip=await mark.evaluate((e,name)=>{
+  let r=e.getBoundingClientRect();const vw=innerWidth,vh=innerHeight;
+  if(e.id==='lastMessage'){
+   const exact=name==='08-unknown.png'?'名單中找不到':'已記錄為發放',walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+   const matches=[];while(walker.nextNode()){const n=walker.currentNode,i=n.data.indexOf(exact);if(i>=0)matches.push([n,i]);}
+   if(matches.length!==1)throw Error('exact result text not found');
+   const range=document.createRange();range.setStart(matches[0][0],matches[0][1]);range.setEnd(matches[0][0],matches[0][1]+exact.length);r=range.getBoundingClientRect();
+  }else if(r.width>454){const range=document.createRange();range.selectNodeContents(e);const label=range.getBoundingClientRect();if(label.width>0&&label.width<=454&&label.height>0)r=label;}
+  const left=Math.max(3,r.left-3),top=Math.max(3,r.top-3),right=Math.min(vw-3,r.right+3),bottom=Math.min(vh-3,r.bottom+3);
+  if(right-left<8||bottom-top<8||right-left>460)throw Error('exact desktop control viewport bounds');
+  const marker=document.createElement('div');marker.id='sop-desktop-marker';marker.setAttribute('aria-hidden','true');
+  Object.assign(marker.style,{position:'fixed',left:left+'px',top:top+'px',width:(right-left)+'px',height:(bottom-top)+'px',boxSizing:'border-box',border:'3px solid rgb(225,0,0)',borderRadius:'4px',pointerEvents:'none',zIndex:2147483647});document.body.append(marker);
+  const width=Math.min(vw,Math.max(360,Math.ceil(right-left+42))),height=Math.min(vh,Math.max(210,Math.ceil(bottom-top+150)));
+  const x=Math.max(0,Math.min(vw-width,Math.floor((left+right-width)/2))),y=Math.max(0,Math.min(vh-height,Math.floor((top+bottom-height)/2)));
+  return {x,y,width,height};
+ },name);
+ let b;try{b=await page.screenshot({clip,animations:'disabled',timeout:3000,scale:'css'});}finally{await page.locator('#sop-desktop-marker').evaluate(e=>e.remove());}
  mkdirSync(captureDir,{recursive:true});writeFileSync(resolve(captureDir,name),b);
  captures.push({name,sha256:hash(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),selector:typeof target==='string'?target:'exact actual control parent'});
 }
@@ -88,7 +100,7 @@ try{
  await page.locator('#fileInput').waitFor({state:'visible'});
  await image(page,'01-import.png',page.locator('#fileInput').locator('..'),'#fileInput');
  await importRoster(page);
- await image(page,'02-mapping.png','#mappingSelectors');
+ await image(page,'02-mapping.png','#mappingSelectors','#colCurrentFlag');
  const current=page.locator('input[name="currentType"][value="single"]');
  await current.check();
  await image(page,'03-month.png',current.locator('../..'),current.locator('..'));
@@ -98,7 +110,7 @@ try{
  await page.locator('#barcodeInput').fill('TEACH-S-A');
  await image(page,'05-process.png',page.locator('#processScanBtn').locator('..'),'#processScanBtn');
  await scan(page,'TEACH-S-A','已記錄為發放');assert.equal(await page.locator('#sumIssue').innerText(),'1');
- await image(page,'06-issue-log.png','#logTable');
+ await image(page,'06-issue-log.png','#logTable','#logTable tbody tr:first-child td:nth-child(11)');
  await scan(page,'TEACH-S-A','重複掃描');assert.equal(await page.locator('#sumIssue').innerText(),'1');
  await scan(page,'TEACH-S-C','已作廢/停用');assert.equal(await page.locator('#sumIssue').innerText(),'1');
  await scan(page,'TEACH-S-D','已作廢/停用');assert.equal(await page.locator('#sumIssue').innerText(),'1');
@@ -111,17 +123,18 @@ try{
  promptQueue.push('本月新增');
  await rowB.locator('td').nth(4).click();
  await page.waitForFunction(()=>[...document.querySelectorAll('#rosterPreview tbody tr')].some(r=>r.innerText.includes('教學人員乙')&&r.innerText.includes('本月新增')&&r.innerText.includes('TEACH-S-B')));
- await image(page,'09-edit.png','#rosterPreview');
+ await image(page,'09-edit.png','#rosterPreview',rowB.locator('td').nth(7));
+ await image(page,'09-edit-note.png','#rosterPreview',rowB.locator('td').nth(4));
  await scan(page,'TEACH-S-B','已記錄為發放');assert.equal(await page.locator('#sumIssue').innerText(),'2');
  await image(page,'10-rescan.png','.scan-section','#lastMessage');
  const ret=page.locator('input[name="scanMode"][value="return"]');await ret.check();
  await image(page,'12-return-mode.png',ret.locator('../..'),ret.locator('..'));
  await scan(page,'TEACH-D-A','已記錄為繳回');assert.equal(await page.locator('#sumReturn').innerText(),'1');
- await image(page,'13-return-log.png','#logTable');
+ await image(page,'13-return-log.png','#logTable','#logTable tbody tr:first-child td:nth-child(11)');
  await scan(page,'TEACH-D-B','已記錄為繳回');assert.equal(await page.locator('#sumReturn').innerText(),'2');
  assert.equal(await page.locator('#sumCompleted').innerText(),'2');
- await image(page,'14-summary.png','#summaryPills');
- await image(page,'14-dashboard.png','#dashboardTable');
+ await image(page,'14-summary.png','#summaryPills','#sumCompleted');
+ await image(page,'14-dashboard.png','#dashboardTable','#dashboardTable tbody tr:first-child td:nth-child(3)');
  await image(page,'15-export.png',page.locator('#exportAllBtn').locator('..'),'#exportAllBtn');
  const workbook=await download(page,'#exportAllBtn');
  assert.match(workbook.name,/\.xlsx$/);
