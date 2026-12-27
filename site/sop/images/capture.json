@@ -1,0 +1,124 @@
+{
+  "schema": "radiation-armband-synthetic-capture-v1",
+  "appSha256": "f0eb35746a1b7b0646351dd91ba5beed12de99b580614138add526e3c0faf1e7",
+  "syntheticOnly": true,
+  "externalRequestsAllowed": false,
+  "images": [
+    {
+      "name": "01-import.png",
+      "sha256": "942be5df3d140bc28d5b2cf4dcb0d6e2b48e367b83d86e9f8e6c97c7e87fa26d",
+      "width": 585,
+      "height": 52,
+      "selector": "#fileInput"
+    },
+    {
+      "name": "02-mapping.png",
+      "sha256": "95f16d84a6ad4dd3bb4f6b316f783448d2fe909db295796075b397af661963fa",
+      "width": 1196,
+      "height": 66,
+      "selector": "#mappingSelectors"
+    },
+    {
+      "name": "03-month.png",
+      "sha256": "d1248d6d0dc24587ee297b46e1e7ef17cd816b018cc155e1401bddb6a34b0fb9",
+      "width": 740,
+      "height": 23,
+      "selector": "exact actual control parent"
+    },
+    {
+      "name": "04-issue.png",
+      "sha256": "8af7d1e006718ab4627d805dd94c957ea96fea9ca94c34492c3e2c6679049c55",
+      "width": 343,
+      "height": 23,
+      "selector": "exact actual control parent"
+    },
+    {
+      "name": "05-process.png",
+      "sha256": "c77f72ee33c01b05c598c284a97c8f85096a5129743bd2df2590df7f6c781f08",
+      "width": 740,
+      "height": 36,
+      "selector": "#processScanBtn"
+    },
+    {
+      "name": "06-issue-log.png",
+      "sha256": "23146a05270c6eaad14a93a190e15bf5ec3108d14aaae7476b5557abce78fa84",
+      "width": 1194,
+      "height": 60,
+      "selector": "#logTable"
+    },
+    {
+      "name": "08-unknown.png",
+      "sha256": "b6c40394fa8fb62b5bec7a86fea9be6c6b2296739d8e847e2258ff599f673699",
+      "width": 740,
+      "height": 258,
+      "selector": "#lastMessage"
+    },
+    {
+      "name": "09-edit.png",
+      "sha256": "7f2b764f420183b3153d4f107e75ed929f9183d21e11452de45049f5938baf10",
+      "width": 1194,
+      "height": 143,
+      "selector": "#rosterPreview"
+    },
+    {
+      "name": "10-rescan.png",
+      "sha256": "8e1d4b825987c433491c791d846d58964515c62de6ccdb1a06d8b6e48017072f",
+      "width": 740,
+      "height": 258,
+      "selector": "#lastMessage"
+    },
+    {
+      "name": "12-return-mode.png",
+      "sha256": "1d8673339c82bb891835e5f165d20340b103f50c8d6ae7e16ee9b121fbbd3cc4",
+      "width": 343,
+      "height": 23,
+      "selector": "exact actual control parent"
+    },
+    {
+      "name": "13-return-log.png",
+      "sha256": "e1f64e2cb88f4bf414711b9e9e8286b59564a47165d779dbea7f7966e5f00cc5",
+      "width": 1194,
+      "height": 243,
+      "selector": "#logTable"
+    },
+    {
+      "name": "14-summary.png",
+      "sha256": "9fcfa5067b02b1074b0522a2f521d8e5b6d983e45fd53d67a6a141eb12cf94cd",
+      "width": 444,
+      "height": 63,
+      "selector": "#summaryPills"
+    },
+    {
+      "name": "14-dashboard.png",
+      "sha256": "1b5fa26ea716616084a59b503663a617a293fe49acd7b3d3fbae683a5cfe1100",
+      "width": 1158,
+      "height": 57,
+      "selector": "#dashboardTable"
+    },
+    {
+      "name": "15-export.png",
+      "sha256": "be95786f1daab0d3dc14784413173cc48956b5c2789750edba355dd70f866991",
+      "width": 1196,
+      "height": 38,
+      "selector": "#exportAllBtn"
+    }
+  ],
+  "enabled": 2,
+  "issued": 2,
+  "returned": 2,
+  "completed": 2,
+  "excluded": 2,
+  "downloadSheets": [
+    "更新後名單",
+    "單位統計看板",
+    "掃描紀錄"
+  ],
+  "logRows": 9,
+  "handoffRestored": true,
+  "offlineImportAndScan": true,
+  "pageErrors": 0,
+  "captureRun": 52092201283,
+  "captureHead": "b30f0b50e6d1ce770fe4e4e779b7e65f9a31b548",
+  "captureArtifactSHA256": "a96c6cf7074c40cad1d7e8b9e7ee806a80580a2f24b72e1dfd243184db68542b",
+  "originalCaptureReceiptSHA256": "68add3f5876ce28c4fe2db8dd65a5b8185fc85586d7181b8b5854546077d05df"
+}
