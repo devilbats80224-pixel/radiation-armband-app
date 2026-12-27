@@ -32,17 +32,20 @@ async function image(page,name,loc,target=loc){
  const mark=typeof target==='string'?page.locator(target).first():target;
  await mark.scrollIntoViewIfNeeded({timeout:2500});
  const num=name.match(/^([0-9]+)/)?.[1]||'';
- const rect=await mark.evaluate((e,n)=>{
-  const r=e.getBoundingClientRect(),w=window.innerWidth,h=window.innerHeight;
-  if(r.bottom<=0||r.top>=h||r.right<=0||r.left>=w)throw Error('mobile target is not in actual viewport');
-  e.style.outline='3px solid #d40000';e.style.outlineOffset='2px';
-  const badge=document.createElement('div');badge.id='sop-mobile-badge';badge.textContent=n;
-  Object.assign(badge.style,{position:'fixed',left:Math.max(3,Math.min(w-38,r.left))+'px',top:Math.max(3,Math.min(h-32,r.top-30>=0?r.top-30:r.bottom+4))+'px',padding:'3px 7px',background:'#d40000',color:'#fff',borderRadius:'4px',font:'bold 16px sans-serif',pointerEvents:'none',zIndex:2147483647});
-  document.body.append(badge);return {x:r.x,y:r.y,width:r.width,height:r.height,viewportWidth:w,viewportHeight:h};
- },num);
+ const rect=await mark.evaluate(e=>{
+  const w=innerWidth,h=innerHeight;let r=e.getBoundingClientRect();
+  // Wrapped horizontally scrolling tables: annotate the exact visible actual
+  // text span, not a background cell whose right edge is outside this frame.
+  if(e.tagName==='TD'){const range=document.createRange();range.selectNodeContents(e);r=range.getBoundingClientRect();}
+  if(r.width<=0||r.height<=0||r.left<2||r.right>w-2||r.top<2||r.bottom>h-2)throw Error('mobile exact marked control is not fully in actual viewport');
+  const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(hit!==e&&!e.contains(hit))throw Error('mobile exact marked control is covered');
+  const frame=document.createElement('div');frame.id='sop-mobile-frame';frame.setAttribute('aria-hidden','true');
+  Object.assign(frame.style,{position:'fixed',left:(r.x-2)+'px',top:(r.y-2)+'px',width:(r.width+4)+'px',height:(r.height+4)+'px',boxSizing:'border-box',border:'3px solid #d40000',borderRadius:'3px',pointerEvents:'none',zIndex:2147483647});document.body.append(frame);
+  // Guide already prints the step number outside this single-control view.
+  return {x:r.x,y:r.y,width:r.width,height:r.height,viewportWidth:w,viewportHeight:h};
+ });
  assert.equal(rect.viewportWidth,iphone.viewport.width);
- const b=await page.screenshot({animations:'disabled',timeout:3500,scale:'css'});
- await mark.evaluate(e=>{e.style.outline='';e.style.outlineOffset='';document.getElementById('sop-mobile-badge')?.remove()});
+ let b;try{b=await page.screenshot({animations:'disabled',timeout:3500,scale:'css'});}finally{await page.locator('#sop-mobile-frame').evaluate(e=>e.remove());}
  mkdirSync(captureDir,{recursive:true});const filename='mobile-'+name;writeFileSync(resolve(captureDir,filename),b);
  captures.push({name:filename,step:num,sha256:hash(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),selector:typeof target==='string'?target:'exact mobile control',rect});
 }
@@ -106,8 +109,8 @@ async function responsiveMatrix(existing){
     const host='https://guide.test/';
     await p.route(host+'**',r=>{const name=r.request().url().slice(host.length);if(name==='')return r.fulfill({contentType:'text/html',body:readFileSync(resolve(site,'sop/index.html'))});if(name==='guide.css'||name==='guide.js')return r.fulfill({contentType:name==='guide.css'?'text/css; charset=utf-8':'text/javascript; charset=utf-8',body:readFileSync(resolve(site,'sop',name))});if(/^images\/(mobile-)?[0-9][0-9]-[a-z-]+\.png$/.test(name)||/^original\/(07_department_bag_sorting|11_cabinet_exchange_flow)\.png$/.test(name))return r.fulfill({contentType:'image/png',body:readFileSync(resolve(site,'sop',name))});return r.abort();});
     await p.goto(host);await p.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
-    assert.equal(await p.locator('.view-label').filter({hasText:'電腦操作'}).count(),15);assert.equal(await p.locator('.view-label').filter({hasText:'手機操作'}).count(),15);
-    const guideGeometry=await p.evaluate(()=>{const d=document.documentElement,w=innerWidth,images=[...document.querySelectorAll('.device-screens img')],rect=e=>e.getBoundingClientRect(),flow=[...document.querySelectorAll('.original-flow-mobile')];return {ok:d.scrollWidth<=w+2&&images.length===30&&images.every(i=>rect(i).width>0&&rect(i).width<=w)&&flow.length===2&&flow.every(x=>rect(x).width>0&&rect(x).width<=w)&&[...document.querySelectorAll('.original-flow-image')].every(i=>i.naturalWidth>0&&rect(i).width===0),w,scroll:d.scrollWidth,stylesheet:!!document.querySelector('link[rel=stylesheet]')?.sheet,oversize:[...document.querySelectorAll('main,section,.step-grid,.device-screens,.fig,.original-flow,.original-copy,.copy-stage,.copy-mobile,.copy-range,img')].filter(e=>{const b=rect(e);return b.width>0&&(b.width>w||b.right>w+2)}).slice(0,8).map(e=>({tag:e.tagName,id:e.id,className:e.className,width:Math.round(rect(e).width),right:Math.round(rect(e).right)}))};});
+    assert.equal(await p.locator('.view-label').filter({hasText:'電腦操作'}).count(),16);assert.equal(await p.locator('.view-label').filter({hasText:'手機操作'}).count(),16);
+    const guideGeometry=await p.evaluate(()=>{const d=document.documentElement,w=innerWidth,images=[...document.querySelectorAll('.device-screens img')],rect=e=>e.getBoundingClientRect(),flow=[...document.querySelectorAll('.original-flow-mobile')];return {ok:d.scrollWidth<=w+2&&images.length===32&&images.every(i=>rect(i).width>0&&rect(i).width<=w)&&flow.length===2&&flow.every(x=>rect(x).width>0&&rect(x).width<=w)&&[...document.querySelectorAll('.original-flow-image')].every(i=>i.naturalWidth>0&&rect(i).width===0),w,scroll:d.scrollWidth,stylesheet:!!document.querySelector('link[rel=stylesheet]')?.sheet,oversize:[...document.querySelectorAll('main,section,.step-grid,.device-screens,.fig,.original-flow,.original-copy,.copy-stage,.copy-mobile,.copy-range,img')].filter(e=>{const b=rect(e);return b.width>0&&(b.width>w||b.right>w+2)}).slice(0,8).map(e=>({tag:e.tagName,id:e.id,className:e.className,width:Math.round(rect(e).width),right:Math.round(rect(e).right)}))};});
     assert(guideGeometry.ok,'guide horizontal overflow at '+engine+' '+width+' '+JSON.stringify(guideGeometry));
     console.log('PASS actual '+engine+' '+width+' roster, issue/return, and guide');
    }finally{await c.close();}
@@ -137,6 +140,7 @@ try{
  await page.locator('#barcodeInput').fill('TEACH-S-A');
  await image(page,'05-process.png',page.locator('#processScanBtn').locator('..'),'#processScanBtn');
  await scan(page,'TEACH-S-A','已記錄為發放');assert.equal(await page.locator('#sumIssue').innerText(),'1');
+ await image(page,'06-issue-message.png','.scan-section','#lastMessage');
  await image(page,'06-issue-log.png','#logTable','#logTable tbody tr:first-child td:nth-child(11)');
  await scan(page,'TEACH-S-A','重複掃描');assert.equal(await page.locator('#sumIssue').innerText(),'1');
  await scan(page,'TEACH-S-C','已作廢/停用');assert.equal(await page.locator('#sumIssue').innerText(),'1');

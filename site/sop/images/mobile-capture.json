@@ -12,7 +12,7 @@
     {
       "name": "mobile-01-import.png",
       "step": "01",
-      "sha256": "795572eab689ab684d595ee57ebd0c55e01b494d49e9451dc6bf473f59ccefd2",
+      "sha256": "a020cac21874790aafbf044e31b6c76c9a8f7d5d5ed1c1dcc91bf9713acb65e2",
       "width": 390,
       "height": 664,
       "selector": "#fileInput",
@@ -28,7 +28,7 @@
     {
       "name": "mobile-02-mapping.png",
       "step": "02",
-      "sha256": "a5e941c5a9fe6e85482a0426d7e714f1caf8952ec48ca544e11d1b5d660f322f",
+      "sha256": "1369224aa61667ed3a964209bb73a89545b7b6a469a38abfddf551690850c3b1",
       "width": 390,
       "height": 664,
       "selector": "#mappingSelectors",
@@ -44,7 +44,7 @@
     {
       "name": "mobile-03-month.png",
       "step": "03",
-      "sha256": "3fa8ca88b7cf56b8b056346e237238172ebb4307ca399104f596b38054e532f7",
+      "sha256": "7152404d407d2889491e12b79f60fc1361ca6161de7dab0863027f3b3af2d83b",
       "width": 390,
       "height": 664,
       "selector": "exact mobile control",
@@ -60,7 +60,7 @@
     {
       "name": "mobile-04-issue.png",
       "step": "04",
-      "sha256": "100e50e9406d77fde43a3409417624c768088360f50c661564d5eecfb186d69c",
+      "sha256": "d3f8a09e6b94ff9b55261bc92092384d263c58381656e9f7a15c422194856056",
       "width": 390,
       "height": 664,
       "selector": "exact mobile control",
@@ -76,7 +76,7 @@
     {
       "name": "mobile-05-process.png",
       "step": "05",
-      "sha256": "b153264b50b330e10c7a7784c1fd89de0622001ac849ece64eb4fd8fa02d58f0",
+      "sha256": "28134ee5c952b08aeabee382089d07224a5fba939107973aa77873c2e86c3d15",
       "width": 390,
       "height": 664,
       "selector": "#processScanBtn",
@@ -90,17 +90,33 @@
       }
     },
     {
+      "name": "mobile-06-issue-message.png",
+      "step": "06",
+      "sha256": "f3c3b9141d18f7718cd218db01bdaec816dc86f0fb3b0a454e39dff130ea80ca",
+      "width": 390,
+      "height": 664,
+      "selector": "#lastMessage",
+      "rect": {
+        "x": 22,
+        "y": 605.953125,
+        "width": 346,
+        "height": 36,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
       "name": "mobile-06-issue-log.png",
       "step": "06",
-      "sha256": "aeba9d003669c890b8fb674339fea0720b6f104caf5f56bf69525863aada634b",
+      "sha256": "9980e504ac250678d4054fc6e5efc3f75cdcf106cc891afe661ba99fc4b7a17c",
       "width": 390,
       "height": 664,
       "selector": "#logTable tbody tr:first-child td:nth-child(11)",
       "rect": {
-        "x": 225,
-        "y": 317.28125,
-        "width": 90.65625,
-        "height": 30.65625,
+        "x": 231.328125,
+        "y": 325.109375,
+        "width": 78,
+        "height": 15,
         "viewportWidth": 390,
         "viewportHeight": 664
       }
@@ -108,7 +124,7 @@
     {
       "name": "mobile-08-unknown.png",
       "step": "08",
-      "sha256": "a458cc208b10607dd65ac7093fe689f58706d46b0833fd1cffef8d049fe555ae",
+      "sha256": "4da36c2253520345aac5857005594f07370eb86570ac43c37bfcfa5804626d43",
       "width": 390,
       "height": 664,
       "selector": "#lastMessage",
@@ -124,15 +140,15 @@
     {
       "name": "mobile-09-edit.png",
       "step": "09",
-      "sha256": "a67d62b2f5a97fac89782aeb9785a3d49c145dc9d8a34e763547fe74f4cb751b",
+      "sha256": "8bf7568898e61b07ddeedd0802508d1b34d68f120072d5be0ce8ebd424d16b62",
       "width": 390,
       "height": 664,
       "selector": "exact mobile control",
       "rect": {
-        "x": 173.90625,
-        "y": 318.984375,
-        "width": 96.171875,
-        "height": 27.65625,
+        "x": 180.234375,
+        "y": 325.3125,
+        "width": 70.22412109375,
+        "height": 15,
         "viewportWidth": 390,
         "viewportHeight": 664
       }
@@ -140,15 +156,15 @@
     {
       "name": "mobile-09-edit-note.png",
       "step": "09",
-      "sha256": "ccd59fcbb03a698a467b435f2412ef0c8db285c15e9079736bbe9d17f95927ae",
+      "sha256": "016e8d0213b13e8635e3bee8fc6f57310b5e27d7cb3fc26d6f9d4b5643caa43a",
       "width": 390,
       "height": 664,
       "selector": "exact mobile control",
       "rect": {
-        "x": 162.90625,
-        "y": 318.984375,
-        "width": 64.65625,
-        "height": 27.65625,
+        "x": 169.234375,
+        "y": 325.3125,
+        "width": 52,
+        "height": 15,
         "viewportWidth": 390,
         "viewportHeight": 664
       }
@@ -156,7 +172,7 @@
     {
       "name": "mobile-10-rescan.png",
       "step": "10",
-      "sha256": "96e2891c4abdfab2c6882ce4c8033460e997766b4ce504ce2b2dfbefdcad8d98",
+      "sha256": "1ba7ffe061940be02016e7745dc9b64c71b6aab090c62fb36fd97cd16a08c638",
       "width": 390,
       "height": 664,
       "selector": "#lastMessage",
@@ -172,7 +188,7 @@
     {
       "name": "mobile-12-return-mode.png",
       "step": "12",
-      "sha256": "95140cc2dac3d4a7622a8d8709d5e87a7dc26a1709032f453d8ee69ed3daf489",
+      "sha256": "fd7b9075a5133c3dee3d9c7dfea17856c3c0dcd5c6e7a7ece363bd92b26104ba",
       "width": 390,
       "height": 664,
       "selector": "exact mobile control",
@@ -188,15 +204,15 @@
     {
       "name": "mobile-13-return-log.png",
       "step": "13",
-      "sha256": "4653531af35f5bc023ef2874f6a6aafd29d6a39e96add7a5e20c4fbcc192d7f7",
+      "sha256": "179672be6cb44cbafe7e818b6718ce57018546ceae467c2c881f554ed3c677f2",
       "width": 390,
       "height": 664,
       "selector": "#logTable tbody tr:first-child td:nth-child(11)",
       "rect": {
-        "x": 197.765625,
-        "y": 317.28125,
-        "width": 168.65625,
-        "height": 30.65625,
+        "x": 204.09375,
+        "y": 325.109375,
+        "width": 78,
+        "height": 15,
         "viewportWidth": 390,
         "viewportHeight": 664
       }
@@ -204,7 +220,7 @@
     {
       "name": "mobile-14-summary.png",
       "step": "14",
-      "sha256": "cc5a88f40a2020ed845cfadf5f0e7d30bdadffc1eefc3c879e9cf3b17ab1c9f8",
+      "sha256": "de8cbe3c62cd20ab40e4f709e701d18bc33c48d1f424445555de8629febcb188",
       "width": 390,
       "height": 664,
       "selector": "#summaryPills",
@@ -220,15 +236,15 @@
     {
       "name": "mobile-14-dashboard.png",
       "step": "14",
-      "sha256": "7c302ee1641a6ae3eb14927adec5998d9d5cb6e56b70b5571cfa6f8af34b167b",
+      "sha256": "05c328ce1f3941b7b0b24c667a257f84f3dd9edf6c1ed9d93d667e2536be2664",
       "width": 390,
       "height": 664,
       "selector": "#dashboardTable tbody tr:first-child td:nth-child(3)",
       "rect": {
-        "x": 218.59375,
-        "y": 559.734375,
-        "width": 136.359375,
-        "height": 27.65625,
+        "x": 224.921875,
+        "y": 566.0625,
+        "width": 9.04541015625,
+        "height": 15,
         "viewportWidth": 390,
         "viewportHeight": 664
       }
@@ -236,7 +252,7 @@
     {
       "name": "mobile-15-export.png",
       "step": "15",
-      "sha256": "ca18dd82d7105a3f003781219f2d38ce362ec3bd8f27e4a1857eee893aaec219",
+      "sha256": "a6b272be29412e2b831dc5012a98d4324c9a8816e40ff5770860eb5c84c94ee5",
       "width": 390,
       "height": 664,
       "selector": "#exportAllBtn",
@@ -267,8 +283,7 @@
   "offlineMode": "loaded exact single HTML and imported synthetic roster, then WebKit context offline for scan",
   "offlineFileOpenProof": false,
   "pageErrors": 0,
-  "captureRun": 52094305259,
-  "captureHead": "5e665f95edb41f70df87cd0a8d85c7f287fedbb5",
-  "captureArtifactSHA256": "97d0071f69419d21c960d97aa329e6368b9c40ebbf35bd2bf3028978f16a0642",
-  "originalCaptureReceiptSHA256": "433d1472a89f7b5f1c86cf41b70c95320c060dc4eb40484351eda6ea6810f970"
+  "sourceCommit": "d761c85484ece80b996986709c1ebe6e09c16407",
+  "captureRun": 52122140773,
+  "artifactDigest": "sha256:78c0ea3dd9b1c6df403c185cc0b08a869e480c736d5045b82e698946a12b0f02"
 }

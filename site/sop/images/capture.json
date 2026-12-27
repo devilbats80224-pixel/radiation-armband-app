@@ -6,107 +6,114 @@
   "images": [
     {
       "name": "01-import.png",
-      "sha256": "2675492bf82a106cc23d5725afd70ff6697415c04dd3b44ae82d379ebdab597d",
-      "width": 360,
-      "height": 210,
+      "sha256": "6f8ac45006ead5fa2c1508c92ec42f17a7ca43e40a3b331ada7ddf8e91ebc1e3",
+      "width": 1280,
+      "height": 1000,
       "selector": "#fileInput"
     },
     {
       "name": "02-mapping.png",
-      "sha256": "1b41bc11e4b838f833b5e4f56437529e67ec2a14a42d563137875ff721421bec",
-      "width": 360,
-      "height": 210,
-      "selector": "#colCurrentFlag"
+      "sha256": "d6b2b7ebb0222ff994ba18afe8bf25d9e44bce91bc4a6d777a9ea7a9d96e45be",
+      "width": 1280,
+      "height": 1000,
+      "selector": "#mappingSelectors"
     },
     {
       "name": "03-month.png",
-      "sha256": "0dd507e26a61107a587abe72d7196bd054489a1ebf621ce6f55c64e8db609595",
-      "width": 360,
-      "height": 210,
+      "sha256": "b5fbe74eed58ed1be6e5c85d2253faa05cca7407729a721488ede6e74604b47b",
+      "width": 1280,
+      "height": 1000,
       "selector": "exact actual control parent"
     },
     {
       "name": "04-issue.png",
-      "sha256": "e1d20cbfb31ca274f25bf849a20813614f4a1156365ebbc09c37e958b135939f",
-      "width": 360,
-      "height": 210,
+      "sha256": "d0e3952ba4d57fc14284d89a0a0e37e9c7bc8db2fd4ad2c81a96b438c0828c18",
+      "width": 1280,
+      "height": 1000,
       "selector": "exact actual control parent"
     },
     {
       "name": "05-process.png",
-      "sha256": "0915f9bc4d43e14687bb79021ffef22d4fda455bb45b28d94335dc5f7c210e25",
-      "width": 360,
-      "height": 210,
+      "sha256": "d7088d50a9213458b68e234f6b3c8557a334266de84cdc61456c34b8786b4903",
+      "width": 1280,
+      "height": 1000,
       "selector": "#processScanBtn"
     },
     {
+      "name": "06-issue-message.png",
+      "sha256": "eb40fad85e020b1607ca79d1be9d418a726c23325ab151edf58608b6b8a4dee9",
+      "width": 1280,
+      "height": 1000,
+      "selector": "#lastMessage"
+    },
+    {
       "name": "06-issue-log.png",
-      "sha256": "630528d06449592274d8460d360385ac695cf07d27427e0363b22b3bbc3b0f70",
-      "width": 360,
-      "height": 210,
+      "sha256": "16b22c78534e54842f6c4a5910451b0ffa577f725bd794e6fa4b3edb18cd98c6",
+      "width": 1280,
+      "height": 1000,
       "selector": "#logTable tbody tr:first-child td:nth-child(11)"
     },
     {
       "name": "08-unknown.png",
-      "sha256": "844f1d7985f4556e90f041a6fda42052f423ee99823fac0d4b523fb1636bafe6",
-      "width": 360,
-      "height": 210,
+      "sha256": "60a23bcc179fd3f539d76b75858394d663f13b4489872ace3cd5fb30311c04ad",
+      "width": 1280,
+      "height": 1000,
       "selector": "#lastMessage"
     },
     {
       "name": "09-edit.png",
-      "sha256": "de1d03ca233535023b9e834c83e13879f07296f46846567e7f7dd94ec38fbfb9",
-      "width": 360,
-      "height": 210,
+      "sha256": "59815e26f85df9a465f1dd64705291209760f4c75a4043df37e1a567f9bb41ea",
+      "width": 1280,
+      "height": 1000,
       "selector": "exact actual control parent"
     },
     {
       "name": "09-edit-note.png",
-      "sha256": "d7e8543e274001cf3c012ec8c118e1d81a9e14233c6817780d9d39bc73a228d1",
-      "width": 360,
-      "height": 210,
+      "sha256": "f3fc172ac292ed6f9b5ee7cfdc80e69d569988ccdb4874cf68ec7d941804d2de",
+      "width": 1280,
+      "height": 1000,
       "selector": "exact actual control parent"
     },
     {
       "name": "10-rescan.png",
-      "sha256": "89a11b8c29e97ceb2cd32335be0bbeed6bbc7919b37b5c480268e67cf1f8b8fe",
-      "width": 360,
-      "height": 210,
+      "sha256": "91c351af7d09742c62bcbc6b5f4d4256efdea9877a2aa9c2f074d2c033591d31",
+      "width": 1280,
+      "height": 1000,
       "selector": "#lastMessage"
     },
     {
       "name": "12-return-mode.png",
-      "sha256": "afa8a5714c7f6f59dba9a1e8499871f6e3bff9c7e8dbd0976e5c26e80cdde749",
-      "width": 360,
-      "height": 210,
+      "sha256": "13cafc4ec32d26ddb4b2b5b53074e739b6159872d7213a228442731729f27d0d",
+      "width": 1280,
+      "height": 1000,
       "selector": "exact actual control parent"
     },
     {
       "name": "13-return-log.png",
-      "sha256": "58794c2bd23a9e5c72e8eeb631320f65d25441abd6533f3bd1a466b0dd4ac17b",
-      "width": 360,
-      "height": 210,
+      "sha256": "c5b74444e90f36cf50f5ae07301a1f441e554f8f6bacd5056e6904e5e363356b",
+      "width": 1280,
+      "height": 1000,
       "selector": "#logTable tbody tr:first-child td:nth-child(11)"
     },
     {
       "name": "14-summary.png",
-      "sha256": "2514d7e49f6db190291316a324d96d7916cdb0384af23450b924bf69813e80d8",
-      "width": 360,
-      "height": 210,
-      "selector": "#sumCompleted"
+      "sha256": "06385dbfd89e565b9e341652b0473dd314e29a70fe3b3646f63cf1965d1f7883",
+      "width": 1280,
+      "height": 1000,
+      "selector": "#summaryPills"
     },
     {
       "name": "14-dashboard.png",
-      "sha256": "c780b408d03f67ed6658da3bc9b92735ddd1138fc1fef97fc8ad476d8132b7b9",
-      "width": 360,
-      "height": 210,
+      "sha256": "455802b6cf0bd11c9471a72ebd98dec29d7ca54b9dcd7be43123c0a897e4f63d",
+      "width": 1280,
+      "height": 1000,
       "selector": "#dashboardTable tbody tr:first-child td:nth-child(3)"
     },
     {
       "name": "15-export.png",
-      "sha256": "1831c79c4dd17e44d561236812cb621dc44d568392d2bb5959a6bc21e4e44173",
-      "width": 360,
-      "height": 210,
+      "sha256": "6c5aeb175317a4785501db64a99870c2286cecf3ae374715e4294bbd6c95c7cd",
+      "width": 1280,
+      "height": 1000,
       "selector": "#exportAllBtn"
     }
   ],
@@ -123,5 +130,8 @@
   "logRows": 9,
   "handoffRestored": true,
   "offlineImportAndScan": true,
-  "pageErrors": 0
+  "pageErrors": 0,
+  "sourceCommit": "d761c85484ece80b996986709c1ebe6e09c16407",
+  "captureRun": 52122137463,
+  "artifactDigest": "sha256:35e755172af72d52606a9ff6dd65393639ea0ff9746581d17105fd21a92a6045"
 }
