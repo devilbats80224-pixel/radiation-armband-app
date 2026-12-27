@@ -7,7 +7,9 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const read=p=>fs.readFileSync(path.join(site,p));
-const app=read('index.html').toString(),sop=read('sop/index.html').toString();
+const app=read('index.html').toString(),fullSop=read('sop/index.html').toString();
+const appendix=fullSop.match(/    <section id="sop-intent-appendix"[\s\S]*?<\/section>\n/)?.[0];
+assert.ok(appendix);const sop=fullSop.replace(appendix,'');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 test('standalone offline HTML has empty startup roster and manual handoff, no bundled sensitive data',()=>{
  assert.ok(app.length>1_000_000);
@@ -58,7 +60,7 @@ test('all twelve original steps retain current genuine public schema screenshots
  for(const i of all){const b=read('sop/images/'+i.name);assert.equal(sha(b),i.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[i.width,i.height]);}
  for(const i of desktop.images)assert.deepEqual([i.width,i.height],[1280,1000]);
  for(const i of mobile.images)assert.deepEqual([i.width,i.height],[390,664]);
- assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,26);
+ assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,36);
 });
 
 test('exact historical 12-step baseline pins preserve operation cards, quick-flow, TOC, captions and appendices in order',()=>{
@@ -91,4 +93,14 @@ test('original HTML body remains exact outside allowed figure visual replacement
   .replace(/<div class="hero-actions">[\s\S]*?<\/div>/,'<div class="hero-actions"></div>')
   .replace(/(<figure\b[^>]*>)[\s\S]*?(<figcaption>[\s\S]*?<\/figcaption>)[\s\S]*?<\/figure>/g,'$1$2</figure>');
  assert.equal(sha(Buffer.from(originalBody)),pins.originalBodyOutsideApprovedVisualAndLinkSubstitutionSHA256);
+});
+
+test('additive optional guide uses exact actual public current control receipts and preserves safety conditions',()=>{
+ const r=JSON.parse(fs.readFileSync(new URL('./sop-intent-receipt.json',import.meta.url),'utf8'));
+ assert.equal(r.sourceCommit,'b4304fbf72227881e126cca8c955a571ffaf1872');
+ const refs=[...appendix.matchAll(/src="images\/([^"]+)"/g)].map(x=>x[1]);const expected=[];
+ for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,sha(read('index.html')));assert.equal(v.recordCount,0);assert.equal(v.scanCount,0);assert.equal(v.publicHeaderOnly,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,5);for(const i of v.images){expected.push(i.name);assert.equal(sha(read('sop/images/'+i.name)),i.sha256);}}
+ assert.deepEqual(refs.sort(),expected.sort());assert.equal(new Set(refs).size,10);
+ for(const x of ['不更改任何掃描狀態','最後一筆成功掃描','不修改原 Excel 檔','未執行','尚未選檔'])assert.ok(appendix.includes(x));
+ assert.ok(fullSop.indexOf('id="appendix-c"')<fullSop.indexOf('id="sop-intent-appendix"'));
 });
