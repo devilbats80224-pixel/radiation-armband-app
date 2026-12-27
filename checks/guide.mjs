@@ -34,8 +34,13 @@ try{
      if(sections.map(s=>s.id).join(',')!==Array.from({length:12},(_,i)=>'step-'+(i+1)).join(','))bad.push('original-order');
      if(document.querySelectorAll('.op-card').length!==12||document.querySelectorAll('.appendix').length!==3)bad.push('original-cards');
      const pairs=[...document.querySelectorAll('.device-screens')];
+     let pairCount=0;
      for(const p of pairs){
-      if([...p.querySelectorAll('.view-label')].length!==2||!p.querySelector('.desktop .view-label').textContent.includes('電腦操作')||!p.querySelector('.mobile .view-label').textContent.includes('手機操作'))bad.push('paired-label');
+      const screens=[...p.querySelectorAll(':scope > .device-screen')];if(screens.length!==2&&screens.length!==4)bad.push('paired-label-count');
+      for(let j=0;j<screens.length;j+=2){const d=screens[j],m=screens[j+1],dl=d?.querySelector('.view-label'),ml=m?.querySelector('.view-label');
+       if(!d?.classList.contains('desktop')||!m?.classList.contains('mobile')||!dl?.textContent.includes('電腦操作')||!ml?.textContent.includes('手機操作')||dl.querySelector('b')?.textContent!==ml.querySelector('b')?.textContent||d.querySelectorAll('img').length!==1||m.querySelectorAll('img').length!==1)bad.push('paired-label');
+       pairCount++;
+      }
       for(const i of p.querySelectorAll('img'))if(!i.complete||!i.naturalWidth||!visible(i)||!inside(i)||i.getBoundingClientRect().width<Math.min(200,i.naturalWidth))bad.push('paired-image');
      }
      const flow=[...document.querySelectorAll('.original-flow-cards')];if(flow.map(x=>x.children.length).join(',')!=='4,5')bad.push('original-flow');
@@ -48,7 +53,7 @@ try{
       if(mobile){if(visible(grid)||!visible(m)||!inside(m))bad.push('mobile-copy');for(const r of m.querySelectorAll('.copy-range'))if(!visible(r)||!inside(r)||parseFloat(getComputedStyle(r).borderTopWidth)!==4)bad.push('mobile-range');}
       else{if(visible(m)||!visible(grid)||!inside(grid))bad.push('desktop-copy');const head=grid.querySelector('th:nth-child(2)');if(parseFloat(getComputedStyle(head).borderLeftWidth)!==4||parseFloat(getComputedStyle(head).borderTopWidth)!==4)bad.push('desktop-range');}
      }
-     return {bad,pairs:pairs.length,figures:document.images.length,flows:flow.map(x=>x.children.length)};
+     return {bad,pairs:pairCount,figures:document.images.length,flows:flow.map(x=>x.children.length)};
     },{width});
     assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[15,30,[4,5]]);
     console.log('Original workflow actual guide',v.name,width,height,'12 steps, 30 real screenshots, historical flow cards 4+5 and exact copy region');
