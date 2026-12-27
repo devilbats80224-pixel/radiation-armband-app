@@ -56,8 +56,9 @@ test('all twelve SOP steps retained; actual screenshot evidence from synthetic r
  assert.deepEqual([...refs].sort(),all.map(x=>x.name).sort());
  assert.match(sop,/非實體 iPhone 截圖/);
  assert.doesNotMatch(sop,/iPhone 操作/);
- assert.equal((sop.match(/電腦操作/g)||[]).length,15);assert.equal((sop.match(/手機操作/g)||[]).length,15);
- for(const e of r.images){assert(e.width>=320 && e.width<=500 && e.height>=200 && e.height<=320,'desktop exact control-context capture');}
+ assert.equal((sop.match(/電腦操作/g)||[]).length,16);assert.equal((sop.match(/手機操作/g)||[]).length,16);
+ for(const e of r.images){assert.deepEqual([e.width,e.height],[1280,1000],'full desktop context');}
+ for(const [receipt,run] of [[r,52122137463],[mobile,52122140773]]){assert.equal(receipt.sourceCommit,"d761c85484ece80b996986709c1ebe6e09c16407");assert.equal(receipt.captureRun,run);assert.match(receipt.artifactDigest,/^sha256:[a-f0-9]{64}$/);assert.equal(receipt.images.length,16);}
  for(const im of all){
   const b=read('sop/images/'+im.name);assert.equal(sha(b),im.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[im.width,im.height]);
  }
