@@ -37,11 +37,7 @@ test('actual shared disabled-row classifier uses index and exact row identity, a
 });
 test('all twelve SOP steps retained; actual screenshot evidence from synthetic roster only',()=>{
  const r=JSON.parse(read('sop/images/capture.json'));
- // Desktop screenshots remain exact for desktop-only rendering: reconstruct the previous app by removing only the isolated phone viewport/stylesheet and marker classes.
- const desktop=app.replace('<meta name="viewport" content="width=device-width,initial-scale=1" />\n','')
-  .replace(' class="roster-import-row"','').replace(' class="roster-import-state"','').replace(' class="scan-mode-row"','').replace(' class="status-filter-controls"','')
-  .replace(/  \/\* Mobile controls wrap without compressing or clipping the source tables\. \*\/[\s\S]*?(?=  \/\* v2\.0 - Final Update \*\/)/,'');
- assert.equal(r.appSha256,sha(Buffer.from(desktop)),'desktop source changed beyond mobile-only contract');
+ assert.equal(r.appSha256,sha(read('index.html')),'desktop recapture exact current app');
  assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);
  const mobile=JSON.parse(read('sop/images/mobile-capture.json'));
  assert.equal(mobile.appSha256,sha(read('index.html')));assert.equal(mobile.syntheticOnly,true);assert.equal(mobile.externalRequestsAllowed,false);
@@ -57,6 +53,9 @@ test('all twelve SOP steps retained; actual screenshot evidence from synthetic r
  const all=[...r.images,...mobile.images];
  assert.deepEqual([...refs].sort(),all.map(x=>x.name).sort());
  assert.match(sop,/非實體 iPhone 截圖/);
+ assert.doesNotMatch(sop,/iPhone 操作/);
+ assert.equal((sop.match(/電腦操作/g)||[]).length,15);assert.equal((sop.match(/手機操作/g)||[]).length,15);
+ for(const e of r.images){assert(e.width>=320 && e.width<=500 && e.height>=200 && e.height<=320,'desktop exact control-context capture');}
  for(const im of all){
   const b=read('sop/images/'+im.name);assert.equal(sha(b),im.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[im.width,im.height]);
  }
