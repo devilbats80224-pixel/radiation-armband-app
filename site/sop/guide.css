@@ -30,8 +30,10 @@
       width: min(1320px, 96vw);
       margin: 18px auto 30px;
       display: grid;
+      grid-template-columns: minmax(0,1fr);
       gap: 14px;
     }
+    .container > *, .step-grid > *, .stack > * { min-width:0; }
 
     .hero {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
@@ -308,7 +310,7 @@
     .appendix h3 { margin: 10px 0 6px; font-size: 18px; }
 
     @media (max-width: 1120px) {
-      .step-grid { grid-template-columns: 1fr; }
+      .step-grid, .step.visual-first .step-grid { grid-template-columns: minmax(0,1fr); }
     }
 
     @page {
@@ -360,7 +362,7 @@
     .view-label b{display:inline-block;background:#b91c1c;color:white;border-radius:5px;padding:2px 7px;margin-right:5px}
     .device-screen.desktop img{max-width:460px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
     .device-screen.mobile img{max-width:390px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
-    @media(max-width:760px){.device-screens{grid-template-columns:1fr}.device-screen.mobile img{max-width:100%}}
+    @media(max-width:760px){.device-screens{grid-template-columns:minmax(0,1fr)}.device-screen.mobile img{max-width:100%}}
 
 /* Original workflow figure cards: responsive, same sequence and numbered visual intent. */
 .original-guide-note{margin:12px 0;color:#e2e8f0;font-size:15px}
