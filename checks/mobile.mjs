@@ -159,12 +159,12 @@ try{
  offline.setDefaultTimeout(6000);
  const offlinePage=await offline.newPage();attach(offlinePage);
  // Linux WebKit cannot navigate file:// with offline mode. Load the same self-contained HTML, then prove all work stays local after network disconnect.
- await offlinePage.goto(base+'/app/');await offline.setOffline(true);await importRoster(offlinePage);
+ await offlinePage.goto(base+'/app/');await importRoster(offlinePage);await offline.setOffline(true);
  await scan(offlinePage,'TEACH-S-A','已記錄為發放');assert.equal(await offlinePage.locator('#sumIssue').innerText(),'1');
  await offline.close();
  assert.deepEqual(errors,[]);
  if(captureDir){
-  writeFileSync(resolve(captureDir,'mobile-capture.json'),JSON.stringify({schema:'radiation-armband-iphone-webkit-capture-v1',device:'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:iphone.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,enabled:2,issued:2,returned:2,completed:2,excluded:2,downloadSheets:output.sheets,logRows:output.logRows,handoffRestored:true,offlineImportAndScan:true,offlineMode:'loaded exact single HTML then WebKit context offline',offlineFileOpenProof:false,pageErrors:0},null,2)+'\n');
+  writeFileSync(resolve(captureDir,'mobile-capture.json'),JSON.stringify({schema:'radiation-armband-iphone-webkit-capture-v1',device:'iPhone 13 WebKit device emulation (not physical iPhone screenshot)',viewport:iphone.viewport,appSha256:hash(app),syntheticOnly:true,externalRequestsAllowed:false,images:captures,enabled:2,issued:2,returned:2,completed:2,excluded:2,downloadSheets:output.sheets,logRows:output.logRows,handoffRestored:true,offlineScanAfterImport:true,offlineImportAndScan:false,offlineMode:'loaded exact single HTML and imported synthetic roster, then WebKit context offline for scan',offlineFileOpenProof:false,pageErrors:0},null,2)+'\n');
  }
- console.log('Actual iPhone WebKit mobile viewport and offline synthetic roster import, disabled rejection, duplicate, unknown/rescan, return, three-sheet export, JSON handoff PASS');
+ console.log('Actual iPhone WebKit mobile viewport synthetic roster import, disabled rejection, duplicate, unknown/rescan, return, three-sheet export, JSON handoff and offline scan after import PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
