@@ -61,3 +61,25 @@ test('all twelve SOP steps retained; actual screenshot evidence from synthetic r
  }
  assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,all.length);
 });
+
+test('exact historical 12-step baseline pins preserve operation cards, quick-flow, TOC, captions and appendices in order',()=>{
+ const p=JSON.parse(fs.readFileSync(new URL('./original-sop-pins.json',import.meta.url),'utf8'));
+ assert.equal(p.historicalSopSHA256,'c24297603a28ee4c26052ad547a357c4e4490ecf2a9f6e664584115d5d073ace');
+ const patterns={operationCards:/<aside class="card op-card">[\s\S]*?<\/aside>/g,quickFlow:/<div class="quick-flow">[\s\S]*?<\/div>/g,toc:/<section class="panel mini-toc">[\s\S]*?<\/section>/g,appendices:/<section class="panel appendix"[^>]*>[\s\S]*?<\/section>/g,originalCaptions:/<figcaption>[\s\S]*?<\/figcaption>/g,headings:/<h[123]>[\s\S]*?<\/h[123]>/g};
+ for(const [name,pattern] of Object.entries(patterns)){
+  const found=(sop.match(pattern)||[]).map(x=>sha(Buffer.from(x)));
+  const pins=p.originalTextBlocks[name];let next=0;for(const h of found)if(h===pins[next])next++;
+  assert.equal(next,pins.length,'historical original ordered semantic blocks: '+name);
+ }
+ assert.deepEqual(p.originalTextBlocks.operationCards.length,12);
+ for(const [id,key] of [[7,'originalFigure7'],[11,'originalFigure11']]){
+  const block=sop.match(new RegExp('data-original-figure="'+id+'"[\\s\\S]*?<\\/ol>'))?.[0];assert.ok(block,'restored visual original figure '+id);
+  const order=[...block.matchAll(/class="flow-title">([^<]+)</g)].map(m=>m[1]);assert.deepEqual(order,p[key]);
+ }
+ const copy=sop.match(/data-original-figure="16"[\s\S]*?<figcaption>/)?.[0];assert.ok(copy);
+ assert.equal((copy.match(/<th>本期領取<\/th><th>上期繳回<\/th><th>單月份條碼<\/th><th>雙月份條碼<\/th>/g)||[]).length,2);
+ assert.equal((copy.match(/class="copy-range"/g)||[]).length,4);
+ assert.match(sop,/<link rel="stylesheet" href="guide.css">/);
+ assert.doesNotMatch(sop,/<style\b|\sstyle=|\sonclick=/i);
+ assert.match(sop,/id="printGuide"/);
+});

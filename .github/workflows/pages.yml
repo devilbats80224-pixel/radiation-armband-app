@@ -49,6 +49,30 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Original 12-step guide desktop and mobile preservation
+        id: original-guide
+        env:
+          CAPTURE_RESTORE: ${{ github.event_name == 'pull_request' && github.head_ref == 'docs/restore-original-workflow' }}
+        run: |
+          set -o pipefail
+          if [ "$CAPTURE_RESTORE" = true ]; then
+            export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/original-guide"
+            echo "capture=true" >> "$GITHUB_OUTPUT"
+          fi
+          node checks/guide.mjs 2>&1 | tee "$RUNNER_TEMP/guide.log" || {
+            printf '### Original SOP visual regression failed\nExpected: exact original workflow, current paired screenshot evidence, restored four/five cards and source/destination copy region in desktop and mobile WebKit/Chromium.\nActual / first failing assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/guide.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Upload synthetic restored workflow visual review
+        if: steps.original-guide.outputs.capture == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: radiation-restored-workflow-review
+          path: ${{ runner.temp }}/original-guide/*.png
+          if-no-files-found: error
+          retention-days: 1
   deploy:
     name: Publish verified Pages artifact
     needs: validate

@@ -4,370 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>輻射臂章發放 / 繳回 / 檢點工具 操作SOP（圖文版）</title>
-  <style>
-    :root {
-      --bg: #f3f4f6;
-      --panel: #ffffff;
-      --line: #dbe1ea;
-      --text: #0f172a;
-      --muted: #475569;
-      --brand: #1e3a8a;
-      --danger: #e53935;
-      --warn-bg: #fff9db;
-      --warn-line: #f59e0b;
-      --danger-bg: #fff5f5;
-      --danger-line: #f87171;
-      --ok-bg: #ecfdf5;
-      --ok-line: #22c55e;
-    }
-
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-
-    body {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 16px;
-    }
-
-    .container {
-      width: min(1320px, 96vw);
-      margin: 18px auto 30px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      color: #fff;
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 3.2vw, 40px);
-      line-height: 1.3;
-    }
-
-    .hero .meta {
-      font-size: 15px;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-    }
-
-    .hero .meta div { margin: 2px 0; }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-
-    .hero-btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #fff;
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .hero-btn.primary {
-      background: #2563eb;
-      border-color: #93c5fd;
-    }
-
-    .hero-btn.secondary {
-      background: rgba(15, 23, 42, 0.42);
-    }
-
-    .quick-flow {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .quick-flow h2 {
-      margin: 0 0 8px;
-      font-size: 21px;
-      color: #fff;
-      border: 0;
-      padding: 0;
-    }
-
-    .quick-flow ol {
-      margin: 0;
-      padding-left: 22px;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-
-    .mini-toc h3 { margin: 0 0 6px; font-size: 17px; }
-    .mini-toc ol { margin: 0; padding-left: 22px; display: grid; gap: 2px; }
-    .mini-toc a { color: #1d4ed8; text-decoration: none; }
-
-    .step {
-      display: grid;
-      gap: 10px;
-    }
-
-    .step h2 {
-      margin: 0;
-      font-size: 25px;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 6px;
-    }
-
-    .step-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-      gap: 14px;
-      align-items: start;
-    }
-
-    .step.visual-first .step-grid {
-      grid-template-columns: minmax(0, 2.2fr) minmax(260px, 0.8fr);
-    }
-
-    .step.full-visual .step-grid {
-      display: block;
-    }
-
-    .step.full-visual .step-grid > * + * {
-      margin-top: 10px;
-    }
-
-    .fig {
-      margin: 0;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-    }
-
-    .fig img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      max-height: none;
-      object-fit: contain;
-    }
-
-    .fig.main img {
-      max-height: 520px;
-    }
-
-    .fig.wide img {
-      max-height: none;
-      width: 100%;
-    }
-
-    .fig.compact img {
-      max-height: 300px;
-    }
-
-    .fig.mid img {
-      max-height: 380px;
-    }
-
-    .fig.flow img {
-      max-height: 320px;
-      object-fit: contain;
-    }
-
-    .fig.mode-compact img {
-      max-height: 220px;
-      object-fit: contain;
-    }
-
-    .step.full-visual .fig {
-      margin-bottom: 8px;
-    }
-
-    .fig figcaption {
-      margin-top: 6px;
-      font-size: 13px;
-      color: #334155;
-    }
-
-    .stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #fff;
-    }
-
-    .op-card {
-      font-size: 13px;
-      line-height: 1.45;
-      padding: 10px 12px;
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      color: #0f172a;
-    }
-
-    .op-card h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .item {
-      margin: 0 0 8px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 15px;
-    }
-
-    .op-card .item {
-      font-size: 13px;
-      line-height: 1.45;
-      padding: 6px 8px;
-      margin-bottom: 6px;
-    }
-
-    .item b { color: #111827; }
-
-    .item.warn {
-      background: var(--warn-bg);
-      border-color: #fcd34d;
-    }
-
-    .item.danger {
-      background: var(--danger-bg);
-      border-color: #fecaca;
-      color: #7f1d1d;
-    }
-
-    .item.ok {
-      background: var(--ok-bg);
-      border-color: #86efac;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #334155;
-      margin-right: 6px;
-    }
-
-    .sub {
-      margin-top: 8px;
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 14px;
-      margin: 8px 0;
-    }
-
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 7px;
-      vertical-align: top;
-      word-break: break-word;
-    }
-
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-    }
-
-    .appendix h2 { margin: 0 0 8px; font-size: 23px; }
-    .appendix h3 { margin: 10px 0 6px; font-size: 18px; }
-
-    @media (max-width: 1120px) {
-      .step-grid { grid-template-columns: 1fr; }
-    }
-
-    @page {
-      size: A4 portrait;
-      margin: 16mm 14mm;
-    }
-
-    @media print {
-      body { background: #fff; font-size: 14.5px; line-height: 1.58; }
-      .container { width: 100%; margin: 0; gap: 8px; }
-      .hero { box-shadow: none; }
-      .panel { padding: 10px 12px; box-shadow: none; }
-      .step { break-inside: auto; page-break-inside: auto; }
-      .step h2 { font-size: 22px; padding-bottom: 4px; margin-bottom: 6px; break-after: auto; }
-      .step-grid { grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 10px; }
-      .step.visual-first .step-grid { grid-template-columns: minmax(0, 2.2fr) minmax(200px, 0.8fr); }
-      .step.full-visual .step-grid { display: block; }
-      .step.full-visual .step-grid > * + * { margin-top: 8px; }
-      .stack { gap: 8px; }
-      .fig, .card, table { break-inside: auto; page-break-inside: auto; }
-      .fig { padding: 8px; }
-      .fig img { max-height: 160mm; object-fit: contain; }
-      .fig.main img { max-height: 132mm; }
-      .step.full-visual .fig.main img { max-height: 146mm; }
-      .fig.mid img { max-height: 100mm; }
-      .fig.compact img { max-height: 62mm; }
-      .fig.flow img { max-height: 138mm; }
-      .fig.mode-compact img { max-height: 24mm; }
-      .stack .fig img { max-height: 128mm; }
-      .stack .fig.compact img { max-height: 45mm; }
-      .stack .fig.mid img { max-height: 96mm; }
-      .stack .fig.main img { max-height: 138mm; }
-      .stack .fig.flow img { max-height: 74mm; }
-      .stack .fig.mode-compact img { max-height: 24mm; }
-      .card { padding: 7px 9px; }
-      .op-card { padding: 8px 9px; font-size: 12.7px; }
-      .card h3 { margin: 0 0 6px; font-size: 15px; }
-      .op-card h3 { font-size: 14.5px; margin-bottom: 6px; }
-      .item { margin: 0 0 5px; padding: 5px 7px; font-size: 12.8px; line-height: 1.42; }
-      .op-card .item { font-size: 12.6px; line-height: 1.4; padding: 5px 7px; margin-bottom: 5px; }
-      tr { break-inside: avoid; page-break-inside: avoid; }
-      a { color: inherit; text-decoration: none; }
-    }
-    .demo-flow { padding: 14px; border: 2px solid #b91c1c; border-radius: 8px; background:#fff; overflow-x:auto; }
-    .demo-flow table {width:100%; border-collapse:collapse;} .demo-flow th,.demo-flow td{border:1px solid #ddd;padding:4px;}
-    .device-screens{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px;align-items:start}
-    .device-screen{min-width:0;background:#fff;border-radius:8px;overflow:hidden}
-    .device-screen .view-label{padding:6px 8px;font-weight:700;color:#243047;font-size:13px}
-    .view-label b{display:inline-block;background:#b91c1c;color:white;border-radius:5px;padding:2px 7px;margin-right:5px}
-    .device-screen.desktop img{max-width:460px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
-    .device-screen.mobile img{max-width:390px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
-    @media(max-width:760px){.device-screens{grid-template-columns:1fr}.device-screen.mobile img{max-width:100%}}
-  </style>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'">
 </head>
 <body>
   <main class="container">
@@ -375,14 +14,16 @@
       <h1>輻射臂章發放 / 繳回 / 檢點工具<br>操作SOP（圖文版）</h1>
       <div class="meta">
         <div>文件用途：現場交接、日常作業、教育新人</div>
+        <div>來源：輻射臂章_Web_Demo_v2.0_Offline_Fixed.html / 輻射臂章_名單_復刻版.xlsx</div>
         <div>獨立版・所有操作畫面均採完全合成教學名單，無正式人員資料、工號或條碼。下方提供電腦 Chromium 與 iPhone 13 尺寸 WebKit 實際操作畫面（裝置模擬，非實體 iPhone 截圖）。</div>
       </div>
       <div class="hero-actions">
-        <button class="hero-btn primary" type="button" onclick="window.print()">列印／另存 PDF</button>
+        <button class="hero-btn primary" id="printGuide" type="button">列印／另存 PDF</button>
         <a class="hero-btn secondary" href="../index.html">返回工具頁</a>
         <a class="hero-btn secondary" href="../index.html" download="輻射臂章檢點工具.html">下載單一 HTML（可離線使用）</a>
       </div>
 
+      <p class="original-guide-note">保留原版 12 步主流程、操作卡、圖示順序與三份附錄；圖 7、11、16 仍是流程／資料交接示意，不是現場實拍。使用上方「列印／另存 PDF」可取得本次更新版完整圖文。</p>
       <div class="quick-flow">
         <h2>快速流程總覽（先看這 12 步）</h2>
         <ol>
@@ -532,7 +173,7 @@
       <h2>步驟 7：核對後依部門裝袋</h2>
       <div class="step-grid">
         <figure class="fig main flow">
-          <div class="demo-flow"><strong>合成教學示意（非現場實拍）</strong><ol><li>掃描成功：教學人員甲、乙</li><li>核對姓名／工號／部門欄位</li><li>同一教學課 A 的臂章放同一教學部門袋，實際名稱由名單決定。</li></ol></div>
+          <div class="demo-flow original-flow" data-original-figure="7"><strong class="flow-heading">部門袋分類流程</strong><p class="demo-label">合成教學示意（非現場實拍）</p><ol class="original-flow-cards"><li><span class="flow-title">掃描成功</span><span class="flow-detail">畫面：教學人員甲、乙。</span></li><li><span class="flow-title">核對姓名 / 工號 / 部門</span><span class="flow-detail">核對名單和畫面欄位。</span></li><li><span class="flow-title">依部門放入袋子</span><span class="flow-detail">同一教學課 A 的臂章放同一教學部門袋，實際名稱由名單決定。</span></li><li><span class="flow-title">異常件放異常區</span><span class="flow-detail">姓名或部門不一致，先放異常區。</span></li></ol></div>
           <figcaption>圖 7：部門袋分類流程</figcaption>
         </figure>
         <aside class="card op-card">
@@ -590,7 +231,7 @@
       <h2>步驟 9：帶部門袋到櫃子交換上月臂章</h2>
       <div class="step-grid">
         <figure class="fig main flow">
-          <div class="demo-flow"><strong>合成教學示意（非現場實拍）</strong><ol><li>確認袋子標籤與櫃位一致。</li><li>先取上月臂章，核對後放入本月臂章。</li><li>將上月臂章裝回同一部門袋，數量異常先記錄。</li></ol></div>
+          <div class="demo-flow original-flow" data-original-figure="11"><strong class="flow-heading">櫃位交換流程</strong><p class="demo-label">合成教學示意（非現場實拍）</p><ol class="original-flow-cards"><li><span class="flow-title">拿部門袋到櫃子</span><span class="flow-detail">確認袋子標籤與櫃位一致。</span></li><li><span class="flow-title">取出上月臂章</span><span class="flow-detail">核對上月臂章。</span></li><li><span class="flow-title">放入本月臂章</span><span class="flow-detail">依原操作卡順序。</span></li><li><span class="flow-title">上月臂章裝回袋子</span><span class="flow-detail">裝回同一部門袋，數量異常先記錄。</span></li><li><span class="flow-title">帶回做繳回檢點</span><span class="flow-detail">接續步驟 10 的網頁繳回模式。</span></li></ol></div>
           <figcaption>圖 11：櫃位交換流程</figcaption>
         </figure>
         <aside class="card op-card">
@@ -641,7 +282,7 @@
       <div class="step-grid">
         <figure class="fig main wide">
           <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>11-1</b> 電腦操作</div><a href="images/14-summary.png"><img src="images/14-summary.png" alt="數量核對"></a></div><div class="device-screen mobile"><div class="view-label"><b>11-1</b> 手機操作</div><a href="images/mobile-14-summary.png"><img src="images/mobile-14-summary.png" alt="iPhone 數量核對 實際 WebKit 操作"></a></div></div>
-          <figcaption>圖 14a：核對狀態總覽與進度（合成教學兩人完成、兩人停用不計）</figcaption>
+          <figcaption>圖 14：核對狀態總覽與進度</figcaption><p class="figure-detail">合成教學兩人完成、兩人停用不計。</p>
         </figure>
         <figure class="fig main wide"><div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>11-2</b> 電腦操作</div><a href="images/14-dashboard.png"><img src="images/14-dashboard.png" alt="單位進度看板合成教學例"></a></div><div class="device-screen mobile"><div class="view-label"><b>11-2</b> 手機操作</div><a href="images/mobile-14-dashboard.png"><img src="images/mobile-14-dashboard.png" alt="iPhone 單位進度看板合成教學例 實際 WebKit 操作"></a></div></div><figcaption>圖 14b：單位進度看板</figcaption>
         </figure>
@@ -665,7 +306,7 @@
             <figcaption>圖 15：作業完成後匯出完整結果</figcaption>
           </figure>
           <figure class="fig main wide">
-            <div class="demo-flow"><strong>合成教學示意（非 Excel 實拍）</strong><table><thead><tr><th>人員（核對用）</th><th>本期領取</th><th>上期繳回</th><th>單月份條碼</th><th>雙月份條碼</th></tr></thead><tbody><tr><td>教學人員甲</td><td>V</td><td>V</td><td>TEACH-S-A</td><td>TEACH-D-A</td></tr><tr><td>教學人員乙</td><td>V</td><td>V</td><td>TEACH-S-B</td><td>TEACH-D-B</td></tr></tbody></table><p>實際欄位以匯出工作表為準；先核對人員順序再貼上指定區間。</p></div>
+            <div class="demo-flow original-copy" data-original-figure="16"><strong class="flow-heading">將匯出結果貼回本月名單</strong><p class="demo-label">合成教學示意（非 Excel 實拍）</p><p>以實際匯出「更新後名單」為來源；原版所稱「當月領取欄」，在此合成教學名單是「本期領取」。紅框圈出同一段四個欄位，不包括左側核對欄位。先核對人員順序再貼上指定區間。</p><div class="copy-stage"><h4>① 來源：更新後名單（複製紅框四欄）</h4><div class="copy-grid"><table><thead><tr><th>工號／姓名（僅核對）</th><th>本期領取</th><th>上期繳回</th><th>單月份條碼</th><th>雙月份條碼</th></tr></thead><tbody><tr><th scope="row">DEMO-001 教學人員甲</th><td>V</td><td>V</td><td>TEACH-S-A</td><td>TEACH-D-A</td></tr><tr><th scope="row">DEMO-002 教學人員乙</th><td>V</td><td>V</td><td>TEACH-S-B</td><td>TEACH-D-B</td></tr></tbody></table></div><div class="copy-mobile"><div class="copy-mobile-row"><strong>DEMO-001 教學人員甲（僅核對）</strong><dl class="copy-range"><div><dt>本期領取</dt><dd>V</dd></div><div><dt>上期繳回</dt><dd>V</dd></div><div><dt>單月份條碼</dt><dd>TEACH-S-A</dd></div><div><dt>雙月份條碼</dt><dd>TEACH-D-A</dd></div></dl></div><div class="copy-mobile-row"><strong>DEMO-002 教學人員乙（僅核對）</strong><dl class="copy-range"><div><dt>本期領取</dt><dd>V</dd></div><div><dt>上期繳回</dt><dd>V</dd></div><div><dt>單月份條碼</dt><dd>TEACH-S-B</dd></div><div><dt>雙月份條碼</dt><dd>TEACH-D-B</dd></div></dl></div></div></div><div class="copy-arrow" aria-hidden="true">↓</div><div class="copy-stage"><h4>② 目的：本月名單（核對工號與姓名後貼到相同四欄）</h4><div class="copy-grid"><table><thead><tr><th>工號／姓名（僅核對）</th><th>本期領取</th><th>上期繳回</th><th>單月份條碼</th><th>雙月份條碼</th></tr></thead><tbody><tr><th scope="row">DEMO-001 教學人員甲</th><td>待貼</td><td>待貼</td><td>待貼</td><td>待貼</td></tr><tr><th scope="row">DEMO-002 教學人員乙</th><td>待貼</td><td>待貼</td><td>待貼</td><td>待貼</td></tr></tbody></table></div><div class="copy-mobile"><div class="copy-mobile-row"><strong>DEMO-001 教學人員甲（僅核對）</strong><dl class="copy-range"><div><dt>本期領取</dt><dd>待貼</dd></div><div><dt>上期繳回</dt><dd>待貼</dd></div><div><dt>單月份條碼</dt><dd>待貼</dd></div><div><dt>雙月份條碼</dt><dd>待貼</dd></div></dl></div><div class="copy-mobile-row"><strong>DEMO-002 教學人員乙（僅核對）</strong><dl class="copy-range"><div><dt>本期領取</dt><dd>待貼</dd></div><div><dt>上期繳回</dt><dd>待貼</dd></div><div><dt>單月份條碼</dt><dd>待貼</dd></div><div><dt>雙月份條碼</dt><dd>待貼</dd></div></dl></div></div></div><p>作業完成後檢查四欄資料與列順序均一致。若排序不同，依原操作卡先對齊，不直接整段貼上。</p></div>
             <figcaption>圖 16：從當月領取欄一路複製到雙月份條碼欄，再貼到本月名單對應欄位。</figcaption>
           </figure>
         </div>
