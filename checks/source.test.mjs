@@ -37,7 +37,16 @@ test('actual shared disabled-row classifier uses index and exact row identity, a
 });
 test('all twelve SOP steps retained; actual screenshot evidence from synthetic roster only',()=>{
  const r=JSON.parse(read('sop/images/capture.json'));
- assert.equal(r.appSha256,sha(read('index.html')));assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);
+ // Desktop screenshots remain exact for desktop-only rendering: reconstruct the previous app by removing only the isolated phone viewport/stylesheet and marker classes.
+ const desktop=app.replace('<meta name="viewport" content="width=device-width,initial-scale=1" />\n','')
+  .replace(' class="roster-import-row"','').replace(' class="roster-import-state"','').replace(' class="scan-mode-row"','').replace(' class="status-filter-controls"','')
+  .replace(/  \/\* Mobile controls wrap without compressing or clipping the source tables\. \*\/[\s\S]*?(?=  \/\* v2\.0 - Final Update \*\/)/,'');
+ assert.equal(r.appSha256,sha(Buffer.from(desktop)),'desktop source changed beyond mobile-only contract');
+ assert.equal(r.syntheticOnly,true);assert.equal(r.externalRequestsAllowed,false);
+ const mobile=JSON.parse(read('sop/images/mobile-capture.json'));
+ assert.equal(mobile.appSha256,sha(read('index.html')));assert.equal(mobile.syntheticOnly,true);assert.equal(mobile.externalRequestsAllowed,false);
+ assert.match(mobile.device,/iPhone 13 WebKit/);assert.equal(mobile.viewport.width,390);assert.equal(mobile.pageErrors,0);assert.equal(mobile.offlineScanAfterImport,true);assert.equal(mobile.offlineFileOpenProof,false);
+ assert.deepEqual([mobile.enabled,mobile.issued,mobile.returned,mobile.completed,mobile.excluded],[2,2,2,2,2]);
  assert.deepEqual([r.enabled,r.issued,r.returned,r.completed,r.excluded],[2,2,2,2,2]);
  assert.deepEqual(r.downloadSheets,['更新後名單','單位統計看板','掃描紀錄']);
  assert.equal(r.handoffRestored,true);assert.equal(r.offlineImportAndScan,true);assert.equal(r.pageErrors,0);
@@ -45,9 +54,11 @@ test('all twelve SOP steps retained; actual screenshot evidence from synthetic r
  assert.match(sop,/合成教學示意（非現場實拍）/);
  assert.match(sop,/合成教學示意（非 Excel 實拍）/);
  const refs=[...sop.matchAll(/<img[^>]+src="images\/([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual([...refs].sort(),r.images.map(x=>x.name).sort());
- for(const im of r.images){
+ const all=[...r.images,...mobile.images];
+ assert.deepEqual([...refs].sort(),all.map(x=>x.name).sort());
+ assert.match(sop,/非實體 iPhone 截圖/);
+ for(const im of all){
   const b=read('sop/images/'+im.name);assert.equal(sha(b),im.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[im.width,im.height]);
  }
- assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,r.images.length);
+ assert.equal(fs.readdirSync(path.join(site,'sop/images')).filter(x=>x.endsWith('.png')).length,all.length);
 });

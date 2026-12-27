@@ -1,8 +1,5 @@
 name: iPhone WebKit synthetic SOP capture
 on:
-  push:
-    branches: [docs/iphone-sop]
-    paths: [site/index.html, checks/mobile.mjs, .github/workflows/sop-mobile-capture.yml]
   workflow_dispatch:
 permissions:
   contents: read
