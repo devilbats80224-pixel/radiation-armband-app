@@ -361,7 +361,7 @@
     .device-screen.desktop img{max-width:460px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
     .device-screen.mobile img{max-width:390px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
     @media(max-width:760px){.device-screens{grid-template-columns:1fr}.device-screen.mobile img{max-width:100%}}
-  
+
 /* Original workflow figure cards: responsive, same sequence and numbered visual intent. */
 .original-guide-note{margin:12px 0;color:#e2e8f0;font-size:15px}
 .original-flow,.original-copy{padding:14px;background:#f5f7fb;border:1px solid var(--line);border-radius:12px;overflow:visible}

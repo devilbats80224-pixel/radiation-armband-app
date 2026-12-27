@@ -104,7 +104,7 @@ async function responsiveMatrix(existing){
     await scan(p,'TEACH-D-A','已記錄為繳回');assert.equal(await p.locator('#sumReturn').innerText(),'1');
     assert.equal(await p.locator('#sumCompleted').innerText(),'1');
     const host='https://guide.test/';
-    await p.route(host+'**',r=>{const name=r.request().url().slice(host.length);if(name==='')return r.fulfill({contentType:'text/html',body:readFileSync(resolve(site,'sop/index.html'))});if(/^images\/(mobile-)?[0-9][0-9]-[a-z-]+\.png$/.test(name))return r.fulfill({contentType:'image/png',body:readFileSync(resolve(site,'sop',name))});return r.abort();});
+    await p.route(host+'**',r=>{const name=r.request().url().slice(host.length);if(name==='')return r.fulfill({contentType:'text/html',body:readFileSync(resolve(site,'sop/index.html'))});if(name==='guide.css'||name==='guide.js')return r.fulfill({contentType:name==='guide.css'?'text/css; charset=utf-8':'text/javascript; charset=utf-8',body:readFileSync(resolve(site,'sop',name))});if(/^images\/(mobile-)?[0-9][0-9]-[a-z-]+\.png$/.test(name))return r.fulfill({contentType:'image/png',body:readFileSync(resolve(site,'sop',name))});return r.abort();});
     await p.goto(host);await p.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
     assert.equal(await p.locator('.view-label').filter({hasText:'電腦操作'}).count(),15);assert.equal(await p.locator('.view-label').filter({hasText:'手機操作'}).count(),15);
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2&&[...document.images].every(i=>i.getBoundingClientRect().width>0&&i.getBoundingClientRect().width<=innerWidth)),'guide horizontal overflow at '+engine+' '+width);
