@@ -1,0 +1,35 @@
+name: iPhone WebKit synthetic SOP capture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps webkit
+      - name: Actual iPhone WebKit synthetic roster capture and export verification
+        env:
+          SOP_CAPTURE_DIR: ${{ runner.temp }}/radiation-mobile-capture
+        run: |
+          set -o pipefail
+          node checks/mobile.mjs 2>&1 | tee "$RUNNER_TEMP/capture.log" || {
+            printf '### Synthetic SOP capture failed\nExpected: actual isolated synthetic import, disabled-row rejection, edit/rescan, return, export and handoff.\nActual / first failing assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/capture.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: radiation-mobile-synthetic
+          path: ${{ runner.temp }}/radiation-mobile-capture
+          if-no-files-found: error
+          retention-days: 1

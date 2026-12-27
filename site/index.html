@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>輻射臂章 發放 / 繳回 管理工具 v18 side-by-side fixed</title>
 <!-- 改為讀取本地 js 資料夾中的函式庫，確保完全離線執行 -->
 <script>
@@ -320,6 +321,23 @@
     text-decoration: line-through;
     color: #999;
   }
+  /* Mobile controls wrap without compressing or clipping the source tables. */
+  @media (max-width: 600px) {
+    body { padding: 8px 10px 24px; }
+    .card { padding: 12px; min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .roster-import-row, .scan-mode-row, .status-filter-controls { flex-wrap: wrap; min-width: 0; }
+    .roster-import-row > div, .scan-mode-row > div { flex: 1 1 100% !important; min-width: 0; }
+    .roster-import-state { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid #ddd; padding-top: 8px; }
+    #fileInput, #importStateInput { max-width: 100%; }
+    .scan-section, .summary-section { width: 100%; min-width: 0; box-sizing: border-box; }
+    #barcodeInput, #operatorInput { width: 100%; max-width: 100%; box-sizing: border-box; font-size: 16px; }
+    #mappingSelectors label { display: block; margin-bottom: 6px; }
+    #mappingSelectors select { max-width: 100%; }
+    .table-wrapper, .status-table-wrapper { max-width: 100%; overflow-x: auto; }
+    .status-filter-controls .btn-group { display: flex; flex-wrap: wrap; }
+    .section-title { white-space: normal !important; }
+    .btn { min-height: 36px; }
+  }
   /* v2.0 - Final Update */
 </style>
 </head>
@@ -335,12 +353,12 @@
   </div>
 
   <div style="margin:6px 0;">
-    <div style="margin-bottom:10px; display:flex; gap:10px; align-items:flex-end;">
+    <div class="roster-import-row" style="margin-bottom:10px; display:flex; gap:10px; align-items:flex-end;">
         <div style="flex:1;">
             <label style="display:block; font-weight:bold; margin-bottom:4px; font-size:14px;">步驟 1：匯入原始名單 (Excel/CSV)</label>
             <input type="file" id="fileInput" accept=".csv, .xlsx, .xls" />
         </div>
-        <div style="flex:1; border-left:1px solid #ddd; padding-left:15px;">
+        <div class="roster-import-state" style="flex:1; border-left:1px solid #ddd; padding-left:15px;">
              <label style="display:block; font-weight:bold; margin-bottom:4px; font-size:14px; color:#0056b3;">步驟 2 (交接用)：匯入作業狀態檔 (.json)</label>
              <input type="file" id="importStateInput" accept=".json" />
              <div class="sub-hint" style="margin-top:2px;">若要接續他人工作，請直接匯入 .json 檔。</div>
@@ -403,7 +421,7 @@
       <label><input type="radio" name="currentType" value="double"> 雙月份</label>
     </div>
 
-    <div style="margin:6px 0 8px; display:flex; align-items:center; gap:10px;">
+    <div class="scan-mode-row" style="margin:6px 0 8px; display:flex; align-items:center; gap:10px;">
        <div>
           <span class="badge badge-outline">掃描模式：</span>
           <label><input type="radio" name="scanMode" value="issue" checked> 發放（本月臂章）</label>
@@ -503,7 +521,7 @@
 <div class="card">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap: wrap; gap: 8px;">
     <div class="section-title" style="margin-bottom:0; white-space: nowrap;">5. 名單狀態明細（每一列的更換完成狀態）</div>
-    <div style="display:flex; align-items:center; gap:10px;">
+    <div class="status-filter-controls" style="display:flex; align-items:center; gap:10px;">
         <input type="text" id="rosterSearchInput" placeholder="搜尋姓名/工號/單位..." style="padding:4px 8px; font-size:13px; border:1px solid #ccc; border-radius:4px; width:150px;">
         <div class="btn-group" role="group">
             <button type="button" class="btn btn-secondary filter-btn active" data-filter="all" style="padding:4px 10px; font-size:13px; background-color:#6c757d; color:white;">全部</button>

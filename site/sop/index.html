@@ -360,6 +360,12 @@
     }
     .demo-flow { padding: 14px; border: 2px solid #b91c1c; border-radius: 8px; background:#fff; overflow-x:auto; }
     .demo-flow table {width:100%; border-collapse:collapse;} .demo-flow th,.demo-flow td{border:1px solid #ddd;padding:4px;}
+    .device-screens{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px;align-items:start}
+    .device-screen{min-width:0;background:#fff;border-radius:8px;overflow:hidden}
+    .device-screen .view-label{padding:6px 8px;font-weight:700;color:#243047;font-size:13px}
+    .view-label b{display:inline-block;background:#b91c1c;color:white;border-radius:5px;padding:2px 7px;margin-right:5px}
+    .device-screen.mobile img{max-width:390px;width:100%;height:auto;max-height:none;object-fit:contain;margin:auto;display:block}
+    @media(max-width:760px){.device-screens{grid-template-columns:1fr}.device-screen.mobile img{max-width:100%}}
   </style>
 </head>
 <body>
@@ -368,7 +374,7 @@
       <h1>輻射臂章發放 / 繳回 / 檢點工具<br>操作SOP（圖文版）</h1>
       <div class="meta">
         <div>文件用途：現場交接、日常作業、教育新人</div>
-        <div>獨立版・所有操作畫面均採完全合成教學名單，無正式人員資料、工號或條碼。</div>
+        <div>獨立版・所有操作畫面均採完全合成教學名單，無正式人員資料、工號或條碼。下方提供電腦 Chromium 與 iPhone 13 尺寸 WebKit 實際操作畫面（裝置模擬，非實體 iPhone 截圖）。</div>
       </div>
       <div class="hero-actions">
         <button class="hero-btn primary" type="button" onclick="window.print()">列印／另存 PDF</button>
@@ -417,7 +423,7 @@
       <h2>步驟 1：匯入當月名單</h2>
       <div class="step-grid">
         <figure class="fig">
-          <img src="images/01-import.png" alt="匯入名單">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>1</b> 電腦操作</div><img src="images/01-import.png" alt="匯入名單"></div><div class="device-screen mobile"><div class="view-label"><b>1</b> iPhone 操作</div><img src="images/mobile-01-import.png" alt="iPhone 匯入名單 實際 WebKit 操作"></div></div>
           <figcaption>圖 1：匯入原始名單位置</figcaption>
         </figure>
         <aside class="card op-card">
@@ -435,7 +441,7 @@
       <h2>步驟 2：確認名單顯示與欄位自動對應</h2>
       <div class="step-grid">
         <figure class="fig">
-          <img src="images/02-mapping.png" alt="欄位對應">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>2</b> 電腦操作</div><img src="images/02-mapping.png" alt="欄位對應"></div><div class="device-screen mobile"><div class="view-label"><b>2</b> iPhone 操作</div><img src="images/mobile-02-mapping.png" alt="iPhone 欄位對應 實際 WebKit 操作"></div></div>
           <figcaption>圖 2：系統通常會自動抓關鍵字欄位；若名單顯示異常，再檢查這 4 個欄位。</figcaption>
         </figure>
         <aside class="card op-card">
@@ -453,7 +459,7 @@
       <h2>步驟 3：選擇本月單月 / 雙月</h2>
       <div class="step-grid">
         <figure class="fig main">
-          <img src="images/03-month.png" alt="選單雙月">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>3</b> 電腦操作</div><img src="images/03-month.png" alt="選單雙月"></div><div class="device-screen mobile"><div class="view-label"><b>3</b> iPhone 操作</div><img src="images/mobile-03-month.png" alt="iPhone 選單雙月 實際 WebKit 操作"></div></div>
           <figcaption>圖 3：本期發放臂章種類</figcaption>
         </figure>
         <aside class="card op-card">
@@ -471,7 +477,7 @@
       <h2>步驟 4：切換發放模式</h2>
       <div class="step-grid">
         <figure class="fig main">
-          <img src="images/04-issue.png" alt="發放模式">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>4</b> 電腦操作</div><img src="images/04-issue.png" alt="發放模式"></div><div class="device-screen mobile"><div class="view-label"><b>4</b> iPhone 操作</div><img src="images/mobile-04-issue.png" alt="iPhone 發放模式 實際 WebKit 操作"></div></div>
           <figcaption>圖 4：掃描模式選發放</figcaption>
         </figure>
         <aside class="card op-card">
@@ -489,7 +495,7 @@
       <h2>步驟 5：掃描後執行處理掃描</h2>
       <div class="step-grid">
         <figure class="fig main">
-          <img src="images/05-process.png" alt="處理掃描按鈕">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>5</b> 電腦操作</div><img src="images/05-process.png" alt="處理掃描按鈕"></div><div class="device-screen mobile"><div class="view-label"><b>5</b> iPhone 操作</div><img src="images/mobile-05-process.png" alt="iPhone 處理掃描按鈕 實際 WebKit 操作"></div></div>
           <figcaption>圖 5：條碼輸入框與處理掃描</figcaption>
         </figure>
         <aside class="card op-card">
@@ -507,7 +513,7 @@
       <h2>步驟 6：查看掃描結果與掃描紀錄</h2>
       <div class="step-grid">
         <figure class="fig main wide">
-          <img src="images/06-issue-log.png" alt="掃描結果與紀錄">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>6</b> 電腦操作</div><img src="images/06-issue-log.png" alt="掃描結果與紀錄"></div><div class="device-screen mobile"><div class="view-label"><b>6</b> iPhone 操作</div><img src="images/mobile-06-issue-log.png" alt="iPhone 掃描結果與紀錄 實際 WebKit 操作"></div></div>
           <figcaption>圖 6：上方結果提示 + 下方掃描紀錄最新一筆</figcaption>
         </figure>
         <aside class="card op-card">
@@ -544,15 +550,15 @@
       <div class="step-grid">
         <div class="stack">
           <figure class="fig compact">
-            <img src="images/08-unknown.png" alt="不在名單內">
+            <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>8-1</b> 電腦操作</div><img src="images/08-unknown.png" alt="不在名單內"></div><div class="device-screen mobile"><div class="view-label"><b>8-1</b> iPhone 操作</div><img src="images/mobile-08-unknown.png" alt="iPhone 不在名單內 實際 WebKit 操作"></div></div>
             <figcaption>圖 8：掃描顯示不在名單內</figcaption>
           </figure>
           <figure class="fig main wide">
-            <img src="images/09-edit.png" alt="補條碼與備註">
+            <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>8-2</b> 電腦操作</div><img src="images/09-edit.png" alt="補條碼與備註"></div><div class="device-screen mobile"><div class="view-label"><b>8-2</b> iPhone 操作</div><img src="images/mobile-09-edit.png" alt="iPhone 補條碼與備註 實際 WebKit 操作"></div><div class="device-screen mobile"><div class="view-label"><b>8-2</b> iPhone：同列補備註</div><img src="images/mobile-09-edit-note.png" alt="iPhone 合成教學補備註實測"></div></div>
             <figcaption>圖 9：回到網頁上方「名單預覽」表格，找到該人員後，在該列補單月份/雙月份條碼，並於備註填「本月新增」。</figcaption>
           </figure>
           <figure class="fig mid">
-            <img src="images/10-rescan.png" alt="重刷">
+            <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>8-3</b> 電腦操作</div><img src="images/10-rescan.png" alt="重刷"></div><div class="device-screen mobile"><div class="view-label"><b>8-3</b> iPhone 操作</div><img src="images/mobile-10-rescan.png" alt="iPhone 重刷 實際 WebKit 操作"></div></div>
             <figcaption>圖 10：回掃描區重刷同一條碼</figcaption>
           </figure>
         </div>
@@ -602,11 +608,11 @@
       <div class="step-grid">
         <div class="stack">
           <figure class="fig compact mode-compact">
-            <img src="images/12-return-mode.png" alt="繳回模式">
+            <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>10-1</b> 電腦操作</div><img src="images/12-return-mode.png" alt="繳回模式"></div><div class="device-screen mobile"><div class="view-label"><b>10-1</b> iPhone 操作</div><img src="images/mobile-12-return-mode.png" alt="iPhone 繳回模式 實際 WebKit 操作"></div></div>
             <figcaption>圖 12：模式切成繳回</figcaption>
           </figure>
           <figure class="fig main wide">
-            <img src="images/13-return-log.png" alt="繳回掃描紀錄">
+            <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>10-2</b> 電腦操作</div><img src="images/13-return-log.png" alt="繳回掃描紀錄"></div><div class="device-screen mobile"><div class="view-label"><b>10-2</b> iPhone 操作</div><img src="images/mobile-13-return-log.png" alt="iPhone 繳回掃描紀錄 實際 WebKit 操作"></div></div>
             <figcaption>圖 13：繳回掃描後查看結果與紀錄</figcaption>
           </figure>
         </div>
@@ -633,10 +639,10 @@
       <h2>步驟 11：核對檢點數量</h2>
       <div class="step-grid">
         <figure class="fig main wide">
-          <img src="images/14-summary.png" alt="數量核對">
+          <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>11-1</b> 電腦操作</div><img src="images/14-summary.png" alt="數量核對"></div><div class="device-screen mobile"><div class="view-label"><b>11-1</b> iPhone 操作</div><img src="images/mobile-14-summary.png" alt="iPhone 數量核對 實際 WebKit 操作"></div></div>
           <figcaption>圖 14a：核對狀態總覽與進度（合成教學兩人完成、兩人停用不計）</figcaption>
         </figure>
-        <figure class="fig main wide"><img src="images/14-dashboard.png" alt="單位進度看板合成教學例"><figcaption>圖 14b：單位進度看板</figcaption>
+        <figure class="fig main wide"><div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>11-2</b> 電腦操作</div><img src="images/14-dashboard.png" alt="單位進度看板合成教學例"></div><div class="device-screen mobile"><div class="view-label"><b>11-2</b> iPhone 操作</div><img src="images/mobile-14-dashboard.png" alt="iPhone 單位進度看板合成教學例 實際 WebKit 操作"></div></div><figcaption>圖 14b：單位進度看板</figcaption>
         </figure>
         <aside class="card op-card">
           <h3>操作卡</h3>
@@ -654,7 +660,7 @@
       <div class="step-grid">
         <div class="stack">
           <figure class="fig mid">
-            <img src="images/15-export.png" alt="匯出完整結果">
+            <div class="device-screens"><div class="device-screen desktop"><div class="view-label"><b>12</b> 電腦操作</div><img src="images/15-export.png" alt="匯出完整結果"></div><div class="device-screen mobile"><div class="view-label"><b>12</b> iPhone 操作</div><img src="images/mobile-15-export.png" alt="iPhone 匯出完整結果 實際 WebKit 操作"></div></div>
             <figcaption>圖 15：作業完成後匯出完整結果</figcaption>
           </figure>
           <figure class="fig main wide">

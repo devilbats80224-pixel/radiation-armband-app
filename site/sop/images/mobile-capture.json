@@ -1,0 +1,274 @@
+{
+  "schema": "radiation-armband-iphone-webkit-capture-v1",
+  "device": "iPhone 13 WebKit device emulation (not physical iPhone screenshot)",
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "appSha256": "0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc",
+  "syntheticOnly": true,
+  "externalRequestsAllowed": false,
+  "images": [
+    {
+      "name": "mobile-01-import.png",
+      "step": "01",
+      "sha256": "795572eab689ab684d595ee57ebd0c55e01b494d49e9451dc6bf473f59ccefd2",
+      "width": 390,
+      "height": 664,
+      "selector": "#fileInput",
+      "rect": {
+        "x": 22,
+        "y": 191,
+        "width": 303,
+        "height": 30,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-02-mapping.png",
+      "step": "02",
+      "sha256": "a5e941c5a9fe6e85482a0426d7e714f1caf8952ec48ca544e11d1b5d660f322f",
+      "width": 390,
+      "height": 664,
+      "selector": "#mappingSelectors",
+      "rect": {
+        "x": 22,
+        "y": 441,
+        "width": 346,
+        "height": 198,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-03-month.png",
+      "step": "03",
+      "sha256": "3fa8ca88b7cf56b8b056346e237238172ebb4307ca399104f596b38054e532f7",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 143.4501953125,
+        "y": 324.953125,
+        "width": 55.13232421875,
+        "height": 15,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-04-issue.png",
+      "step": "04",
+      "sha256": "100e50e9406d77fde43a3409417624c768088360f50c661564d5eecfb186d69c",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 99.4501953125,
+        "y": 353.953125,
+        "width": 120.13232421875,
+        "height": 15,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-05-process.png",
+      "step": "05",
+      "sha256": "b153264b50b330e10c7a7784c1fd89de0622001ac849ece64eb4fd8fa02d58f0",
+      "width": 390,
+      "height": 664,
+      "selector": "#processScanBtn",
+      "rect": {
+        "x": 22,
+        "y": 463.953125,
+        "width": 80,
+        "height": 36,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-06-issue-log.png",
+      "step": "06",
+      "sha256": "aeba9d003669c890b8fb674339fea0720b6f104caf5f56bf69525863aada634b",
+      "width": 390,
+      "height": 664,
+      "selector": "#logTable tbody tr:first-child td:nth-child(11)",
+      "rect": {
+        "x": 225,
+        "y": 317.28125,
+        "width": 90.65625,
+        "height": 30.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-08-unknown.png",
+      "step": "08",
+      "sha256": "a458cc208b10607dd65ac7093fe689f58706d46b0833fd1cffef8d049fe555ae",
+      "width": 390,
+      "height": 664,
+      "selector": "#lastMessage",
+      "rect": {
+        "x": 22,
+        "y": 455.953125,
+        "width": 346,
+        "height": 36,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-09-edit.png",
+      "step": "09",
+      "sha256": "a67d62b2f5a97fac89782aeb9785a3d49c145dc9d8a34e763547fe74f4cb751b",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 173.90625,
+        "y": 318.984375,
+        "width": 96.171875,
+        "height": 27.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-09-edit-note.png",
+      "step": "09",
+      "sha256": "ccd59fcbb03a698a467b435f2412ef0c8db285c15e9079736bbe9d17f95927ae",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 162.90625,
+        "y": 318.984375,
+        "width": 64.65625,
+        "height": 27.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-10-rescan.png",
+      "step": "10",
+      "sha256": "96e2891c4abdfab2c6882ce4c8033460e997766b4ce504ce2b2dfbefdcad8d98",
+      "width": 390,
+      "height": 664,
+      "selector": "#lastMessage",
+      "rect": {
+        "x": 22,
+        "y": 455.953125,
+        "width": 346,
+        "height": 36,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-12-return-mode.png",
+      "step": "12",
+      "sha256": "95140cc2dac3d4a7622a8d8709d5e87a7dc26a1709032f453d8ee69ed3daf489",
+      "width": 390,
+      "height": 664,
+      "selector": "exact mobile control",
+      "rect": {
+        "x": 234.03271484375,
+        "y": 203.953125,
+        "width": 120.13232421875,
+        "height": 15,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-13-return-log.png",
+      "step": "13",
+      "sha256": "4653531af35f5bc023ef2874f6a6aafd29d6a39e96add7a5e20c4fbcc192d7f7",
+      "width": 390,
+      "height": 664,
+      "selector": "#logTable tbody tr:first-child td:nth-child(11)",
+      "rect": {
+        "x": 197.765625,
+        "y": 317.28125,
+        "width": 168.65625,
+        "height": 30.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-14-summary.png",
+      "step": "14",
+      "sha256": "cc5a88f40a2020ed845cfadf5f0e7d30bdadffc1eefc3c879e9cf3b17ab1c9f8",
+      "width": 390,
+      "height": 664,
+      "selector": "#summaryPills",
+      "rect": {
+        "x": 22,
+        "y": 538.953125,
+        "width": 346,
+        "height": 93,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-14-dashboard.png",
+      "step": "14",
+      "sha256": "7c302ee1641a6ae3eb14927adec5998d9d5cb6e56b70b5571cfa6f8af34b167b",
+      "width": 390,
+      "height": 664,
+      "selector": "#dashboardTable tbody tr:first-child td:nth-child(3)",
+      "rect": {
+        "x": 218.59375,
+        "y": 559.734375,
+        "width": 136.359375,
+        "height": 27.65625,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    },
+    {
+      "name": "mobile-15-export.png",
+      "step": "15",
+      "sha256": "ca18dd82d7105a3f003781219f2d38ce362ec3bd8f27e4a1857eee893aaec219",
+      "width": 390,
+      "height": 664,
+      "selector": "#exportAllBtn",
+      "rect": {
+        "x": 22,
+        "y": 314,
+        "width": 152.1875,
+        "height": 36,
+        "viewportWidth": 390,
+        "viewportHeight": 664
+      }
+    }
+  ],
+  "enabled": 2,
+  "issued": 2,
+  "returned": 2,
+  "completed": 2,
+  "excluded": 2,
+  "downloadSheets": [
+    "更新後名單",
+    "單位統計看板",
+    "掃描紀錄"
+  ],
+  "logRows": 9,
+  "handoffRestored": true,
+  "offlineScanAfterImport": true,
+  "offlineImportAndScan": false,
+  "offlineMode": "loaded exact single HTML and imported synthetic roster, then WebKit context offline for scan",
+  "offlineFileOpenProof": false,
+  "pageErrors": 0,
+  "captureRun": 52094305259,
+  "captureHead": "5e665f95edb41f70df87cd0a8d85c7f287fedbb5",
+  "captureArtifactSHA256": "97d0071f69419d21c960d97aa329e6368b9c40ebbf35bd2bf3028978f16a0642",
+  "originalCaptureReceiptSHA256": "433d1472a89f7b5f1c86cf41b70c95320c060dc4eb40484351eda6ea6810f970"
+}

@@ -30,13 +30,22 @@ jobs:
       - name: Install exact browser-test dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install exact Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Actual hosted and single-file browser regression
         run: |
           set -o pipefail
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/browser.log" || {
             printf '### Browser regression failed\nExpected: real isolated synthetic UI, existing storage and offline single-file route.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
             head -100 "$RUNNER_TEMP/browser.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Actual iPhone WebKit mobile viewport and offline scan regression
+        run: |
+          set -o pipefail
+          node checks/mobile.mjs 2>&1 | tee "$RUNNER_TEMP/mobile.log" || {
+            printf '### Mobile regression failed\nExpected: real synthetic iPhone WebKit import, touch scan, edit, export and handoff.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/mobile.log" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
