@@ -1,0 +1,21 @@
+{
+  "name": "輻射臂章檢點",
+  "short_name": "輻射臂章",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "./fabhub-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./fabhub-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
