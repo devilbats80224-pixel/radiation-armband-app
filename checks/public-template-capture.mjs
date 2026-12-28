@@ -1,3 +1,4 @@
+import {exactIconRoute} from "./fabhub-icon-route.mjs";
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
@@ -34,7 +35,7 @@ async function frame(page,name,locator,label,{textOnly=false}={}){
 try{
  browser=await (mobile?webkit:chromium).launch({headless:true});
  const context=await browser.newContext({...mobile?devices['iPhone 13']:{viewport:{width:1280,height:1000}},locale:'zh-TW',serviceWorkers:'block'});
- await context.route('**/*',route=>{const u=route.request().url();if(u===base||u.startsWith('blob:')||u.startsWith('data:'))return route.continue();external.push('external');return route.abort();});
+ await context.route('**/*',route=>{const u=route.request().url();if(u===base||u.startsWith('blob:')||u.startsWith('data:'))return route.continue();const local=exactIconRoute(route,base);if(local)return local;external.push('external');return route.abort();});
  const page=await context.newPage();page.on('pageerror',()=>errors.push('pageerror'));await page.goto(base);
  assert.equal(await page.locator('#rosterPreview tbody tr').count(),0);
  const bytes=Buffer.from(await page.evaluate(async h=>{const wb=new ExcelJS.Workbook();wb.addWorksheet('名單欄位').addRow(h);return Array.from(new Uint8Array(await wb.xlsx.writeBuffer()));},headers));
