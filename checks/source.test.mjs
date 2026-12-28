@@ -1,3 +1,4 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ test('standalone offline HTML has empty startup roster and manual handoff, no bu
  assert.match(app,/function saveState\(\) \{ \/\* no-op \*\//);
  assert.doesNotMatch(app,/localStorage\.clear\s*\(/);
  assert.doesNotMatch(app,/<script[^>]+src\s*=/i);
- assert.doesNotMatch(app,/<link[^>]+href\s*=/i);
+ assert.doesNotMatch(fabhubPriorHtml(app,"index.html"),/<link[^>]+href\s*=/i);
  assert.doesNotMatch(app,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/);
  assert.doesNotMatch(app,/\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,})/);
  assert.doesNotMatch(app,/\bsk-(?:proj-)?[a-zA-Z0-9_-]{30,}/);
@@ -107,5 +108,4 @@ test('additive optional guide uses exact actual public current control receipts 
 
 
 // FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
-function fabhubPriorHtml(value,entry){const edits={"index.html":[["\n<!-- FabHub home icon v1 -->\n<link rel=\"manifest\" href=\"./manifest.webmanifest\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./fabhub-icon-180.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"./fabhub-icon-192.png\">\n<!-- /FabHub home icon v1 -->\n",""]]}[entry];let s=Buffer.isBuffer(value)?value.toString("utf8"):String(value);if(!edits)throw Error("unknown FabHub entry");for(const [after,before] of [...edits].reverse()){if(s.split(after).length!==2)throw Error("FabHub metadata not exact");s=s.replace(after,before);}return s;}
 test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc"},spec={"180":{"path":"fabhub-icon-180.png","sha":"82796ea9e032f2814dacba8f55e383f8bfdb6009ec98ceaf75e870e49086786a","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"eb59b3a27da0171af26f8be91ebf0c00891ca6833c829302c93e273814fcc40e","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"13e9c63f5550b24acde57694a6fc884c88e7875a9f7a063f6d947450937534af","purpose":"any maskable"}},expectedIdentity={"name":"輻射臂章檢點","short_name":"輻射臂章","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
