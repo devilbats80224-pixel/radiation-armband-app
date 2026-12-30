@@ -1,1 +1,1 @@
-document.getElementById('printGuide').addEventListener('click',()=>window.print());
+document.querySelectorAll('[data-print-guide]').forEach(button=>button.addEventListener('click',()=>window.print()));

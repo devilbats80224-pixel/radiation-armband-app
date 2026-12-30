@@ -9,8 +9,10 @@ import vm from 'node:vm';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const read=p=>fs.readFileSync(path.join(site,p));
 const app=read('index.html').toString(),fullSop=read('sop/index.html').toString();
-const appendix=fullSop.match(/    <section id="sop-intent-appendix"[\s\S]*?<\/section>\n/)?.[0];
-assert.ok(appendix);const sop=fullSop.replace(appendix,'');
+const edition=(mode)=>{const body=fullSop.match(new RegExp('<main[^>]*data-guide-panel="'+mode+'"[^>]*>([\\s\\S]*?)<\\/main>'))?.[1];assert.ok(body);return fullSop.slice(0,fullSop.indexOf('<body>'))+'<body>\n  <main class="container">'+body.replace(new RegExp('(?<![-\\w])id="'+mode+'-','g'),'id="').replaceAll('href="#'+mode+'-','href="#')+'</main>\n</body>';};
+const desktopEdition=edition('desktop'),phoneEdition=edition('phone');
+const separate=html=>{const appendix=html.match(/    <section id="sop-intent-appendix"[\s\S]*?<\/section>\n/)?.[0];assert.ok(appendix);return [html.replace(appendix,''),appendix];};
+const [sop,desktopAppendix]=separate(desktopEdition),[phoneSop,phoneAppendix]=separate(phoneEdition),appendix=desktopAppendix+phoneAppendix;
 const sha=b=>createHash('sha256').update(b).digest('hex');
 test('standalone offline HTML has empty startup roster and manual handoff, no bundled sensitive data',()=>{
  assert.ok(app.length>1_000_000);
@@ -54,10 +56,10 @@ test('all twelve original steps retain current genuine public schema screenshots
  assert.equal(sha(read('sop/original/14_status_summary.png')),'c71329805cf282ebe7e76cab5fe4d2e822f647ada6d559652b3a5f816452e79c');
  assert.match(sop,/原版公開實例：啟用、發放、繳回及完成更換皆為 12/);
  assert.match(sop,/原版公開欄位示意（非 Excel 實拍，無人員資料）/);assert.doesNotMatch(sop,/DEMO-\d|TEACH-[SD]-|教學人員/);
- const refs=[...sop.matchAll(/<img[^>]+src="images\/([^"]+)"/g)].map(m=>m[1]);const all=[...desktop.images,...mobile.images];
+ const refs=[...(sop+phoneSop).matchAll(/<img[^>]+src="images\/([^"]+)"/g)].map(m=>m[1]);const all=[...desktop.images,...mobile.images];
  assert.deepEqual([...refs].sort(),all.map(x=>x.name).sort());
  assert.match(sop,/非實體 iPhone 截圖/);assert.doesNotMatch(sop,/iPhone 操作/);
- assert.equal((sop.match(/<figure\b/g)||[]).length,16);assert.equal((sop.match(/電腦操作/g)||[]).length,13);assert.equal((sop.match(/手機操作/g)||[]).length,13);
+ assert.equal((sop.match(/<figure\b/g)||[]).length,16);assert.equal((sop.match(/電腦操作/g)||[]).length,13);assert.equal((phoneSop.match(/手機操作/g)||[]).length,13);
  for(const i of all){const b=read('sop/images/'+i.name);assert.equal(sha(b),i.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[i.width,i.height]);}
  for(const i of desktop.images)assert.deepEqual([i.width,i.height],[1280,1000]);
  for(const i of mobile.images)assert.deepEqual([i.width,i.height],[390,664]);
@@ -69,9 +71,9 @@ test('exact historical 12-step baseline pins preserve operation cards, quick-flo
  assert.equal(p.historicalSopSHA256,'c24297603a28ee4c26052ad547a357c4e4490ecf2a9f6e664584115d5d073ace');
  const patterns={operationCards:/<aside class="card op-card">[\s\S]*?<\/aside>/g,quickFlow:/<div class="quick-flow">[\s\S]*?<\/div>/g,toc:/<section class="panel mini-toc">[\s\S]*?<\/section>/g,appendices:/<section class="panel appendix"[^>]*>[\s\S]*?<\/section>/g,originalCaptions:/<figcaption>[\s\S]*?<\/figcaption>/g,headings:/<h[123]>[\s\S]*?<\/h[123]>/g};
  for(const [name,pattern] of Object.entries(patterns)){
-  const found=(sop.match(pattern)||[]).map(x=>sha(Buffer.from(x)));
+  for(const html of [sop,phoneSop]){const found=(html.match(pattern)||[]).map(x=>sha(Buffer.from(x)));
   const pins=p.originalTextBlocks[name];let next=0;for(const h of found)if(h===pins[next])next++;
-  assert.deepEqual(found,pins,'historical original exact semantic blocks (no extra original captions/headings): '+name);
+  assert.deepEqual(found,pins,'historical original exact semantic blocks (no extra original captions/headings): '+name);}
  }
  assert.deepEqual(p.originalTextBlocks.operationCards.length,12);
  for(const [id,key] of [[7,'originalFigure7'],[11,'originalFigure11']]){
@@ -103,7 +105,7 @@ test('additive optional guide uses exact actual public current control receipts 
  for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,sha(fabhubPriorHtml(read('index.html'),'index.html')));assert.equal(v.recordCount,0);assert.equal(v.scanCount,0);assert.equal(v.publicHeaderOnly,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,5);for(const i of v.images){expected.push(i.name);assert.equal(sha(read('sop/images/'+i.name)),i.sha256);}}
  assert.deepEqual(refs.sort(),expected.sort());assert.equal(new Set(refs).size,10);
  for(const x of ['不更改任何掃描狀態','最後一筆成功掃描','不修改原 Excel 檔','未執行','尚未選檔'])assert.ok(appendix.includes(x));
- assert.ok(fullSop.indexOf('id="appendix-c"')<fullSop.indexOf('id="sop-intent-appendix"'));
+ for(const html of [desktopEdition,phoneEdition])assert.ok(html.indexOf('id="appendix-c"')<html.indexOf('id="sop-intent-appendix"'));
 });
 
 
@@ -134,4 +136,9 @@ test('native desktop file picker retains readable normal-size exact next action 
  const native=[...fullSop.matchAll(/<div class="native-picker-shot">((?:(?!<div class="native-picker-shot">)[\s\S])*?)<p class="shot-next">([\s\S]*?)<\/p>/g)];assert.equal(native.length,4);
  for(const [_,body,next] of native){assert.match(next,/class="native-mobile-read">[^<]+</u);assert.match(body,/class="local-red-action"/u);}
  const css=read('sop/guide.css').toString();assert.match(css,/@media\s+screen\s+and\s+\(max-width:760px\)\{\.native-mobile-read\{display:block;font-size:1rem/u);
+});
+
+test('independent device editions retain exact original source images and exclusive native chooser',()=>{
+ for(const [mode,html] of [['desktop',desktopEdition],['phone',phoneEdition]]){assert.equal((html.match(/class="device-screen /g)||[]).length,18);assert.doesNotMatch(html,new RegExp('class="device-screen '+(mode==='desktop'?'mobile':'desktop')+'"'));assert.equal((html.match(/class="native-picker-capture"/g)||[]).length,mode==='desktop'?4:0);}
+ assert.equal((fullSop.match(/data-guide-panel=/g)||[]).length,2);assert.match(fullSop,/guide-mode\.js/);
 });
