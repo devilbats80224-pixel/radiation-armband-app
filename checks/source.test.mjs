@@ -129,3 +129,9 @@ test('exact screenshot annotation provenance and real public header-only native 
  assert.equal(n.appSHA,sha(read('index.html')));assert.equal(n.actualRosterSelected,true);assert.equal(n.actualStateSelected,true);assert.equal(n.actualStateLoaded,true);assert.equal(n.actualNoPeople,true);assert.equal(n.rosterRows,0);assert.equal(n.scanRows,0);assert.equal(n.emptyStateNotActualExport,true);assert.equal(n.realNativeChooser,true);assert.equal(n.noPrivateFiles,true);assert.equal(n.captures.length,4);
  for(const e of n.captures){const b=read('sop/native-picker-assets/'+e.name);assert.equal(sha(b),e.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1440,1000]);assert.equal(e.windowTitle,'Open File');assert.ok(fullSop.includes('native-picker-assets/'+e.name));for(const [label,rect] of e.marks)assert.ok(fullSop.includes('data-native-control="'+label+'" data-native-rect="'+rect.join(',')+'"'));}
 });
+
+test('native desktop file picker retains readable normal-size exact next action on mobile',()=>{
+ const native=[...fullSop.matchAll(/<div class="native-picker-shot">([\s\S]*?)<\/div><\/div><p class="shot-next">([\s\S]*?)<\/p>/g)];assert.equal(native.length,4);
+ for(const [_,body,next] of native){assert.match(next,/class="native-mobile-read">[^<]+</u);assert.match(body,/class="local-red-action"/u);}
+ const css=read('sop/guide.css').toString();assert.match(css,/@media\s+screen\s+and\s+\(max-width:760px\)\{\.native-mobile-read\{display:block;font-size:1rem/u);
+});
