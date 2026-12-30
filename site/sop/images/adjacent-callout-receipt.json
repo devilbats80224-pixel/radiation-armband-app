@@ -264,11 +264,11 @@
       "file": "images/04-issue.png",
       "rows": [
         {
-          "label": "1 切換本次掃描為發放",
+          "label": "1 將掃描設為發放",
           "rect": [
-            -184,
-            624,
-            180,
+            136,
+            647,
+            146,
             23
           ],
           "sourceRect": [
@@ -277,14 +277,14 @@
             125,
             19
           ],
-          "side": "left",
-          "gap": 117,
-          "mode": "margin",
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
           "font": 17
         }
       ],
       "margin": [
-        184,
+        0,
         0,
         0,
         0
