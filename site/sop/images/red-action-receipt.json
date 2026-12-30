@@ -1,0 +1,1015 @@
+{
+  "schema": "radiation-public-red-action-v1",
+  "sourceAppSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
+  "noNewPersonOrScanData": true,
+  "images": [
+    {
+      "file": "01-import.png",
+      "sha256": "6f8ac45006ead5fa2c1508c92ec42f17a7ca43e40a3b331ada7ddf8e91ebc1e3",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        39,
+        178,
+        271,
+        33
+      ],
+      "redPixelCount": 1760,
+      "badge": [
+        188,
+        211,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇當月 Excel 名單檔",
+      "next": "選檔後等待名單預覽及欄位對應出現。此公開範本只含欄名，沒有任何人員資料。"
+    },
+    {
+      "file": "02-mapping.png",
+      "sha256": "861c49b542fc1698acbd645ff09f46a3eaac22424dd627440c8d55a6345d6b57",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        40,
+        312,
+        1200,
+        69
+      ],
+      "redPixelCount": 7558,
+      "badge": [
+        24,
+        312,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "核對自動欄位對應",
+      "next": "名單預覽正常就不必更改自動對應；有異常時才確認四個欄位。"
+    },
+    {
+      "file": "03-month.png",
+      "sha256": "8a4e6fe45d7cc7b0d1cff872333b11e9e1c6957220fcbda37c99470fda4ed204",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        161,
+        594,
+        60,
+        19
+      ],
+      "redPixelCount": 418,
+      "badge": [
+        161,
+        613,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇本期單月或雙月",
+      "next": "確認選擇與現場本期實際發放批次一致，再選發放模式。"
+    },
+    {
+      "file": "04-issue.png",
+      "sha256": "8d94422ac0e20ca27719ee9fe478e98377edbb2c4b6f457db09fbc0b0b98e1e9",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        117,
+        626,
+        125,
+        19
+      ],
+      "redPixelCount": 808,
+      "badge": [
+        117,
+        645,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇發放模式",
+      "next": "先核對單／雙月份，再開始經核准的掃描作業。"
+    },
+    {
+      "file": "05-process.png",
+      "sha256": "74da5b0c045783b024a898e2ef4b2a547c8b217eea2de0822bbc08eab87fdca7",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        304,
+        661,
+        84,
+        36
+      ],
+      "redPixelCount": 664,
+      "badge": [
+        304,
+        645,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "掃碼後按處理掃描",
+      "next": "這張公開畫面尚未輸入條碼；有正確名單與條碼時才執行。"
+    },
+    {
+      "file": "06-result-location.png",
+      "sha256": "97037edd7a7f015c3630b025ae6dfa9f56a5e189e29133cdf925fd93fe88b538",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        40,
+        738,
+        76,
+        18
+      ],
+      "redPixelCount": 508,
+      "badge": [
+        24,
+        738,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "查看掃描結果提示",
+      "next": "確認系統提示後才進下一筆。此圖是零人員範本的提示位置。"
+    },
+    {
+      "file": "06-log-location.png",
+      "sha256": "39ff2d759f5260a1829474ecb2f80c3fa3ea581663fe265219f44c09bc58f925",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        40,
+        819,
+        96,
+        24
+      ],
+      "redPixelCount": 664,
+      "badge": [
+        24,
+        819,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "查看掃描紀錄",
+      "next": "核對最近一筆的結果是否正確。公開範本目前零筆。"
+    },
+    {
+      "file": "09-edit.png",
+      "sha256": "c522a850f387d76db1ccaea7864a3904600bc9d9eda138c78f491f78b63bc74b",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        924,
+        425,
+        83,
+        19
+      ],
+      "redPixelCount": 556,
+      "badge": [
+        908,
+        425,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "需要更正時查看條碼欄",
+      "next": "載入真實授權名單後才可更正；保留原值並核對確認。"
+    },
+    {
+      "file": "09-edit-note.png",
+      "sha256": "47f720e558593365389d2a7bf9ea1659f5c00bbae6ea867f4faa7b2c78718f58",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        490,
+        425,
+        44,
+        19
+      ],
+      "redPixelCount": 322,
+      "badge": [
+        474,
+        425,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "核對備註欄",
+      "next": "載入名單後才可修改對應人員的備註，不影響其他人。"
+    },
+    {
+      "file": "12-return-mode.png",
+      "sha256": "8d64def87a13550c1ca9fe3da751c86d2e3652e2415ac7446bf3a745b3680859",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        251,
+        626,
+        125,
+        19
+      ],
+      "redPixelCount": 808,
+      "badge": [
+        235,
+        626,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "切換為繳回模式",
+      "next": "確認現在是處理上期繳回，再掃描對應臂章。"
+    },
+    {
+      "file": "14-summary.png",
+      "sha256": "dbaa14845fafcde90d39536b4a7f419f4bb357693bdf870383fe746cdf186341",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        792,
+        531,
+        448,
+        67
+      ],
+      "redPixelCount": 3034,
+      "badge": [
+        776,
+        531,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "核對狀態總覽",
+      "next": "公開欄位範本是零人員；下方原版歷史例示才是完成更換的統計。"
+    },
+    {
+      "file": "14-dashboard.png",
+      "sha256": "d23cedb8ca17aa05e954409ccb44035403d5855b13a25cbf968861c794c799bc",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        58,
+        781,
+        243,
+        24
+      ],
+      "redPixelCount": 1546,
+      "badge": [
+        42,
+        781,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "查看單位進度看板",
+      "next": "確認各單位完成情況；這是零人員、無掃描的公開畫面。"
+    },
+    {
+      "file": "15-export.png",
+      "sha256": "08b70672febcbf806f883fd3bc32cef131ac1d83125b3984915ae4c87a7b3b8d",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        40,
+        220,
+        150,
+        38
+      ],
+      "redPixelCount": 1072,
+      "badge": [
+        24,
+        220,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "按匯出完整結果 (.xlsx)",
+      "next": "有已核對的授權名單時才輸出，保留原 Excel。零人員範本不會匯出人員。"
+    },
+    {
+      "file": "mobile-01-import.png",
+      "sha256": "a020cac21874790aafbf044e31b6c76c9a8f7d5d5ed1c1dcc91bf9713acb65e2",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        189,
+        307,
+        34
+      ],
+      "redPixelCount": 1990,
+      "badge": [
+        257,
+        173,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇當月 Excel 名單檔",
+      "next": "選檔後等待名單預覽及欄位對應出現。此公開範本只含欄名，沒有任何人員資料。"
+    },
+    {
+      "file": "mobile-02-mapping.png",
+      "sha256": "1369224aa61667ed3a964209bb73a89545b7b6a469a38abfddf551690850c3b1",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        439,
+        350,
+        202
+      ],
+      "redPixelCount": 3256,
+      "badge": [
+        135,
+        423,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "核對自動欄位對應",
+      "next": "名單預覽正常就不必更改自動對應；有異常時才確認四個欄位。"
+    },
+    {
+      "file": "mobile-03-month.png",
+      "sha256": "d7480bf04e0c60462622004acf8d9747faf57c3a44cff09fc6763e7aebe54ba7",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        142,
+        323,
+        58,
+        18
+      ],
+      "redPixelCount": 286,
+      "badge": [
+        170,
+        309,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 32,
+      "action": "選擇本期單月或雙月",
+      "next": "確認選擇與現場本期實際發放批次一致，再選發放模式。"
+    },
+    {
+      "file": "mobile-04-issue.png",
+      "sha256": "df298fb6d1ed01c5aec3b45e5b92f78174bfef462cbff541e5f0d0ef65051b95",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        98,
+        352,
+        123,
+        18
+      ],
+      "redPixelCount": 546,
+      "badge": [
+        133,
+        338,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 32,
+      "action": "選擇發放模式",
+      "next": "先核對單／雙月份，再開始經核准的掃描作業。"
+    },
+    {
+      "file": "mobile-05-process.png",
+      "sha256": "3f2cc69bb83ef41813022c64c0f7336195eb64e8a3de68d202a34dd0ce50d366",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        462,
+        84,
+        39
+      ],
+      "redPixelCount": 534,
+      "badge": [
+        4,
+        462,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "掃碼後按處理掃描",
+      "next": "這張公開畫面尚未輸入條碼；有正確名單與條碼時才執行。"
+    },
+    {
+      "file": "mobile-06-result-location.png",
+      "sha256": "e91c2a36a21c4f05df8f678fb93dd3779cc8a6bf0da6727265b9465c895d4c67",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        606,
+        76,
+        17
+      ],
+      "redPixelCount": 370,
+      "badge": [
+        96,
+        606,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "查看掃描結果提示",
+      "next": "確認系統提示後才進下一筆。此圖是零人員範本的提示位置。"
+    },
+    {
+      "file": "mobile-06-log-location.png",
+      "sha256": "00592103b5130e574897cd5ae337f990f0a841747f000d86e05c194c2cdf8ad1",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        320,
+        101,
+        24
+      ],
+      "redPixelCount": 497,
+      "badge": [
+        4,
+        320,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "查看掃描紀錄",
+      "next": "核對最近一筆的結果是否正確。公開範本目前零筆。"
+    },
+    {
+      "file": "mobile-09-edit.png",
+      "sha256": "784959acad866b0e4400c94cb4326f58edaf29d63dbba8a214e345ce9d7905ed",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        179,
+        323,
+        86,
+        19
+      ],
+      "redPixelCount": 560,
+      "badge": [
+        179,
+        342,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "需要更正時查看條碼欄",
+      "next": "載入真實授權名單後才可更正；保留原值並核對確認。"
+    },
+    {
+      "file": "mobile-09-edit-note.png",
+      "sha256": "0621e19751e6b2ddba6c77c299f51a97216ada508a788dbef978d1cca36a497d",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        171,
+        323,
+        48,
+        19
+      ],
+      "redPixelCount": 324,
+      "badge": [
+        171,
+        342,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "核對備註欄",
+      "next": "載入名單後才可修改對應人員的備註，不影響其他人。"
+    },
+    {
+      "file": "mobile-12-return-mode.png",
+      "sha256": "1b124fa1891d20337a7b6f5846d6c36aeee27f9e0341dc33d06e9ccafce2f806",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        232,
+        547,
+        124,
+        18
+      ],
+      "redPixelCount": 568,
+      "badge": [
+        216,
+        547,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "切換為繳回模式",
+      "next": "確認現在是處理上期繳回，再掃描對應臂章。"
+    },
+    {
+      "file": "mobile-14-summary.png",
+      "sha256": "8939586f786bf1e7c69771f8824b6f2e8db1697a5ac8c02a984febea0e0e6ea7",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        284,
+        350,
+        96
+      ],
+      "redPixelCount": 1940,
+      "badge": [
+        4,
+        284,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "核對狀態總覽",
+      "next": "公開欄位範本是零人員；下方原版歷史例示才是完成更換的統計。"
+    },
+    {
+      "file": "mobile-14-dashboard.png",
+      "sha256": "9125974b28e96aaab2b98c94d1ca2252236cb6e9570fe259eb8b184627c62c3b",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        32,
+        458,
+        270,
+        24
+      ],
+      "redPixelCount": 1188,
+      "badge": [
+        302,
+        458,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "查看單位進度看板",
+      "next": "確認各單位完成情況；這是零人員、無掃描的公開畫面。"
+    },
+    {
+      "file": "mobile-15-export.png",
+      "sha256": "a6b272be29412e2b831dc5012a98d4324c9a8816e40ff5770860eb5c84c94ee5",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        312,
+        156,
+        40
+      ],
+      "redPixelCount": 1088,
+      "badge": [
+        4,
+        312,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "按匯出完整結果 (.xlsx)",
+      "next": "有已核對的授權名單時才輸出，保留原 Excel。零人員範本不會匯出人員。"
+    },
+    {
+      "file": "17-handoff-import.png",
+      "sha256": "3fd3b5ae70d394d145331a22e197f34dfd8c311179f09a8b13e97ee0a35358a0",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        635,
+        134,
+        605,
+        76
+      ],
+      "redPixelCount": 4030,
+      "badge": [
+        619,
+        134,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇已收到的 JSON 交接檔",
+      "next": "由系統開啟選檔視窗；匯入授權資料後核對名單與狀態。"
+    },
+    {
+      "file": "18-handoff-export.png",
+      "sha256": "2d32aefc74c2e926c3214f1dd48551ade8e2d8298e58ced0d41e5c54e625a2ff",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        206,
+        221,
+        163,
+        36
+      ],
+      "redPixelCount": 1138,
+      "badge": [
+        190,
+        221,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "按匯出作業狀態檔 (.json)",
+      "next": "有已核對的人員資料才可匯出，檔案交由接班人選擇匯入。"
+    },
+    {
+      "file": "19-quick-note.png",
+      "sha256": "390075ee12ef2aabe90286bb7785fa79c82ba643cf2f470624630828c3ab0e36",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        40,
+        701,
+        744,
+        33
+      ],
+      "redPixelCount": 4606,
+      "badge": [
+        24,
+        701,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇快速備註組",
+      "next": "僅針對最後一筆成功掃描的人員使用；本公開範本未執行。"
+    },
+    {
+      "file": "20-reset.png",
+      "sha256": "4f5096f332a2804d4384e211a5811d2a62b5eac993d60c8d8fd4e1ae003a2b1c",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        394,
+        661,
+        84,
+        36
+      ],
+      "redPixelCount": 664,
+      "badge": [
+        478,
+        661,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "需要時才清除掃描狀態",
+      "next": "此操作會清除記錄，務必先匯出備份並再次核對；本圖未按下。"
+    },
+    {
+      "file": "21-status-filter.png",
+      "sha256": "3293faf672dd3ce000c1f3ff4d60b853c40bc260ba5b1b14a9986dd03a7806b5",
+      "width": 1280,
+      "height": 1000,
+      "redFrame": [
+        733,
+        958,
+        507,
+        37
+      ],
+      "redPixelCount": 3208,
+      "badge": [
+        717,
+        958,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "使用名單篩選與搜尋",
+      "next": "只是查詢狀態，不會修改掃描紀錄。"
+    },
+    {
+      "file": "mobile-17-handoff-import.png",
+      "sha256": "b1eb5d18d265364773ab88b824e3e4a5f306efe25445fde83add7d595223632b",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        214,
+        350,
+        88
+      ],
+      "redPixelCount": 2572,
+      "badge": [
+        119,
+        198,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇已收到的 JSON 交接檔",
+      "next": "由系統開啟選檔視窗；匯入授權資料後核對名單與狀態。"
+    },
+    {
+      "file": "mobile-18-handoff-export.png",
+      "sha256": "49b5f2e88df9ea1d7d4989ddcf13194b92cc832fb6420f395a32510eb915100c",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        193,
+        312,
+        167,
+        40
+      ],
+      "redPixelCount": 1126,
+      "badge": [
+        200,
+        296,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "按匯出作業狀態檔 (.json)",
+      "next": "有已核對的人員資料才可匯出，檔案交由接班人選擇匯入。"
+    },
+    {
+      "file": "mobile-19-quick-note.png",
+      "sha256": "0d1ae23a41d08bffe04e9be82a801e47971d3e587e42b7e9d03c56bdac7e46c7",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        284,
+        350,
+        95
+      ],
+      "redPixelCount": 1934,
+      "badge": [
+        4,
+        284,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "選擇快速備註組",
+      "next": "僅針對最後一筆成功掃描的人員使用；本公開範本未執行。"
+    },
+    {
+      "file": "mobile-20-reset.png",
+      "sha256": "005e58c1462170ae09a1854d171a80518b96ba59745660a3936736b472a97ed5",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        111,
+        240,
+        83,
+        39
+      ],
+      "redPixelCount": 469,
+      "badge": [
+        176,
+        256,
+        14,
+        14
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "需要時才清除掃描狀態",
+      "next": "此操作會清除記錄，務必先匯出備份並再次核對；本圖未按下。"
+    },
+    {
+      "file": "mobile-21-status-filter.png",
+      "sha256": "5745526d52175786619067cace21249efb770790d2c3286b11eccb6170ea4aee",
+      "width": 390,
+      "height": 664,
+      "redFrame": [
+        20,
+        290,
+        350,
+        83
+      ],
+      "redPixelCount": 2200,
+      "badge": [
+        4,
+        290,
+        16,
+        16
+      ],
+      "leader": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "badgeOverlapOriginalRedAnnotationPixels": 0,
+      "action": "使用名單篩選與搜尋",
+      "next": "只是查詢狀態，不會修改掃描紀錄。"
+    }
+  ]
+}
