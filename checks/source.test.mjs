@@ -109,3 +109,22 @@ test('additive optional guide uses exact actual public current control receipts 
 
 // FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
 test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc"},spec={"180":{"path":"fabhub-icon-180.png","sha":"82796ea9e032f2814dacba8f55e383f8bfdb6009ec98ceaf75e870e49086786a","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"eb59b3a27da0171af26f8be91ebf0c00891ca6833c829302c93e273814fcc40e","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"13e9c63f5550b24acde57694a6fc884c88e7875a9f7a063f6d947450937534af","purpose":"any maskable"}},expectedIdentity={"name":"輻射臂章檢點","short_name":"輻射臂章","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
+
+test('all original real desktop and mobile screenshots receive exact red numbered action labels and adjacent guidance',()=>{
+ const shots=[...fullSop.matchAll(/<div class="shot-instruction">([^<]+)<\/div><div class="shot-visual" data-annotation-id="([^"]+)">[\s\S]*?<span class="shot-number" data-number="1"[^>]*>1<\/span><\/div><p class="shot-next">([^<]+)<\/p>/g)];
+ assert.equal(shots.length,36);assert.equal(new Set(shots.map(v=>v[2])).size,36);
+ for(const [_,action,id,next] of shots){assert.match(action,/^1\s+[\u3400-\u9fff]/);assert.match(next,/[\u3400-\u9fff]/);}
+ const css=read('sop/guide.css').toString();assert.match(css,/\.shot-instruction\s*\{[^}]*color:#b70019/);
+});
+
+test('exact screenshot annotation provenance and real public header-only native chooser path are preserved',()=>{
+ const r=JSON.parse(read('sop/images/red-action-receipt.json'));
+ assert.equal(r.sourceAppSHA,sha(read('index.html')));assert.equal(r.noNewPersonOrScanData,true);assert.equal(r.images.length,36);
+ for(const e of r.images){const b=read('sop/images/'+e.file);assert.equal(sha(b),e.sha256);assert.ok(e.redPixelCount>100);assert.ok(e.action&&e.next);
+  for(const rect of [e.redFrame,e.badge]){assert.ok(rect[0]>=0&&rect[1]>=0&&rect[0]+rect[2]<=e.width&&rect[1]+rect[3]<=e.height);}
+  assert.ok(e.badge[2]>=12&&e.badge[3]>=12);
+ }
+ const n=JSON.parse(read('sop/native-picker-assets/receipt.json'));
+ assert.equal(n.appSHA,sha(read('index.html')));assert.equal(n.actualRosterSelected,true);assert.equal(n.actualStateSelected,true);assert.equal(n.actualStateLoaded,true);assert.equal(n.actualNoPeople,true);assert.equal(n.rosterRows,0);assert.equal(n.scanRows,0);assert.equal(n.emptyStateNotActualExport,true);assert.equal(n.realNativeChooser,true);assert.equal(n.noPrivateFiles,true);assert.equal(n.captures.length,4);
+ for(const e of n.captures){const b=read('sop/native-picker-assets/'+e.name);assert.equal(sha(b),e.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1440,1000]);assert.equal(e.windowTitle,'Open File');assert.ok(fullSop.includes('native-picker-assets/'+e.name));for(const [label,rect] of e.marks)assert.ok(fullSop.includes('data-native-control="'+label+'" data-native-rect="'+rect.join(',')+'"'));}
+});

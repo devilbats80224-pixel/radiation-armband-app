@@ -54,7 +54,7 @@ jobs:
       - name: Original 12-step guide desktop and mobile preservation
         id: original-guide
         env:
-          CAPTURE_RESTORE: ${{ github.event_name == 'pull_request' && github.head_ref == 'docs/exact-original-phone-pairs' }}
+          CAPTURE_RESTORE: ${{ github.event_name == 'pull_request' && (github.head_ref == 'docs/exact-original-phone-pairs' || github.head_ref == 'sop/red-action-captures') }}
         run: |
           set -o pipefail
           if [ "$CAPTURE_RESTORE" = true ]; then

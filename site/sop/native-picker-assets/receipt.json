@@ -1,0 +1,141 @@
+{
+  "schema": "radiation-actual-native-chooser-v1",
+  "appSHA": "4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069",
+  "publicPresetOnly": true,
+  "isolatedHome": true,
+  "noPrivateFiles": true,
+  "captures": [
+    {
+      "name": "radiation-native-roster-open.png",
+      "kind": "native-open",
+      "sha256": "4a244151f3e2d4423340a3f1b3ef975b26f8298b06777aacd0db689f01a49473",
+      "bytes": 131094,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0",
+      "marks": [
+        [
+          "找到名單保存位置",
+          [
+            369,
+            168,
+            160,
+            26
+          ]
+        ]
+      ],
+      "action": "1 開啟系統選檔，進入當月名單保存位置",
+      "next": "示範為公開欄位空範本，沒有任何人員資料。"
+    },
+    {
+      "name": "radiation-native-roster-selected.png",
+      "kind": "native-file-path-entered",
+      "sha256": "8784b958bfbb9f61c02dd94cbaf042be84584a8c3e7e2b29ae8da9a3cf6d5735",
+      "bytes": 131996,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0",
+      "marks": [
+        [
+          "核對 Excel 名單檔名",
+          [
+            369,
+            102,
+            908,
+            36
+          ]
+        ],
+        [
+          "開啟",
+          [
+            1188,
+            878,
+            90,
+            37
+          ]
+        ]
+      ],
+      "action": "1 核對 Excel 名單檔；2 按 Open／開啟",
+      "next": "實際選檔後畫面載入公開表頭，零人員；實際使用自己的授權名單時再核對人員。"
+    },
+    {
+      "name": "radiation-native-state-open.png",
+      "kind": "native-open",
+      "sha256": "13672dc39772cafd07d82eacbeb6f598f976534c59e8e8375c31cc0e24fbd224",
+      "bytes": 136950,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6292671\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0",
+      "marks": [
+        [
+          "選擇 JSON 交接檔",
+          [
+            367,
+            168,
+            300,
+            26
+          ]
+        ]
+      ],
+      "action": "1 選擇前班提供的授權 JSON 交接檔",
+      "next": "這裡是真正系統選檔視窗，示範空的公開格式範本，不是現場交接紀錄。"
+    },
+    {
+      "name": "radiation-native-state-selected.png",
+      "kind": "native-file-path-entered",
+      "sha256": "f33aa235a90f15a28a4c6addd3790422e42a5270e8d1220a7df61c10605ea7e5",
+      "bytes": 134572,
+      "width": 1440,
+      "height": 1000,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6292671\nX=159\nY=117\nWIDTH=1124\nHEIGHT=822\nSCREEN=0",
+      "marks": [
+        [
+          "核對 JSON 檔名",
+          [
+            369,
+            102,
+            908,
+            36
+          ]
+        ],
+        [
+          "開啟",
+          [
+            1188,
+            878,
+            90,
+            37
+          ]
+        ]
+      ],
+      "action": "1 核對交接檔名；2 按 Open／開啟",
+      "next": "實際匯入後出現「已成功載入作業狀態檔。」；本範本確認零人員、零掃描。真實交接須先再次核對名單及紀錄。"
+    }
+  ],
+  "actualTemplateSHA": "b353e4d5ce6a8cbcbe73f0096de7fd8330e3a4759ec29f3aa1bb14965aaf454b",
+  "actualTemplateBytes": 6585,
+  "rosterRows": 0,
+  "scanRows": 0,
+  "headers": [
+    "單位",
+    "課別",
+    "工號",
+    "姓名",
+    "備註",
+    "本期領取",
+    "上期繳回",
+    "單月份條碼",
+    "雙月份條碼"
+  ],
+  "realNativeChooser": true,
+  "actualRosterSelected": true,
+  "emptyStateTemplateSHA": "454aa03a248992870cc1e013cdd0e34ed6480f0f6726c9c3de79ea95da656236",
+  "emptyStateNotActualExport": true,
+  "actualStateSelected": true,
+  "actualStateLoaded": true,
+  "actualNoPeople": true
+}

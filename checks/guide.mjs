@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {chromium,webkit,devices} from 'playwright';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
-const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png|original\/(07_department_bag_sorting|11_cabinet_exchange_flow|14_status_summary)\.png)$/;
+const allowed=/^\/sop\/(?:index\.html|guide\.css|guide\.js|images\/[a-z0-9-]+\.png|native-picker-assets\/[a-z0-9-]+\.png|original\/(07_department_bag_sorting|11_cabinet_exchange_flow|14_status_summary)\.png)$/;
 const server=createServer((req,res)=>{
  const u=new URL(req.url,'http://127.0.0.1');let path=u.pathname;
  if(path==='/sop/')path='/sop/index.html';
@@ -14,7 +14,7 @@ const server=createServer((req,res)=>{
  catch{res.writeHead(404);res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
-const capture=process.env.SOP_GUIDE_CAPTURE_DIR;
+const capture=process.env.SOP_GUIDE_CAPTURE_DIR;const annotations=JSON.parse(readFileSync(resolve(site,'sop/images/red-action-receipt.json'),'utf8')).images;
 const variants=[{name:'desktop',engine:chromium,opts:{viewport:{width:1280,height:900}},sizes:[[1280,900]]},{name:'android',engine:chromium,opts:devices['Pixel 7'],sizes:[[320,640],[375,667],[390,844],[430,932],[844,390]]},{name:'ios',engine:webkit,opts:devices['iPhone 13'],sizes:[[320,640],[375,667],[390,844],[430,932],[844,390]]}];
 try{
  for(const v of variants){
@@ -27,9 +27,19 @@ try{
    await page.locator('#printGuide').click();assert.equal(await page.evaluate(()=>window.__guidePrintCount),1);
    for(const [width,height] of v.sizes){
     await page.setViewportSize({width,height});
-    const r=await page.evaluate(({width})=>{
+    const r=await page.evaluate(({width,annotations})=>{
      const bad=[],visible=e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0;},inside=e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=width+1;};
      if(document.documentElement.scrollWidth>width+1||innerWidth>width+1)bad.push('page-width');
+     const numberBoxes=Array.from(document.querySelectorAll('.shot-visual'));
+     if(numberBoxes.length!==36)bad.push('red-action-count');
+     for(const e of numberBoxes){const im=e.querySelector('img'),rec=annotations.find(v=>v.file===im.getAttribute('src').split('/').at(-1)),box=e.getBoundingClientRect(),number=e.querySelector('.shot-number'),nr=number?.getBoundingClientRect(),s=box.width/rec.width;
+      const [x,y,w,h]=rec.badge,head=e.previousElementSibling,tail=e.nextElementSibling;
+      if(!number||number.dataset.number!=='1'||!nr||Math.abs(nr.left-box.left-x*s)>1||Math.abs(nr.top-box.top-y*s)>1||getComputedStyle(head).color!=='rgb(183, 0, 25)'||!head.textContent.trim()||!tail.textContent.trim()||!inside(head)||!inside(tail))bad.push('red-action-'+e.dataset.annotationId);
+     }
+     const native=[...document.querySelectorAll('.native-picker-capture')];if(native.length!==4)bad.push('native-picker-count');
+     for(const n of native){const image=n.querySelector('img'),r=n.getBoundingClientRect(),scale=r.width/1440;if(!image.naturalWidth||!inside(image)||!inside(n.previousElementSibling)||getComputedStyle(n.previousElementSibling).color!=='rgb(183, 0, 25)')bad.push('native-ui');
+      for(const b of n.querySelectorAll('.native-picker-box')){const [x,y,w,h]=b.dataset.nativeRect.split(',').map(Number),z=b.getBoundingClientRect();if(Math.abs(z.left-r.left-x*scale)>1||Math.abs(z.top-r.top-y*scale)>1||!b.dataset.number)bad.push('native-control');}
+     }
      const sections=[...document.querySelectorAll('.step')];
      if(sections.map(s=>s.id).join(',')!==Array.from({length:12},(_,i)=>'step-'+(i+1)).join(','))bad.push('original-order');
      if(document.querySelectorAll('.op-card').length!==12||document.querySelectorAll('.appendix').length!==3)bad.push('original-cards');
@@ -58,7 +68,7 @@ try{
       else{if(visible(m)||!visible(grid)||!inside(grid))bad.push('desktop-copy');const head=grid.querySelector('th:nth-child(2)');if(parseFloat(getComputedStyle(head).borderLeftWidth)!==4||parseFloat(getComputedStyle(head).borderTopWidth)!==4)bad.push('desktop-range');}
      }
      return {bad,pairs:pairCount,figures:document.querySelectorAll('.device-screens img').length,flows:flow.map(x=>x.children.length)};
-    },{width});
+    },{width,annotations});
     assert.deepEqual(r.bad,[],v.name+' '+width+' original layout');assert.deepEqual([r.pairs,r.figures,r.flows],[18,36,[4,5]]);
     console.log('Original workflow actual guide',v.name,width,height,'12 steps, 36 real screenshots plus original appendix, historical flow cards 4+5 and exact copy region');
     if(capture&&(v.name==='desktop'||(v.name==='ios'&&width===390))){
