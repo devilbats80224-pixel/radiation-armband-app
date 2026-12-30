@@ -131,7 +131,7 @@ test('exact screenshot annotation provenance and real public header-only native 
 });
 
 test('native desktop file picker retains readable normal-size exact next action on mobile',()=>{
- const native=[...fullSop.matchAll(/<div class="native-picker-shot">([\s\S]*?)<\/div><\/div><p class="shot-next">([\s\S]*?)<\/p>/g)];assert.equal(native.length,4);
+ const native=[...fullSop.matchAll(/<div class="native-picker-shot">((?:(?!<div class="native-picker-shot">)[\s\S])*?)<p class="shot-next">([\s\S]*?)<\/p>/g)];assert.equal(native.length,4);
  for(const [_,body,next] of native){assert.match(next,/class="native-mobile-read">[^<]+</u);assert.match(body,/class="local-red-action"/u);}
  const css=read('sop/guide.css').toString();assert.match(css,/@media\s+screen\s+and\s+\(max-width:760px\)\{\.native-mobile-read\{display:block;font-size:1rem/u);
 });
