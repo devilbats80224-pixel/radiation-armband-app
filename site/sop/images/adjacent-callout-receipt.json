@@ -1,0 +1,1243 @@
+{
+  "schema": "adjacent-source-control-v1",
+  "images": [
+    {
+      "file": "images/01-import.png",
+      "rows": [
+        {
+          "label": "1 選擇當月 Excel 名單檔",
+          "rect": [
+            262,
+            153,
+            215,
+            23
+          ],
+          "sourceRect": [
+            39,
+            178,
+            271,
+            33
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-01-import.png",
+      "rows": [
+        {
+          "label": "1 選擇當月 Excel 名單檔",
+          "rect": [
+            154,
+            148,
+            191,
+            21
+          ],
+          "sourceRect": [
+            20,
+            189,
+            307,
+            34
+          ],
+          "side": "top",
+          "gap": 20,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "native-picker-assets/radiation-native-roster-open.png",
+      "rows": [
+        {
+          "label": "1 找到名單保存位置",
+          "rect": [
+            413,
+            143,
+            163,
+            23
+          ],
+          "sourceRect": [
+            369,
+            168,
+            160,
+            26
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "native-picker-assets/radiation-native-roster-selected.png",
+      "rows": [
+        {
+          "label": "1 核對 Excel 名單檔",
+          "rect": [
+            413,
+            140,
+            181,
+            23
+          ],
+          "sourceRect": [
+            369,
+            102,
+            908,
+            36
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 按 Open／開啟",
+          "rect": [
+            1284,
+            879,
+            145,
+            23
+          ],
+          "sourceRect": [
+            1188,
+            878,
+            90,
+            37
+          ],
+          "side": "right",
+          "gap": 6,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/02-mapping.png",
+      "rows": [
+        {
+          "label": "1 核對自動欄位對應",
+          "rect": [
+            259,
+            383,
+            163,
+            23
+          ],
+          "sourceRect": [
+            40,
+            312,
+            1200,
+            69
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-02-mapping.png",
+      "rows": [
+        {
+          "label": "1 核對自動欄位對應",
+          "rect": [
+            154,
+            416,
+            145,
+            21
+          ],
+          "sourceRect": [
+            20,
+            439,
+            350,
+            202
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/03-month.png",
+      "rows": [
+        {
+          "label": "1 選擇本期單月或雙月",
+          "rect": [
+            124,
+            647,
+            180,
+            23
+          ],
+          "sourceRect": [
+            161,
+            594,
+            60,
+            19
+          ],
+          "side": "bottom",
+          "gap": 34,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-03-month.png",
+      "rows": [
+        {
+          "label": "1 選擇本期單月或雙月",
+          "rect": [
+            187,
+            300,
+            160,
+            21
+          ],
+          "sourceRect": [
+            142,
+            323,
+            58,
+            18
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/04-issue.png",
+      "rows": [
+        {
+          "label": "1 選擇發放模式",
+          "rect": [
+            136,
+            647,
+            129,
+            23
+          ],
+          "sourceRect": [
+            117,
+            626,
+            125,
+            19
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-04-issue.png",
+      "rows": [
+        {
+          "label": "1 選擇發放模式",
+          "rect": [
+            163,
+            372,
+            115,
+            21
+          ],
+          "sourceRect": [
+            98,
+            352,
+            123,
+            18
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/05-process.png",
+      "rows": [
+        {
+          "label": "1 掃碼後按處理掃描",
+          "rect": [
+            139,
+            650,
+            163,
+            23
+          ],
+          "sourceRect": [
+            304,
+            661,
+            84,
+            36
+          ],
+          "side": "left",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-05-process.png",
+      "rows": [
+        {
+          "label": "1 掃碼後按處理掃描",
+          "rect": [
+            25,
+            407,
+            145,
+            21
+          ],
+          "sourceRect": [
+            20,
+            462,
+            84,
+            39
+          ],
+          "side": "top",
+          "gap": 34,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/06-result-location.png",
+      "rows": [
+        {
+          "label": "1 查看掃描結果提示",
+          "rect": [
+            40,
+            758,
+            163,
+            23
+          ],
+          "sourceRect": [
+            40,
+            738,
+            76,
+            18
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-06-result-location.png",
+      "rows": [
+        {
+          "label": "1 查看掃描結果提示",
+          "rect": [
+            116,
+            606,
+            145,
+            21
+          ],
+          "sourceRect": [
+            20,
+            606,
+            76,
+            17
+          ],
+          "side": "right",
+          "gap": 20,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/06-log-location.png",
+      "rows": [
+        {
+          "label": "1 查看掃描紀錄",
+          "rect": [
+            40,
+            794,
+            129,
+            23
+          ],
+          "sourceRect": [
+            40,
+            819,
+            96,
+            24
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-06-log-location.png",
+      "rows": [
+        {
+          "label": "1 查看掃描紀錄",
+          "rect": [
+            19,
+            297,
+            115,
+            21
+          ],
+          "sourceRect": [
+            20,
+            320,
+            101,
+            24
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/09-edit.png",
+      "rows": [
+        {
+          "label": "1 需要更正時查看條碼欄",
+          "rect": [
+            925,
+            446,
+            197,
+            23
+          ],
+          "sourceRect": [
+            924,
+            425,
+            83,
+            19
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-09-edit.png",
+      "rows": [
+        {
+          "label": "1 需要更正時查看條碼欄",
+          "rect": [
+            196,
+            344,
+            175,
+            21
+          ],
+          "sourceRect": [
+            179,
+            323,
+            86,
+            19
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/09-edit-note.png",
+      "rows": [
+        {
+          "label": "1 核對備註欄",
+          "rect": [
+            489,
+            446,
+            112,
+            23
+          ],
+          "sourceRect": [
+            490,
+            425,
+            44,
+            19
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-09-edit-note.png",
+      "rows": [
+        {
+          "label": "1 核對備註欄",
+          "rect": [
+            188,
+            344,
+            100,
+            21
+          ],
+          "sourceRect": [
+            171,
+            323,
+            48,
+            19
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/12-return-mode.png",
+      "rows": [
+        {
+          "label": "1 切換為繳回模式",
+          "rect": [
+            159,
+            647,
+            146,
+            23
+          ],
+          "sourceRect": [
+            251,
+            626,
+            125,
+            19
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-12-return-mode.png",
+      "rows": [
+        {
+          "label": "1 切換為繳回模式",
+          "rect": [
+            231,
+            567,
+            130,
+            21
+          ],
+          "sourceRect": [
+            232,
+            547,
+            124,
+            18
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/14-summary.png",
+      "rows": [
+        {
+          "label": "1 核對狀態總覽",
+          "rect": [
+            661,
+            550,
+            129,
+            23
+          ],
+          "sourceRect": [
+            792,
+            531,
+            448,
+            67
+          ],
+          "side": "left",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-14-summary.png",
+      "rows": [
+        {
+          "label": "1 核對狀態總覽",
+          "rect": [
+            157,
+            261,
+            115,
+            21
+          ],
+          "sourceRect": [
+            20,
+            284,
+            350,
+            96
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/14-dashboard.png",
+      "rows": [
+        {
+          "label": "1 查看單位進度看板",
+          "rect": [
+            58,
+            756,
+            163,
+            23
+          ],
+          "sourceRect": [
+            58,
+            781,
+            243,
+            24
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-14-dashboard.png",
+      "rows": [
+        {
+          "label": "1 查看單位進度看板",
+          "rect": [
+            31,
+            435,
+            145,
+            21
+          ],
+          "sourceRect": [
+            32,
+            458,
+            270,
+            24
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/15-export.png",
+      "rows": [
+        {
+          "label": "1 按匯出完整結果 (.xlsx)",
+          "rect": [
+            192,
+            200,
+            225,
+            23
+          ],
+          "sourceRect": [
+            40,
+            220,
+            150,
+            38
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-15-export.png",
+      "rows": [
+        {
+          "label": "1 按匯出完整結果 (.xlsx)",
+          "rect": [
+            136,
+            397,
+            200,
+            21
+          ],
+          "sourceRect": [
+            20,
+            312,
+            156,
+            40
+          ],
+          "side": "bottom",
+          "gap": 45,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/17-handoff-import.png",
+      "rows": [
+        {
+          "label": "1 選 JSON 交接檔",
+          "rect": [
+            634,
+            109,
+            154,
+            23
+          ],
+          "sourceRect": [
+            635,
+            134,
+            605,
+            76
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-17-handoff-import.png",
+      "rows": [
+        {
+          "label": "1 選 JSON 交接檔",
+          "rect": [
+            229,
+            191,
+            137,
+            21
+          ],
+          "sourceRect": [
+            20,
+            214,
+            350,
+            88
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "native-picker-assets/radiation-native-state-open.png",
+      "rows": [
+        {
+          "label": "1 找到 JSON 交接檔",
+          "rect": [
+            367,
+            196,
+            171,
+            23
+          ],
+          "sourceRect": [
+            367,
+            168,
+            300,
+            26
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "native-picker-assets/radiation-native-state-selected.png",
+      "rows": [
+        {
+          "label": "1 核對交接檔名",
+          "rect": [
+            411,
+            140,
+            129,
+            23
+          ],
+          "sourceRect": [
+            369,
+            102,
+            908,
+            36
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        },
+        {
+          "label": "2 按 Open／開啟",
+          "rect": [
+            1284,
+            879,
+            145,
+            23
+          ],
+          "sourceRect": [
+            1188,
+            878,
+            90,
+            37
+          ],
+          "side": "right",
+          "gap": 6,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/18-handoff-export.png",
+      "rows": [
+        {
+          "label": "1 按匯出作業狀態檔 (.json)",
+          "rect": [
+            226,
+            196,
+            242,
+            23
+          ],
+          "sourceRect": [
+            206,
+            221,
+            163,
+            36
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-18-handoff-export.png",
+      "rows": [
+        {
+          "label": "1 按匯出作業狀態檔 (.json)",
+          "rect": [
+            175,
+            397,
+            215,
+            21
+          ],
+          "sourceRect": [
+            193,
+            312,
+            167,
+            40
+          ],
+          "side": "bottom",
+          "gap": 45,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/19-quick-note.png",
+      "rows": [
+        {
+          "label": "1 選擇快速備註組",
+          "rect": [
+            106,
+            736,
+            146,
+            23
+          ],
+          "sourceRect": [
+            40,
+            701,
+            744,
+            33
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-19-quick-note.png",
+      "rows": [
+        {
+          "label": "1 選擇快速備註組",
+          "rect": [
+            88,
+            381,
+            130,
+            21
+          ],
+          "sourceRect": [
+            20,
+            284,
+            350,
+            95
+          ],
+          "side": "bottom",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/20-reset.png",
+      "rows": [
+        {
+          "label": "1 需要時才清除掃描狀態",
+          "rect": [
+            480,
+            680,
+            197,
+            23
+          ],
+          "sourceRect": [
+            394,
+            661,
+            84,
+            36
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-20-reset.png",
+      "rows": [
+        {
+          "label": "1 需要時才清除掃描狀態",
+          "rect": [
+            196,
+            240,
+            175,
+            21
+          ],
+          "sourceRect": [
+            111,
+            240,
+            83,
+            39
+          ],
+          "side": "right",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/21-status-filter.png",
+      "rows": [
+        {
+          "label": "1 使用名單篩選與搜尋",
+          "rect": [
+            733,
+            933,
+            180,
+            23
+          ],
+          "sourceRect": [
+            733,
+            958,
+            507,
+            37
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 17
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "images/mobile-21-status-filter.png",
+      "rows": [
+        {
+          "label": "1 使用名單篩選與搜尋",
+          "rect": [
+            49,
+            267,
+            160,
+            21
+          ],
+          "sourceRect": [
+            20,
+            290,
+            350,
+            83
+          ],
+          "side": "top",
+          "gap": 2,
+          "mode": "blank",
+          "font": 15
+        }
+      ],
+      "margin": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -30,14 +30,16 @@ try{
     const r=await page.evaluate(({width,annotations})=>{
      const bad=[],visible=e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0;},inside=e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=width+1;};
      if(document.documentElement.scrollWidth>width+1||innerWidth>width+1)bad.push('page-width');
+     const nearLocal=(z,box,s)=>{if(!z)return false;const [x,y,w,h]=z.dataset.actionRect.split(',').map(Number),r=z.getBoundingClientRect();return Math.abs(r.left-box.left-x*s)<=1&&Math.abs(r.top-box.top-y*s)<=1&&Math.abs(r.width-w*s)<=1&&Math.abs(r.height-h*s)<=1;};
      const numberBoxes=Array.from(document.querySelectorAll('.shot-visual'));
      if(numberBoxes.length!==36)bad.push('red-action-count');
      for(const e of numberBoxes){const im=e.querySelector('img'),rec=annotations.find(v=>v.file===im.getAttribute('src').split('/').at(-1)),box=e.getBoundingClientRect(),number=e.querySelector('.shot-number'),nr=number?.getBoundingClientRect(),s=box.width/rec.width;
-      const [x,y,w,h]=rec.badge,head=e.previousElementSibling,tail=e.nextElementSibling;
-      if(!number||number.dataset.number!=='1'||!nr||Math.abs(nr.left-box.left-x*s)>1||Math.abs(nr.top-box.top-y*s)>1||getComputedStyle(head).color!=='rgb(183, 0, 25)'||!head.textContent.trim()||!tail.textContent.trim()||!inside(head)||!inside(tail))bad.push('red-action-'+e.dataset.annotationId);
+      const [x,y,w,h]=rec.badge,head=e.parentElement.querySelector('.local-red-action'),tail=e.parentElement.nextElementSibling;
+      if(!number||number.dataset.number!=='1'||!nr||Math.abs(nr.left-box.left-x*s)>1||Math.abs(nr.top-box.top-y*s)>1||getComputedStyle(head).color!=='rgb(183, 0, 25)'||!head.textContent.trim()||!tail.textContent.trim()||!inside(head)||!inside(tail)||!nearLocal(head,box,s))bad.push('red-action-'+e.dataset.annotationId);
      }
      const native=[...document.querySelectorAll('.native-picker-capture')];if(native.length!==4)bad.push('native-picker-count');
-     for(const n of native){const image=n.querySelector('img'),r=n.getBoundingClientRect(),scale=r.width/1440;if(!image.naturalWidth||!inside(image)||!inside(n.previousElementSibling)||getComputedStyle(n.previousElementSibling).color!=='rgb(183, 0, 25)')bad.push('native-ui');
+     for(const n of native){const image=n.querySelector('img'),r=n.getBoundingClientRect(),scale=r.width/1440,scroller=n.parentElement.parentElement,companion=scroller.nextElementSibling.querySelector('.native-mobile-read'),help=scroller.previousElementSibling,small=width<=760;
+      if(!image.naturalWidth||!inside(scroller)||!companion||!companion.textContent.trim()||!help||!help.textContent.trim()||(small&&(getComputedStyle(scroller).overflowX!=='auto'||scroller.scrollWidth<1198||scroller.scrollWidth<=scroller.clientWidth||r.width<1198||getComputedStyle(companion).display!=='block'||parseFloat(getComputedStyle(companion).fontSize)<14||!inside(companion)))||(!small&&(!inside(image)||getComputedStyle(companion).display!=='none'))||![...n.parentElement.querySelectorAll('.local-red-action')].every(z=>nearLocal(z,r,scale)&&getComputedStyle(z).color==='rgb(183, 0, 25)'&&(!small||parseFloat(getComputedStyle(z).fontSize)>=14)))bad.push('native-ui');
       for(const b of n.querySelectorAll('.native-picker-box')){const [x,y,w,h]=b.dataset.nativeRect.split(',').map(Number),z=b.getBoundingClientRect();if(Math.abs(z.left-r.left-x*scale)>1||Math.abs(z.top-r.top-y*scale)>1||!b.dataset.number)bad.push('native-control');}
      }
      const sections=[...document.querySelectorAll('.step')];
