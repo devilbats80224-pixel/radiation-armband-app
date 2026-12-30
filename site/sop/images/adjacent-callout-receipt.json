@@ -114,11 +114,11 @@
           "font": 17
         },
         {
-          "label": "2 按 Open／開啟",
+          "label": "2 開啟所選名單或交接檔",
           "rect": [
-            1284,
-            879,
-            145,
+            1189,
+            973,
+            197,
             23
           ],
           "sourceRect": [
@@ -127,8 +127,8 @@
             90,
             37
           ],
-          "side": "right",
-          "gap": 6,
+          "side": "bottom",
+          "gap": 58,
           "mode": "blank",
           "font": 17
         }
@@ -264,11 +264,11 @@
       "file": "images/04-issue.png",
       "rows": [
         {
-          "label": "1 選擇發放模式",
+          "label": "1 切換本次掃描為發放",
           "rect": [
-            136,
-            647,
-            129,
+            -184,
+            624,
+            180,
             23
           ],
           "sourceRect": [
@@ -277,14 +277,14 @@
             125,
             19
           ],
-          "side": "bottom",
-          "gap": 2,
-          "mode": "blank",
+          "side": "left",
+          "gap": 117,
+          "mode": "margin",
           "font": 17
         }
       ],
       "margin": [
-        0,
+        184,
         0,
         0,
         0
@@ -294,11 +294,11 @@
       "file": "images/mobile-04-issue.png",
       "rows": [
         {
-          "label": "1 選擇發放模式",
+          "label": "1 切換本次掃描為發放",
           "rect": [
             163,
             372,
-            115,
+            160,
             21
           ],
           "sourceRect": [
@@ -324,11 +324,11 @@
       "file": "images/05-process.png",
       "rows": [
         {
-          "label": "1 掃碼後按處理掃描",
+          "label": "1 確認條碼並登記發放",
           "rect": [
-            139,
+            122,
             650,
-            163,
+            180,
             23
           ],
           "sourceRect": [
@@ -354,11 +354,11 @@
       "file": "images/mobile-05-process.png",
       "rows": [
         {
-          "label": "1 掃碼後按處理掃描",
+          "label": "1 確認條碼並登記發放",
           "rect": [
             25,
             407,
-            145,
+            160,
             21
           ],
           "sourceRect": [
@@ -384,7 +384,7 @@
       "file": "images/06-result-location.png",
       "rows": [
         {
-          "label": "1 查看掃描結果提示",
+          "label": "1 核對本次掃描結果",
           "rect": [
             40,
             758,
@@ -414,7 +414,7 @@
       "file": "images/mobile-06-result-location.png",
       "rows": [
         {
-          "label": "1 查看掃描結果提示",
+          "label": "1 核對本次掃描結果",
           "rect": [
             116,
             606,
@@ -804,11 +804,11 @@
       "file": "images/15-export.png",
       "rows": [
         {
-          "label": "1 按匯出完整結果 (.xlsx)",
+          "label": "1 下載本期發放繳回結果",
           "rect": [
             192,
             200,
-            225,
+            197,
             23
           ],
           "sourceRect": [
@@ -834,11 +834,11 @@
       "file": "images/mobile-15-export.png",
       "rows": [
         {
-          "label": "1 按匯出完整結果 (.xlsx)",
+          "label": "1 下載本期發放繳回結果",
           "rect": [
             136,
             397,
-            200,
+            175,
             21
           ],
           "sourceRect": [
@@ -973,11 +973,11 @@
           "font": 17
         },
         {
-          "label": "2 按 Open／開啟",
+          "label": "2 開啟所選名單或交接檔",
           "rect": [
-            1284,
-            879,
-            145,
+            1189,
+            927,
+            197,
             23
           ],
           "sourceRect": [
@@ -986,8 +986,8 @@
             90,
             37
           ],
-          "side": "right",
-          "gap": 6,
+          "side": "bottom",
+          "gap": 12,
           "mode": "blank",
           "font": 17
         }
@@ -1003,11 +1003,11 @@
       "file": "images/18-handoff-export.png",
       "rows": [
         {
-          "label": "1 按匯出作業狀態檔 (.json)",
+          "label": "1 下載 JSON 作業交接檔",
           "rect": [
             226,
             196,
-            242,
+            205,
             23
           ],
           "sourceRect": [
@@ -1033,11 +1033,11 @@
       "file": "images/mobile-18-handoff-export.png",
       "rows": [
         {
-          "label": "1 按匯出作業狀態檔 (.json)",
+          "label": "1 下載 JSON 作業交接檔",
           "rect": [
-            175,
+            194,
             397,
-            215,
+            182,
             21
           ],
           "sourceRect": [
@@ -1063,11 +1063,11 @@
       "file": "images/19-quick-note.png",
       "rows": [
         {
-          "label": "1 選擇快速備註組",
+          "label": "1 選擇本次掃描備註",
           "rect": [
             106,
             736,
-            146,
+            163,
             23
           ],
           "sourceRect": [
@@ -1093,11 +1093,11 @@
       "file": "images/mobile-19-quick-note.png",
       "rows": [
         {
-          "label": "1 選擇快速備註組",
+          "label": "1 選擇本次掃描備註",
           "rect": [
             88,
             381,
-            130,
+            145,
             21
           ],
           "sourceRect": [

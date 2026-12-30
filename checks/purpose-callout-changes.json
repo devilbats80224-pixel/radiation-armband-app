@@ -1,0 +1,72 @@
+[
+  {
+    "image": "native-picker-assets/radiation-native-roster-selected.png",
+    "old": "按 Open／開啟",
+    "new": "開啟所選名單或交接檔"
+  },
+  {
+    "image": "images/04-issue.png",
+    "old": "選擇發放模式",
+    "new": "切換本次掃描為發放"
+  },
+  {
+    "image": "images/mobile-04-issue.png",
+    "old": "選擇發放模式",
+    "new": "切換本次掃描為發放"
+  },
+  {
+    "image": "images/05-process.png",
+    "old": "掃碼後按處理掃描",
+    "new": "確認條碼並登記發放"
+  },
+  {
+    "image": "images/mobile-05-process.png",
+    "old": "掃碼後按處理掃描",
+    "new": "確認條碼並登記發放"
+  },
+  {
+    "image": "images/06-result-location.png",
+    "old": "查看掃描結果提示",
+    "new": "核對本次掃描結果"
+  },
+  {
+    "image": "images/mobile-06-result-location.png",
+    "old": "查看掃描結果提示",
+    "new": "核對本次掃描結果"
+  },
+  {
+    "image": "images/15-export.png",
+    "old": "按匯出完整結果 (.xlsx)",
+    "new": "下載本期發放繳回結果"
+  },
+  {
+    "image": "images/mobile-15-export.png",
+    "old": "按匯出完整結果 (.xlsx)",
+    "new": "下載本期發放繳回結果"
+  },
+  {
+    "image": "native-picker-assets/radiation-native-state-selected.png",
+    "old": "按 Open／開啟",
+    "new": "開啟所選名單或交接檔"
+  },
+  {
+    "image": "images/18-handoff-export.png",
+    "old": "按匯出作業狀態檔 (.json)",
+    "new": "下載 JSON 作業交接檔"
+  },
+  {
+    "image": "images/mobile-18-handoff-export.png",
+    "old": "按匯出作業狀態檔 (.json)",
+    "new": "下載 JSON 作業交接檔"
+  },
+  {
+    "image": "images/19-quick-note.png",
+    "old": "選擇快速備註組",
+    "new": "選擇本次掃描備註"
+  },
+  {
+    "image": "images/mobile-19-quick-note.png",
+    "old": "選擇快速備註組",
+    "new": "選擇本次掃描備註"
+  }
+]
