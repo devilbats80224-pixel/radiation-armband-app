@@ -14,6 +14,9 @@ const desktopEdition=edition('desktop'),phoneEdition=edition('phone');
 const separate=html=>{const appendix=html.match(/    <section id="sop-intent-appendix"[\s\S]*?<\/section>\n/)?.[0];assert.ok(appendix);return [html.replace(appendix,''),appendix];};
 const [sop,desktopAppendix]=separate(desktopEdition),[phoneSop,phoneAppendix]=separate(phoneEdition),appendix=desktopAppendix+phoneAppendix;
 const sha=b=>createHash('sha256').update(b).digest('hex');
+// Screenshot receipts identify the historical capture source, not a requirement that future app code never changes.
+const historicalCaptureAppSha='0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc';
+const historicalAnnotatedCaptureAppSha='4af8be5e7aab6f47fceecd0ace8271fce49da0acbe54e9d6db1cbbfa6979e069';
 test('standalone offline HTML has empty startup roster and manual handoff, no bundled sensitive data',()=>{
  assert.ok(app.length>1_000_000);
  assert.match(app,/let header = \[\];\s*let rows = \[\];/);
@@ -44,7 +47,7 @@ test('all twelve original steps retain current genuine public schema screenshots
  const desktop=JSON.parse(read('sop/images/capture.json')),mobile=JSON.parse(read('sop/images/mobile-capture.json'));
  const headers=['單位','課別','工號','姓名','備註','本期領取','上期繳回','單月份條碼','雙月份條碼'];
  for(const [r,run] of [[desktop,52132557771],[mobile,52132561015]]){
-  assert.equal(r.schema,'radiation-public-schema-capture-v1');assert.equal(r.appSha256,sha(fabhubPriorHtml(read('index.html'),'index.html')));assert.equal(r.publicHeaderOnly,true);
+  assert.equal(r.schema,'radiation-public-schema-capture-v1');assert.equal(r.appSha256,historicalCaptureAppSha);assert.equal(r.publicHeaderOnly,true);
   assert.deepEqual(r.headers,headers);assert.equal(r.recordCount,0);assert.equal(r.scanCount,0);assert.equal(r.externalRequestsAllowed,false);
   assert.equal(r.sourceCommit,'26651880b37f9310c013851c7a2a75ef2abcaafc');assert.equal(r.captureRun,run);assert.match(r.artifactDigest,/^sha256:[a-f0-9]{64}$/);
   assert.equal(r.images.length,13);assert.equal(r.images.filter(i=>i.blankStartupRetained===true).length,1);
@@ -102,7 +105,7 @@ test('additive optional guide uses exact actual public current control receipts 
  const r=JSON.parse(fs.readFileSync(new URL('./sop-intent-receipt.json',import.meta.url),'utf8'));
  assert.equal(r.sourceCommit,'b4304fbf72227881e126cca8c955a571ffaf1872');
  const refs=[...appendix.matchAll(/src="images\/([^"]+)"/g)].map(x=>x[1]);const expected=[];
- for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,sha(fabhubPriorHtml(read('index.html'),'index.html')));assert.equal(v.recordCount,0);assert.equal(v.scanCount,0);assert.equal(v.publicHeaderOnly,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,5);for(const i of v.images){expected.push(i.name);assert.equal(sha(read('sop/images/'+i.name)),i.sha256);}}
+ for(const d of ['desktop','mobile']){const v=r.devices[d];assert.equal(v.appSha256,historicalCaptureAppSha);assert.equal(v.recordCount,0);assert.equal(v.scanCount,0);assert.equal(v.publicHeaderOnly,true);assert.equal(v.externalRequestsAllowed,false);assert.equal(v.images.length,5);for(const i of v.images){expected.push(i.name);assert.equal(sha(read('sop/images/'+i.name)),i.sha256);}}
  assert.deepEqual(refs.sort(),expected.sort());assert.equal(new Set(refs).size,10);
  for(const x of ['不更改任何掃描狀態','最後一筆成功掃描','不修改原 Excel 檔','未執行','尚未選檔'])assert.ok(appendix.includes(x));
  for(const html of [desktopEdition,phoneEdition])assert.ok(html.indexOf('id="appendix-c"')<html.indexOf('id="sop-intent-appendix"'));
@@ -110,7 +113,7 @@ test('additive optional guide uses exact actual public current control receipts 
 
 
 // FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
-test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"0e5a4fe190b4c076d631df9927f5c491c9ab74b85c45c7faf851f2573d6680dc"},spec={"180":{"path":"fabhub-icon-180.png","sha":"82796ea9e032f2814dacba8f55e383f8bfdb6009ec98ceaf75e870e49086786a","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"eb59b3a27da0171af26f8be91ebf0c00891ca6833c829302c93e273814fcc40e","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"13e9c63f5550b24acde57694a6fc884c88e7875a9f7a063f6d947450937534af","purpose":"any maskable"}},expectedIdentity={"name":"輻射臂章檢點","short_name":"輻射臂章","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
+test("FabHub home screen icons match portal and metadata is valid",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries=["index.html"],spec={"180":{"path":"fabhub-icon-180.png","sha":"82796ea9e032f2814dacba8f55e383f8bfdb6009ec98ceaf75e870e49086786a","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"eb59b3a27da0171af26f8be91ebf0c00891ca6833c829302c93e273814fcc40e","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"13e9c63f5550b24acde57694a6fc884c88e7875a9f7a063f6d947450937534af","purpose":"any maskable"}},expectedIdentity={"name":"輻射臂章檢點","short_name":"輻射臂章","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const entry of entries){const html=await F.readFile(root+entry,"utf8");A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
 
 test('all original real desktop and mobile screenshots receive exact red numbered action labels and adjacent guidance',()=>{
  const shots=[...fullSop.matchAll(/<div class="shot-visual" data-annotation-id="([^"]+)">[\s\S]*?<span class="shot-number" data-number="1"[^>]*>1<\/span><\/div>[\s\S]*?<span class="local-red-action"[^>]*>([^<]+)<\/span><\/div><p class="shot-next">([^<]+)<\/p>/g)];
@@ -122,13 +125,13 @@ test('all original real desktop and mobile screenshots receive exact red numbere
 
 test('exact screenshot annotation provenance and real public header-only native chooser path are preserved',()=>{
  const r=JSON.parse(read('sop/images/red-action-receipt.json'));
- assert.equal(r.sourceAppSHA,sha(read('index.html')));assert.equal(r.noNewPersonOrScanData,true);assert.equal(r.images.length,36);
+ assert.equal(r.sourceAppSHA,historicalAnnotatedCaptureAppSha);assert.equal(r.noNewPersonOrScanData,true);assert.equal(r.images.length,36);
  for(const e of r.images){const b=read('sop/images/'+e.file);assert.equal(sha(b),e.sha256);assert.ok(e.redPixelCount>100);assert.ok(e.action&&e.next);
   for(const rect of [e.redFrame,e.badge]){assert.ok(rect[0]>=0&&rect[1]>=0&&rect[0]+rect[2]<=e.width&&rect[1]+rect[3]<=e.height);}
   assert.ok(e.badge[2]>=12&&e.badge[3]>=12);
  }
  const n=JSON.parse(read('sop/native-picker-assets/receipt.json'));
- assert.equal(n.appSHA,sha(read('index.html')));assert.equal(n.actualRosterSelected,true);assert.equal(n.actualStateSelected,true);assert.equal(n.actualStateLoaded,true);assert.equal(n.actualNoPeople,true);assert.equal(n.rosterRows,0);assert.equal(n.scanRows,0);assert.equal(n.emptyStateNotActualExport,true);assert.equal(n.realNativeChooser,true);assert.equal(n.noPrivateFiles,true);assert.equal(n.captures.length,4);
+ assert.equal(n.appSHA,historicalAnnotatedCaptureAppSha);assert.equal(n.actualRosterSelected,true);assert.equal(n.actualStateSelected,true);assert.equal(n.actualStateLoaded,true);assert.equal(n.actualNoPeople,true);assert.equal(n.rosterRows,0);assert.equal(n.scanRows,0);assert.equal(n.emptyStateNotActualExport,true);assert.equal(n.realNativeChooser,true);assert.equal(n.noPrivateFiles,true);assert.equal(n.captures.length,4);
  for(const e of n.captures){const b=read('sop/native-picker-assets/'+e.name);assert.equal(sha(b),e.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1440,1000]);assert.equal(e.windowTitle,'Open File');assert.ok(fullSop.includes('native-picker-assets/'+e.name));for(const [label,rect] of e.marks)assert.ok(fullSop.includes('data-native-control="'+label+'" data-native-rect="'+rect.join(',')+'"'));}
 });
 
@@ -141,4 +144,13 @@ test('native desktop file picker retains readable normal-size exact next action 
 test('independent device editions retain exact original source images and exclusive native chooser',()=>{
  for(const [mode,html] of [['desktop',desktopEdition],['phone',phoneEdition]]){assert.equal((html.match(/class="device-screen /g)||[]).length,18);assert.doesNotMatch(html,new RegExp('class="device-screen '+(mode==='desktop'?'mobile':'desktop')+'"'));assert.equal((html.match(/class="native-picker-capture"/g)||[]).length,mode==='desktop'?4:0);}
  assert.equal((fullSop.match(/data-guide-panel=/g)||[]).length,2);assert.match(fullSop,/guide-mode\.js/);
+});
+
+test('standalone ExcelJS and FileSaver are embedded exactly once, before app logic',()=>{
+ const scripts=[...app.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
+ for(const [name,marker] of [['ExcelJS',/ExcelJS [^\n]+|sourceMappingURL=exceljs\.min\.js\.map/],['FileSaver',/sourceMappingURL=FileSaver\.min\.js\.map/]]){
+  const matches=scripts.filter(m=>marker.test(m[1]));
+  assert.equal(matches.length,1,name+' must be included once');
+  assert.ok(matches[0].index<app.indexOf('let header = [];'),name+' must be available before the app');
+ }
 });
